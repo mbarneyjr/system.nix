@@ -34,6 +34,7 @@ in
             homeManager.tmux
             homeManager.ghostty
             homeManager.rex
+            homeManager.wallpaper
             homeManager.awsume
             homeManager.awsuse
             homeManager.agents
