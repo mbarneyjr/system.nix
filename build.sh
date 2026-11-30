@@ -48,13 +48,3 @@ if [[ "$(uname)" == "Linux" && -f /etc/NIXOS ]]; then
     echo "${HOST}" >"${HOST_FILE}"
   fi
 fi
-
-if [[ "$(uname)" == "Linux" && ! -f /etc/NIXOS ]]; then
-  echo "Building system.nix for Linux on ${ARCH}..."
-  nix run \
-    "${NIX_FLAGS[@]}" \
-    home-manager/release-24.11 -- \
-    switch --flake ~/system.nix#${ARCH} \
-    "${NIX_FLAGS[@]}" \
-    ${@}
-fi
