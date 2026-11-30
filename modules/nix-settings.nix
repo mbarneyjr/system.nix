@@ -22,7 +22,7 @@ let
 in
 {
   flake.modules.darwin.nix-settings =
-    { pkgs, ... }:
+    { pkgs, lib, ... }:
     {
       system.stateVersion = 6;
       nix.checkConfig = true;
@@ -30,6 +30,15 @@ in
       nix.linux-builder.enable = true;
       nix.linux-builder.ephemeral = true;
       nix.linux-builder.config.virtualisation.qemu.options = [ "-machine gic-version=max" ];
+      nix.linux-builder.config.virtualisation.diskSize = lib.mkForce 61440;
+      nix.linux-builder.config.virtualisation.memorySize = lib.mkForce 8192;
+      nix.linux-builder.config.virtualisation.cores = 6;
+      nix.linux-builder.maxJobs = 4;
+      nix.linux-builder.systems = [
+        "aarch64-linux"
+        "x86_64-linux"
+      ];
+      nix.linux-builder.config.boot.binfmt.emulatedSystems = [ "x86_64-linux" ];
       nix.gc = {
         automatic = true;
         interval = [
