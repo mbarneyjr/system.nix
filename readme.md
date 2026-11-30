@@ -1,6 +1,6 @@
 # system.nix
 
-Nix flake for macOS and Linux via nix-darwin, NixOS, or Home Manager.
+Nix flake for macOS and Linux via nix-darwin and NixOS.
 
 ## Darwin Requirements
 

@@ -8,7 +8,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
     client.settings.nixd.options = {
       home_manager = {
-        expr = '(builtins.getFlake "' .. root .. '").homeConfigurations.aarch64.options',
+        expr = '(builtins.getFlake "' .. root .. '").darwinConfigurations.aarch64.options.home-manager.users.type.getSubOptions []',
       },
       nix_darwin = {
         expr = '(builtins.getFlake "' .. root .. '").darwinConfigurations.aarch64.options',
