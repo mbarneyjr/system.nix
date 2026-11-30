@@ -13,10 +13,5 @@ in
       nixpkgs.overlays = overlayList;
       nixpkgs.config.allowUnfree = true;
     };
-
-    homeManager.overlays = {
-      nixpkgs.overlays = overlayList;
-      nixpkgs.config.allowUnfree = true;
-    };
   };
 }

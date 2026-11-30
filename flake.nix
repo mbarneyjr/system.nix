@@ -67,6 +67,8 @@
 
     manim-skill.url = "github:Yusuke710/manim-skill";
     manim-skill.flake = false;
+    disko.url = "github:nix-community/disko";
+    disko.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =

@@ -10,7 +10,43 @@ on:
       - '*'
 
 jobs:
-  build-pr:
+  linux-aarch64:
+    runs-on: ubuntu-24.04-arm
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: checkout PR
+        uses: actions/checkout@v4
+      - name: setup nix
+        uses: ./.github/actions/setup-nix
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: build aarch64 workstation configuration
+        run: |
+          nix build --quiet --out-link result .#nixosConfigurations.workstation-aarch64.config.system.build.toplevel
+      - name: upload to cache
+        uses: ./.github/actions/upload-cache
+
+  linux-x86_64:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: checkout PR
+        uses: actions/checkout@v4
+      - name: setup nix
+        uses: ./.github/actions/setup-nix
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: build x86_64 workstation configuration
+        run: |
+          nix build --quiet --out-link result .#nixosConfigurations.workstation-x86_64.config.system.build.toplevel
+      - name: upload to cache
+        uses: ./.github/actions/upload-cache
+
+  darwin-aarch64:
     runs-on: macos-latest
     permissions:
       id-token: write
