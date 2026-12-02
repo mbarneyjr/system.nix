@@ -290,11 +290,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1795187062,
-        "narHash": "sha256-7fuY9a8aJlIvB3E3jIGUrarxo1C+I3ESMH/mEbh1/CU=",
+        "lastModified": 1796175688,
+        "narHash": "sha256-oGwk3JYUofAMYjcqigRI6rUm2mlLgewVvhfMqGx4GLw=",
         "owner": "mbarneyjr",
         "repo": "mbnvim",
-        "rev": "4c375fdb9cd627a9c137b9d285c2313d872197cc",
+        "rev": "6a35bb4ae0880ad7fec62c0b4cb22df8f48fffed",
         "type": "github"
       },
       "original": {
