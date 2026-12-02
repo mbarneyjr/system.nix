@@ -81,7 +81,7 @@ in
           theme = "auto";
           editorMode = "vim";
           autoCompactEnabled = false;
-          tui = "fullscreen";
+          tui = "default";
           attribution = {
             commit = "";
             pr = "";
