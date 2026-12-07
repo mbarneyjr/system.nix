@@ -35,6 +35,7 @@ in
         "protonvpn"
         "finch"
         "raycast"
+        "rex-app"
         "ticktick"
         "ghostty"
         "utm@beta"
