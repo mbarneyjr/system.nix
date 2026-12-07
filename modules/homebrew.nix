@@ -20,6 +20,7 @@ in
       enable = true;
       user = username;
       onActivation.cleanup = "zap";
+      onActivation.upgrade = true;
       global.brewfile = true;
       taps = builtins.attrNames darwinArgs.config.nix-homebrew.taps;
       casks = [
@@ -34,7 +35,6 @@ in
         "protonvpn"
         "finch"
         "raycast"
-        "parallels"
         "ticktick"
         "ghostty"
         "utm@beta"
