@@ -19,11 +19,9 @@
     "aws-iam-language-server": {
       "inputs": {
         "flake-parts": [
-          "mbnvim",
           "flake-parts"
         ],
         "nixpkgs": [
-          "mbnvim",
           "nixpkgs"
         ]
       },
@@ -61,15 +59,12 @@
     "cfn-nvim": {
       "inputs": {
         "flake-parts": [
-          "mbnvim",
           "flake-parts"
         ],
         "import-tree": [
-          "mbnvim",
           "import-tree"
         ],
         "nixpkgs": [
-          "mbnvim",
           "nixpkgs"
         ]
       },
@@ -267,42 +262,6 @@
         "type": "github"
       }
     },
-    "mbnvim": {
-      "inputs": {
-        "actions-languageservices": "actions-languageservices",
-        "aws-iam-language-server": "aws-iam-language-server",
-        "cfn-nvim": "cfn-nvim",
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "gh-review-nvim": "gh-review-nvim",
-        "import-tree": [
-          "import-tree"
-        ],
-        "lsplinks-nvim": "lsplinks-nvim",
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "nvim-ts-context-commentstring": "nvim-ts-context-commentstring",
-        "pyproject-build-systems": "pyproject-build-systems",
-        "pyproject-nix": "pyproject-nix",
-        "rex-navigator-nvim": "rex-navigator-nvim",
-        "uv2nix": "uv2nix"
-      },
-      "locked": {
-        "lastModified": 1796601313,
-        "narHash": "sha256-L4dfh+zP/V3SnhtWen9gC6EECOeuwSWvp7MloieiAq0=",
-        "owner": "mbarneyjr",
-        "repo": "mbnvim",
-        "rev": "56faea0c1fc5a4020d9966382c3905a5766fc116",
-        "type": "github"
-      },
-      "original": {
-        "owner": "mbarneyjr",
-        "repo": "mbnvim",
-        "type": "github"
-      }
-    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -377,35 +336,6 @@
     "pyproject-build-systems": {
       "inputs": {
         "nixpkgs": [
-          "mbnvim",
-          "nixpkgs"
-        ],
-        "pyproject-nix": [
-          "mbnvim",
-          "pyproject-nix"
-        ],
-        "uv2nix": [
-          "mbnvim",
-          "uv2nix"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794012432,
-        "narHash": "sha256-zBKFTg7tEGApNt+CEKI5+WNNomD5MZqYNBr+r6/Bmdg=",
-        "owner": "pyproject-nix",
-        "repo": "build-system-pkgs",
-        "rev": "bdbc5f8dd2ad6136bb2ccecb14f6ec343965b194",
-        "type": "github"
-      },
-      "original": {
-        "owner": "pyproject-nix",
-        "repo": "build-system-pkgs",
-        "type": "github"
-      }
-    },
-    "pyproject-build-systems_2": {
-      "inputs": {
-        "nixpkgs": [
           "nixpkgs"
         ],
         "pyproject-nix": [
@@ -430,27 +360,6 @@
       }
     },
     "pyproject-nix": {
-      "inputs": {
-        "nixpkgs": [
-          "mbnvim",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793820880,
-        "narHash": "sha256-NUMabnvaL/0Ah9WM9pBMXEp+dQjMSYjezZ/fNjXouLQ=",
-        "owner": "pyproject-nix",
-        "repo": "pyproject.nix",
-        "rev": "d43f0e74444c1f266c640fc49ce6ce6fb69d33c3",
-        "type": "github"
-      },
-      "original": {
-        "owner": "pyproject-nix",
-        "repo": "pyproject.nix",
-        "type": "github"
-      }
-    },
-    "pyproject-nix_2": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
@@ -488,49 +397,30 @@
     },
     "root": {
       "inputs": {
+        "actions-languageservices": "actions-languageservices",
+        "aws-iam-language-server": "aws-iam-language-server",
+        "cfn-nvim": "cfn-nvim",
         "dark-text": "dark-text",
         "flake-parts": "flake-parts",
         "gcalsync": "gcalsync",
+        "gh-review-nvim": "gh-review-nvim",
         "helium": "helium",
         "home-manager": "home-manager",
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
         "import-tree": "import-tree",
-        "mbnvim": "mbnvim",
+        "lsplinks-nvim": "lsplinks-nvim",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs",
-        "pyproject-build-systems": "pyproject-build-systems_2",
-        "pyproject-nix": "pyproject-nix_2",
-        "uv2nix": "uv2nix_2"
+        "nvim-ts-context-commentstring": "nvim-ts-context-commentstring",
+        "pyproject-build-systems": "pyproject-build-systems",
+        "pyproject-nix": "pyproject-nix",
+        "rex-navigator-nvim": "rex-navigator-nvim",
+        "uv2nix": "uv2nix"
       }
     },
     "uv2nix": {
-      "inputs": {
-        "nixpkgs": [
-          "mbnvim",
-          "nixpkgs"
-        ],
-        "pyproject-nix": [
-          "mbnvim",
-          "pyproject-nix"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793272761,
-        "narHash": "sha256-3CE1CEwprYlHRlRVkXDkhqec0jjF9Cti7tdk8vVDsCM=",
-        "owner": "pyproject-nix",
-        "repo": "uv2nix",
-        "rev": "c361746c7d630d98b972378290547c8d35542a7a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "pyproject-nix",
-        "repo": "uv2nix",
-        "type": "github"
-      }
-    },
-    "uv2nix_2": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"

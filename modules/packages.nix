@@ -4,7 +4,7 @@
     { pkgs, ... }:
     {
       home.packages = [
-        inputs.mbnvim.packages.${pkgs.stdenv.hostPlatform.system}.default
+        inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.nvim-full
         inputs.gcalsync.packages.${pkgs.stdenv.hostPlatform.system}.default
         pkgs.coreutils
         pkgs.curl

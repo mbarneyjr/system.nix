@@ -1,3 +1,5 @@
 *.local
 *.local.*
 result
+node_modules
+.luarc.json

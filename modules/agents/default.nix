@@ -2,12 +2,12 @@
 let
   agentConfig = pkgs: rec {
     reviewNvimClaudePlugin =
-      inputs.mbnvim.packages.${pkgs.stdenv.hostPlatform.system}.review-nvim-claude-plugin;
+      inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.review-nvim-claude-plugin;
 
     context = ./AGENTS.md;
 
     skills = {
-      nvim-review = builtins.readFile "${reviewNvimClaudePlugin}/skills/nvim-review/SKILL.md";
+      nvim-review = builtins.readFile ../../packages/review.nvim/skills/nvim-review/SKILL.md;
       i-have-adhd = ./skills/i-have-adhd;
       stop-slop = ./skills/stop-slop;
       rubber-duck = ./skills/rubber-duck;

@@ -21,10 +21,29 @@
     homebrew-cask.url = "github:homebrew/homebrew-cask";
     homebrew-cask.flake = false;
 
-    mbnvim.url = "github:mbarneyjr/mbnvim";
-    mbnvim.inputs.nixpkgs.follows = "nixpkgs";
-    mbnvim.inputs.flake-parts.follows = "flake-parts";
-    mbnvim.inputs.import-tree.follows = "import-tree";
+    aws-iam-language-server.url = "github:mbarneyjr/aws-iam-language-server";
+    aws-iam-language-server.inputs.nixpkgs.follows = "nixpkgs";
+    aws-iam-language-server.inputs.flake-parts.follows = "flake-parts";
+
+    cfn-nvim.url = "github:mbarneyjr/cfn.nvim/v0.0.7";
+    cfn-nvim.inputs.nixpkgs.follows = "nixpkgs";
+    cfn-nvim.inputs.flake-parts.follows = "flake-parts";
+    cfn-nvim.inputs.import-tree.follows = "import-tree";
+
+    lsplinks-nvim.url = "github:icholy/lsplinks.nvim";
+    lsplinks-nvim.flake = false;
+
+    nvim-ts-context-commentstring.url = "github:JoosepAlviste/nvim-ts-context-commentstring";
+    nvim-ts-context-commentstring.flake = false;
+
+    actions-languageservices.url = "github:actions/languageservices";
+    actions-languageservices.flake = false;
+
+    rex-navigator-nvim.url = "github:baggiponte/rex-navigator.nvim";
+    rex-navigator-nvim.flake = false;
+
+    gh-review-nvim.url = "github:gh-tui-tools/gh-review.nvim";
+    gh-review-nvim.flake = false;
 
     gcalsync.url = "github:mbarneyjr/gcalsync";
     gcalsync.inputs.nixpkgs.follows = "nixpkgs";

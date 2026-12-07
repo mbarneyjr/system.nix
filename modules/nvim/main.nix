@@ -1,0 +1,103 @@
+{
+  perSystem =
+    {
+      lib,
+      config,
+      pkgs,
+      self',
+      ...
+    }:
+    let
+      cfg = config.nvim;
+      luaEnv = pkgs.neovim-unwrapped.lua.pkgs;
+      luaCPaths = pkgs.lib.concatMapStringsSep ";" luaEnv.getLuaCPath cfg.luaPackages;
+      luaPaths = pkgs.lib.concatMapStringsSep ";" luaEnv.getLuaPath cfg.luaPackages;
+      neovimBase =
+        (pkgs.wrapNeovimUnstable pkgs.neovim-unwrapped {
+          withNodeJs = true;
+          withRuby = true;
+          withPython3 = true;
+          viAlias = false;
+          vimAlias = false;
+          plugins = cfg.plugins;
+          wrapRc = false;
+          wrapperArgs = [
+            "--suffix"
+            "PATH"
+            ":"
+            "${pkgs.lib.makeBinPath cfg.extraPackages}"
+          ]
+          ++ pkgs.lib.concatLists (
+            pkgs.lib.mapAttrsToList (name: value: [
+              "--set"
+              name
+              value
+            ]) cfg.wrapperEnv
+          )
+          ++ [
+            "--suffix"
+            "LUA_CPATH"
+            ";"
+            "${luaCPaths}"
+            "--suffix"
+            "LUA_PATH"
+            ";"
+            "${luaPaths}"
+          ];
+        }).overrideAttrs
+          { dontStrip = true; };
+
+      initLua = pkgs.writeText "init.lua" ''
+        vim.opt.rtp:prepend('${./config}')
+        ${builtins.readFile ./config/init.lua}
+      '';
+    in
+    {
+      options.nvim = {
+        plugins = lib.mkOption {
+          type = lib.types.listOf lib.types.package;
+          default = [ ];
+          description = "Vim plugins bundled into nvim.";
+        };
+        extraPackages = lib.mkOption {
+          type = lib.types.listOf lib.types.package;
+          default = [ ];
+          description = "Packages prefixed onto nvim's PATH.";
+        };
+        luaPackages = lib.mkOption {
+          type = lib.types.listOf lib.types.package;
+          default = [ ];
+          description = "Lua packages added to LUA_PATH/LUA_CPATH.";
+        };
+        wrapperEnv = lib.mkOption {
+          type = lib.types.attrsOf lib.types.str;
+          default = { };
+          description = "Environment variables set on the nvim wrapper.";
+        };
+      };
+
+      config = {
+        packages = {
+          nvim = pkgs.stdenvNoCC.mkDerivation {
+            pname = "nvim";
+            version = "1.0";
+            nativeBuildInputs = [ pkgs.makeWrapper ];
+            dontUnpack = true;
+            dontFixup = true;
+            installPhase = ''
+              mkdir -p $out/bin
+              makeWrapper ${neovimBase}/bin/nvim $out/bin/nvim \
+                --set VIMINIT "lua dofile('${initLua}')"
+            '';
+          };
+          nvim-full = pkgs.symlinkJoin {
+            name = "nvim-full";
+            paths = [
+              self'.packages.nvim
+              self'.packages.review-nvim-claude-plugin
+            ];
+          };
+        };
+      };
+    };
+}
