@@ -33,12 +33,6 @@
     lsplinks-nvim.url = "github:icholy/lsplinks.nvim";
     lsplinks-nvim.flake = false;
 
-    nvim-ts-context-commentstring.url = "github:JoosepAlviste/nvim-ts-context-commentstring";
-    nvim-ts-context-commentstring.flake = false;
-
-    actions-languageservices.url = "github:actions/languageservices";
-    actions-languageservices.flake = false;
-
     rex-navigator-nvim.url = "github:baggiponte/rex-navigator.nvim";
     rex-navigator-nvim.flake = false;
 
