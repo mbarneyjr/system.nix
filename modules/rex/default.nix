@@ -64,7 +64,7 @@
         "Workspace.terminalAllowsLigatures" = false;
         "Workspace.terminalCellHeightPercent" = 0.0;
         "Workspace.terminalCharacterSpacing" = "0";
-        "Workspace.terminalFallbackFontNames" = [ ];
+        "Workspace.terminalFallbackFontNames" = [ "IoskeleyMono Nerd Font Mono" ];
         "Workspace.terminalFontName" = "Berkeley Mono";
         "Workspace.terminalFontPointSize" = 20;
         "Workspace.terminalImproveTextContrast" = false;

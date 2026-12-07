@@ -28,7 +28,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
       - name: build PR head
         run: |
-          nix build --quiet --out-link result .#darwinConfigurations.aarch64-public.system
+          nix build --quiet --out-link result .#darwinConfigurations.aarch64-ci.system
       - name: upload to cache
         uses: ./.github/actions/upload-cache
       - name: download main snapshot
@@ -39,7 +39,7 @@ jobs:
           run=$(gh run list --workflow build.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')
           if ! gh run download "$run" --name snapshot; then
             git checkout main
-            before=$(nix build --quiet --no-link --print-out-paths .#darwinConfigurations.aarch64-public.system)
+            before=$(nix build --quiet --no-link --print-out-paths .#darwinConfigurations.aarch64-ci.system)
             git checkout ${{ github.sha }}
             nix run --inputs-from . nixpkgs#dix -- snapshot "$before" > snapshot.json
           fi

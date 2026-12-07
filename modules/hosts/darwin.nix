@@ -12,7 +12,6 @@ in
       darwin.aerospace
       darwin.sketchybar
       darwin.fonts
-      darwin.berkeley-mono
       darwin.user
 
       inputs.home-manager.darwinModules.home-manager

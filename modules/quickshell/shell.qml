@@ -17,7 +17,7 @@ ShellRoot {
             required property var modelData
             screen: modelData
             property var monitor: Hyprland.monitorFor(modelData)
-            readonly property string barFont: Qt.fontFamilies().includes("Berkeley Mono") ? "Berkeley Mono" : "SauceCodePro Nerd Font"
+            readonly property string barFont: Qt.fontFamilies().includes("Berkeley Mono") ? "Berkeley Mono" : "IoskeleyMono Nerd Font Mono"
 
             anchors {
                 top: true
