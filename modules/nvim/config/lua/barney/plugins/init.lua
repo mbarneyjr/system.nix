@@ -56,4 +56,3 @@ require("barney.plugins.cfn")
 -- ai
 require("barney.plugins.ai")
 -- review
-require("barney.plugins.review")

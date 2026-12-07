@@ -4,7 +4,6 @@
       lib,
       config,
       pkgs,
-      self',
       ...
     }:
     let
@@ -89,13 +88,6 @@
               makeWrapper ${neovimBase}/bin/nvim $out/bin/nvim \
                 --set VIMINIT "lua dofile('${initLua}')"
             '';
-          };
-          nvim-full = pkgs.symlinkJoin {
-            name = "nvim-full";
-            paths = [
-              self'.packages.nvim
-              self'.packages.review-nvim-claude-plugin
-            ];
           };
         };
       };

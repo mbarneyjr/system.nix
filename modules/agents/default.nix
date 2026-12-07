@@ -1,13 +1,8 @@
-{ inputs, ... }:
 let
-  agentConfig = pkgs: rec {
-    reviewNvimClaudePlugin =
-      inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.review-nvim-claude-plugin;
-
+  agentConfig = pkgs: {
     context = ./AGENTS.md;
 
     skills = {
-      nvim-review = builtins.readFile ../../packages/review.nvim/skills/nvim-review/SKILL.md;
       i-have-adhd = ./skills/i-have-adhd;
       stop-slop = ./skills/stop-slop;
       rubber-duck = ./skills/rubber-duck;
@@ -19,9 +14,6 @@ let
     };
 
     mcpServers = {
-      review-nvim = {
-        command = "${reviewNvimClaudePlugin}/bin/review-nvim-mcp";
-      };
       nixos = {
         command = "${pkgs.uv}/bin/uvx";
         args = [
@@ -95,7 +87,6 @@ in
           permissions = {
             defaultMode = "bypassPermissions";
             allow = [
-              "mcp__review_nvim"
               "mcp__aws-mcp__aws___read_documentation"
               "mcp__aws-mcp__aws___search_documentation"
               "mcp__aws-mcp__aws___get_regional_availability"
