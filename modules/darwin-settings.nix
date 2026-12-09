@@ -121,6 +121,8 @@ in
       system.activationScripts.postActivation.text = ''
         /usr/bin/pmset -c sleep 0
         /usr/bin/pmset -b sleep 1
+        /bin/mkdir -p /nix/.fseventsd
+        /usr/bin/touch /nix/.fseventsd/ignore
       '';
 
       launchd.daemons.caffeinate.serviceConfig = {
