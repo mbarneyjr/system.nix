@@ -33,14 +33,13 @@
         "Workspace.lightThemeID" = "custom-tokyonight-day";
         "Workspace.interfaceStyle" = "blendTheme";
         "Workspace.paneDensity" = "compact";
-        "Workspace.inactivePaneFadeMode" = "none";
+        "Workspace.inactivePaneContentOpacity" = 1.0;
+        "Workspace.inactivePaneSurfaceOpacity" = 1.0;
         "Workspace.darkUsesExtendedThemePalette" = true;
         "Workspace.lightUsesExtendedThemePalette" = true;
         "Workspace.animationStyle" = "natural";
         "Workspace.appIcon" = "shell";
         "Workspace.appearance" = "system";
-        "Workspace.activityGrouping" = "priority";
-        "Workspace.experiments.isQuickTerminalEnabled" = true;
         "Workspace.experiments.terminalGridAnchor" = "bottom";
         "Workspace.quickTerminalHidesDuringScreenSharing" = false;
         "Workspace.quickTerminalPaneDensity" = "compact";
@@ -77,7 +76,6 @@
         "Workspace.terminalUseThemePalette" = false;
         "Workspace.tintsPanesWithProgramBackground" = true;
         "Workspace.usesPaneGlass" = true;
-        "Workspace.usesStandardInactiveWindowPaneStyles" = false;
         "RexAppUpdateAutomation" = "install";
         "RexAppUpdateChannel" = "snapshot";
         "rex.agents.names-sessions" = true;
