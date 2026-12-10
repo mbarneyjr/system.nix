@@ -12,6 +12,7 @@ in
       taps = {
         "homebrew/homebrew-core" = inputs.homebrew-core;
         "homebrew/homebrew-cask" = inputs.homebrew-cask;
+        "anomalyco/homebrew-tap" = inputs.homebrew-anomalyco-tap;
       };
       mutableTaps = false;
       autoMigrate = true;
@@ -40,6 +41,7 @@ in
         "ghostty"
         "utm@beta"
         "zoom"
+        "anomalyco/tap/hex"
       ];
     };
   };

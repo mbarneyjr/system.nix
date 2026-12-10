@@ -21,6 +21,9 @@
     homebrew-cask.url = "github:homebrew/homebrew-cask";
     homebrew-cask.flake = false;
 
+    homebrew-anomalyco-tap.url = "github:anomalyco/homebrew-tap";
+    homebrew-anomalyco-tap.flake = false;
+
     aws-iam-language-server.url = "github:mbarneyjr/aws-iam-language-server";
     aws-iam-language-server.inputs.nixpkgs.follows = "nixpkgs";
     aws-iam-language-server.inputs.flake-parts.follows = "flake-parts";

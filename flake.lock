@@ -183,6 +183,22 @@
         "type": "github"
       }
     },
+    "homebrew-anomalyco-tap": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796940832,
+        "narHash": "sha256-DhCZeuA8lNpH5YNIvzfJSyX/vq6INIrtoY1ch1q/hMc=",
+        "owner": "anomalyco",
+        "repo": "homebrew-tap",
+        "rev": "b9348c1ac7ddcf81a73df04f741e01d8d99800ea",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anomalyco",
+        "repo": "homebrew-tap",
+        "type": "github"
+      }
+    },
     "homebrew-cask": {
       "flake": false,
       "locked": {
@@ -373,6 +389,7 @@
         "gh-review-nvim": "gh-review-nvim",
         "helium": "helium",
         "home-manager": "home-manager",
+        "homebrew-anomalyco-tap": "homebrew-anomalyco-tap",
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
         "import-tree": "import-tree",
