@@ -1,16 +1,3 @@
-// ==UserScript==
-// @name         AWS Access Portal - Force Light Mode
-// @namespace    http://tampermonkey.net/
-// @version      1.0
-// @description  Automatically sets the AWS Access Portal to Light Mode
-// @author       You
-// @match        https://*.awsapps.com/start/*
-// @run-at       document-idle
-// @grant        none
-// @updateURL    file:///Users/mbarney/.config/tampermonkey/aws-idc-portal-light-mode.user.js
-// @downloadURL  file:///Users/mbarney/.config/tampermonkey/aws-idc-portal-light-mode.user.js
-// ==/UserScript==
-
 (() => {
   const STORAGE_KEY = "awsportal_lightmode_set";
 

@@ -61,8 +61,9 @@
     dark-text.url = "github:vimjoyer/dark-text";
     dark-text.flake = false;
 
-    helium.url = "github:amaanq/helium-flake";
-    helium.inputs.nixpkgs.follows = "nixpkgs";
+    helium-browser.url = "github:0xc000022070/helium-browser-flake";
+    helium-browser.inputs.nixpkgs.follows = "nixpkgs";
+    helium-browser.inputs.home-manager.follows = "home-manager";
   };
 
   outputs =

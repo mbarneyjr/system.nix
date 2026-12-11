@@ -1,15 +1,3 @@
-// ==UserScript==
-// @name         AWS Docs – Force Light Theme
-// @namespace    http://tampermonkey.net/
-// @version      1.0
-// @description  Automatically selects the Light text theme on AWS documentation pages
-// @match        https://docs.aws.amazon.com/*
-// @run-at       document-idle
-// @grant        none
-// @updateURL    file:///Users/mbarney/.config/tampermonkey/aws-docs-light-mode.user.js
-// @downloadURL  file:///Users/mbarney/.config/tampermonkey/aws-docs-light-mode.user.js
-// ==/UserScript==
-
 (() => {
   function isLightMode() {
     return document.body.classList.contains("awsui-polaris-light-mode");

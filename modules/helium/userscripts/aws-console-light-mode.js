@@ -1,15 +1,3 @@
-// ==UserScript==
-// @name         AWS Console – Force Light Theme
-// @namespace    http://tampermonkey.net/
-// @version      1.0
-// @description  Automatically selects the Light visual mode on the AWS Management Console
-// @match        https://*.console.aws.amazon.com/*
-// @run-at       document-idle
-// @grant        none
-// @updateURL    file:///Users/mbarney/.config/tampermonkey/aws-console-light-mode.user.js
-// @downloadURL  file:///Users/mbarney/.config/tampermonkey/aws-console-light-mode.user.js
-// ==/UserScript==
-
 (() => {
   function isDarkMode() {
     return document.body.classList.contains("awsui-polaris-dark-mode");

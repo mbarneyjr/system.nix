@@ -36,7 +36,7 @@ in
             homeManager.agents
             homeManager.ssh
             homeManager.npm
-            homeManager.tampermonkey
+            homeManager.helium
           ];
         };
       }

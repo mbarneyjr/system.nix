@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Userscripts",
+  "description": "Content scripts declared in system.nix",
+  "content_scripts": [
+    {
+      "matches": ["https://*.console.aws.amazon.com/*"],
+      "js": ["aws-console-light-mode.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://docs.aws.amazon.com/*"],
+      "js": ["aws-docs-light-mode.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.awsapps.com/start/*"],
+      "js": ["aws-idc-portal-light-mode.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

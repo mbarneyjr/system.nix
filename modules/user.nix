@@ -38,6 +38,10 @@
           else
             "/home/${config.user.name}";
         home.enableNixpkgsReleaseCheck = false;
+        targets.darwin = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+          linkApps.enable = false;
+          copyApps.enable = true;
+        };
       };
   };
 }
