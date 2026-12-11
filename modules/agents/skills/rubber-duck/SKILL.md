@@ -21,9 +21,6 @@ Use Domain Modelling in your grilling.
 
 Actively build and sharpen the project's domain model as you design.
 This is the _active_ discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise.
-(Merely _reading_ `.local/CONTEXT.md` for vocabulary is not this skill: that's a one-line habit any skill can do.
-This skill is for when you're changing the model, not just consuming it.)
-
 ## File structure
 
 Most repos have a single context:

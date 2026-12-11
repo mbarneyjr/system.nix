@@ -4,13 +4,10 @@ let
 
     skills = {
       i-have-adhd = ./skills/i-have-adhd;
-      stop-slop = ./skills/stop-slop;
-      rubber-duck = ./skills/rubber-duck;
-      caveman = ./skills/caveman;
-      caveman-commit = ./skills/caveman-commit;
-      caveman-review = ./skills/caveman-review;
-      show-me = ./skills/show-me;
       rex-digest = ./skills/rex-digest;
+      rubber-duck = ./skills/rubber-duck;
+      show-me = ./skills/show-me;
+      stop-slop = ./skills/stop-slop;
     };
 
     mcpServers = {

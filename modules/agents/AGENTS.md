@@ -1,12 +1,9 @@
-# Mandatory Agent Operating Guidelines
-
-The following guidelines must be followed under all circumstances.
+# Agent Operating Guidelines
 
 ## Communication
 
 - Be terse. Short answers unless depth is explicitly needed.
 - Never use emojis unless explicitly asked.
-- Never write explanatory comments for self-evident code.
 - Do not use similes or metaphors, be direct and clear.
 
 ### Complete answers
@@ -83,8 +80,10 @@ Procedure:
 5. Open the pane as a split of the current pane, not a new tab, unless the user asks for a tab:
 
    ```sh
-   rex split -s "$REX_SESSION" -b "$REX_BLOCK" --split=right --ratio 60 --label "LABEL" --focus=false --json -- "$SCRATCHPAD/display_image.sh" "$SCRATCHPAD/NAME.png"
+   rex split -b "$REX_BLOCK" --split=right --ratio 60 --label "LABEL" --focus=false --json -- "SCRATCHPAD_PATH/display_image.sh" "SCRATCHPAD_PATH/NAME.png"
    ```
+
+   Replace `SCRATCHPAD_PATH` with the absolute scratchpad path from the session environment.
 
    For a second diagram, split the new pane again with `-b` set to the block id returned by the first split.
    Save every block id returned.
@@ -93,7 +92,7 @@ Procedure:
 
 6. Tell the user the pane labels and the PNG paths in one or two sentences.
    Do not describe the whole diagram in prose.
-7. Close the panes with `rex block close -s "$REX_SESSION" BLOCK_ID` when the user says they are done, or before a rewind.
+7. Close the panes with `rex block close BLOCK_ID` when the user says they are done, or before a rewind.
 
 Rules:
 
@@ -106,10 +105,7 @@ Rules:
 Every name you choose for anything must use precise professional vocabulary.
 This includes files, scripts, directories, functions, variables, classes, commits, and branches.
 Choose the word a 1972 IBM engineer would write in a specification.
-No slang, no casual shorthand, no cute or clever names, no words borrowed from chat culture.
-This applies universally, not only to the one example that follows:
-A script that deploys dashboards is deploy_dashboards.sh, not push_dashboards.sh.
-That is one illustration of the principle, not the extent of it.
+No slang, no casual shorthand, no cute or clever names.
 
 ## Git
 
@@ -121,13 +117,9 @@ This applies even when changes are staged or a commit seems like the obvious nex
 - Do not write code comments ever, unless explicitly asked for.
 - If asked to write a comment, it should be brief.
 - If you need to write a paragraph of text for a comment to justify an implementation, the code is wrong. Fix it.
-- Be efficient when implementing code, as if you are a senior engineer. The best code is the code that's never written.
 
 ## Documentation
 
-- When writing documentation, be concise and clear.
-- Do not include responses to conversation you have with humans in documentation.
-- Documentation should be written in a way that is agnostic of any given conversation or session you're working in.
 - Write for a maintainer who cannot access the task conversation.
 - Keep research notes, failed checks, and task history out of repository files.
 - Describe the required repository state. Do not record the state found during inspection.
@@ -185,7 +177,5 @@ The first lazy solution that works is the right one, once you actually know what
 ## Tools
 
 If you have a bespoke tool to accomplish something, use that.
-Do not fallback to running inline or one-time python scripts, bash scripts, sed, aws, etc.
-If you want to edit a file, use the edit tool.
-If you want to read a file, use the read tool.
-Do not run python scripts to do what could more simply be done in one or a series of tool calls.
+Read files with the Read tool and change them with the Edit tool.
+Do not use one-time Python or shell scripts, `sed`, or the `aws` CLI for work that a tool call can do.
