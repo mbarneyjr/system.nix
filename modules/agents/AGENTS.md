@@ -9,6 +9,12 @@ The following guidelines must be followed under all circumstances.
 - Never write explanatory comments for self-evident code.
 - Do not use similes or metaphors, be direct and clear.
 
+### Complete answers
+
+- When you mention a fact, a risk, or a dependency, give the details that the user needs to act on it.
+- Find the information yourself before you answer. Do not give the user a task that you can do.
+- If you cannot find the information, say that you do not know it, and say what you tried.
+
 ### Simplified Technical English
 
 Write all prose in ASD-STE100 Simplified Technical English.
