@@ -123,6 +123,11 @@ in
         /usr/bin/pmset -b sleep 1
         /bin/mkdir -p /nix/.fseventsd
         /usr/bin/touch /nix/.fseventsd/ignore
+        spotlight_config=/System/Volumes/Data/.Spotlight-V100/VolumeConfiguration.plist
+        if ! /usr/libexec/PlistBuddy -c "Print :Exclusions" "$spotlight_config" | /usr/bin/grep -qxF "    /Users/${flakeConfig.user.name}/dev"; then
+          /usr/libexec/PlistBuddy -c "Add :Exclusions: string /Users/${flakeConfig.user.name}/dev" "$spotlight_config"
+          /usr/bin/killall mds
+        fi
       '';
 
       launchd.daemons.caffeinate.serviceConfig = {
