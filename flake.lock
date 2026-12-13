@@ -265,6 +265,22 @@
         "type": "github"
       }
     },
+    "manim-skill": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1791348649,
+        "narHash": "sha256-H82soi9gZk2DJkWurbKKSYkluvC1vUJ4qMMiir5UPsk=",
+        "owner": "Yusuke710",
+        "repo": "manim-skill",
+        "rev": "a0048d9e265499038f34a9aa58ff16d306b5034c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Yusuke710",
+        "repo": "manim-skill",
+        "type": "github"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -397,13 +413,15 @@
         "homebrew-core": "homebrew-core",
         "import-tree": "import-tree",
         "lsplinks-nvim": "lsplinks-nvim",
+        "manim-skill": "manim-skill",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs",
         "pyproject-build-systems": "pyproject-build-systems",
         "pyproject-nix": "pyproject-nix",
         "rex-navigator-nvim": "rex-navigator-nvim",
-        "uv2nix": "uv2nix"
+        "uv2nix": "uv2nix",
+        "visual-explainer": "visual-explainer"
       }
     },
     "uv2nix": {
@@ -426,6 +444,22 @@
       "original": {
         "owner": "pyproject-nix",
         "repo": "uv2nix",
+        "type": "github"
+      }
+    },
+    "visual-explainer": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795649081,
+        "narHash": "sha256-spqliedOCmKq/RWPUN0AYKO+fATjmLcbOtd5bzBjNuM=",
+        "owner": "nicobailon",
+        "repo": "visual-explainer",
+        "rev": "916b21212eac7ed002d00ef5dd12695099775521",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nicobailon",
+        "repo": "visual-explainer",
         "type": "github"
       }
     }

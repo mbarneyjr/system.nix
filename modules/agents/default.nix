@@ -1,3 +1,4 @@
+{ inputs, ... }:
 let
   agentConfig = pkgs: {
     context = ./AGENTS.md;
@@ -6,7 +7,12 @@ let
       i-have-adhd = ./skills/i-have-adhd;
       rex-digest = ./skills/rex-digest;
       rubber-duck = ./skills/rubber-duck;
-      show-me = ./skills/show-me;
+      show-me = pkgs.runCommandLocal "show-me-skill" { } ''
+        cp -r ${./skills/show-me} $out
+        chmod u+w $out
+        cp -r ${inputs.visual-explainer}/plugins/visual-explainer $out/visual-explainer
+        cp -r ${inputs.manim-skill}/skills/manim-skill $out/manim-skill
+      '';
       stop-slop = ./skills/stop-slop;
     };
 
@@ -25,6 +31,29 @@ let
   };
 in
 {
+  perSystem =
+    { pkgs, ... }:
+    {
+      devShells.show-me = pkgs.mkShell {
+        packages = [
+          (pkgs.python313.withPackages (ps: [
+            ps.manim
+            ps.kokoro
+            ps.soundfile
+            ps.numpy
+            ps.spacy-models.en_core_web_sm
+          ]))
+          (pkgs.texliveMedium.withPackages (ps: [
+            ps.standalone
+            ps.preview
+          ]))
+          pkgs.ffmpeg
+          pkgs.espeak-ng
+          pkgs.nodejs
+        ];
+      };
+    };
+
   flake.modules.homeManager.agents =
     {
       pkgs,
