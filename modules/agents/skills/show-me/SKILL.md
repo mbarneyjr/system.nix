@@ -138,7 +138,7 @@ All tools come from the `show-me` devShell of the system flake. Run every `node`
 nix develop ~/system.nix#show-me -c sh -c '<command>'
 ```
 
-- Do not install anything. Ignore every `uv`, `pip`, `brew`, or `npm` instruction in the bundled skills. The devShell already has Manim, Kokoro, LaTeX, ffmpeg, and Node.js.
+- Do not install anything. Ignore every `uv`, `pip`, `brew`, or `npm` instruction in the bundled skills. The devShell already has Manim, LaTeX, ffmpeg, Node.js, and the `show-me-speech` command.
 - Write all output in `~/.show-me/<slug>/`. `<slug>` is a short kebab-case topic name. Add `-2`, `-3` if the folder exists.
 - Do not write output in the bundled skill directories. They are read-only.
 - Read the source material in place. Do not change the user's files.
@@ -163,7 +163,20 @@ The bundled skill `manim-skill/` makes the clips, and `visual-explainer/` makes 
    - A list of fixed terms. Use one term for each thing in the narration, the clips, and the page.
    - Sections in teaching order. Start with the problem that a beginner can understand.
    - For each section: an id, a title, one key idea, the facts with their sources, the narration lines, and a visual note.
-3. **Clips.** Read `<SKILL_DIR>/manim-skill/SKILL.md` and the files that it names, and follow its workflow. Set `MANIM_SKILL_HOME=~/.show-me/<slug>/manim-work`. Then make these files in `~/.show-me/<slug>/clips/`:
+   - Write the narration as a patient teacher who works through the idea with the listener:
+     - Open each section with a question or a problem that the listener can think about.
+     - Write short sentences, with one idea in each narration line.
+     - Tell the listener where to look: "Notice that...", "Look at what happens when...".
+     - Show a concrete example before the general rule.
+     - Give the key result its own short narration line, so that the animation can wait for it.
+3. **Clips.** Read `<SKILL_DIR>/manim-skill/SKILL.md` and the files that it names, and follow its workflow. Set `MANIM_SKILL_HOME=~/.show-me/<slug>/manim-work`. For speech, use the Fish Audio Drama 3 model, not Kokoro:
+   - In Phase 2, run `show-me-speech --narration narration.txt` in place of `tts-generate.py`. It writes the same `voiceover.mp3` and `timestamps.json`, and it accepts `--bust <index or text fragment>`.
+   - Write file names, acronyms, and commands as they appear on screen, for example `package.json` and `AWS`. The model pronounces them correctly.
+   - Do not put square brackets in narration lines. The model reads text in brackets as a delivery cue.
+   - Do not use `--voice`. The command always uses one fixed reference voice.
+   - `show-me-speech` runs only on Apple silicon. On other systems, make silent clips and tell the user.
+
+   Then make these files in `~/.show-me/<slug>/clips/`:
    - `<id>.mp4` for each section. Use the outline narration word for word. Each clip has only the audio for its section: cut `voiceover.mp3` from the start of the first line to the end of the last line of the section, with the times in `timestamps.json`. Use H.264, AAC, `-movflags +faststart`, 1920x1080, 30 fps.
    - `<id>.jpg`, a poster frame for each clip.
    - `full.mp4`, all sections in order.

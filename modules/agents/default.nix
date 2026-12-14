@@ -32,24 +32,45 @@ let
 in
 {
   perSystem =
-    { pkgs, ... }:
+    { pkgs, lib, ... }:
+    let
+      speechWorkspace = inputs.uv2nix.lib.workspace.loadWorkspace { workspaceRoot = ./show-me-speech; };
+      speechPythonSet =
+        (pkgs.callPackage inputs.pyproject-nix.build.packages { python = pkgs.python313; }).overrideScope
+          (
+            lib.composeManyExtensions [
+              inputs.pyproject-build-systems.overlays.default
+              (speechWorkspace.mkPyprojectOverlay { sourcePreference = "wheel"; })
+              (final: prev: {
+                mlx = prev.mlx.overrideAttrs (old: {
+                  postFixup = (old.postFixup or "") + ''
+                    install_name_tool -add_rpath ${final.mlx-metal}/${final.python.sitePackages}/mlx/lib \
+                      $out/${final.python.sitePackages}/mlx/core.cpython-313-darwin.so
+                  '';
+                });
+              })
+            ]
+          );
+      speechEnvironment = speechPythonSet.mkVirtualEnv "show-me-speech-environment" speechWorkspace.deps.default;
+    in
     {
       devShells.show-me = pkgs.mkShell {
         packages = [
           (pkgs.python313.withPackages (ps: [
             ps.manim
-            ps.kokoro
-            ps.soundfile
             ps.numpy
-            ps.spacy-models.en_core_web_sm
           ]))
           (pkgs.texliveMedium.withPackages (ps: [
             ps.standalone
             ps.preview
           ]))
           pkgs.ffmpeg
-          pkgs.espeak-ng
           pkgs.nodejs
+        ]
+        ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
+          (pkgs.writeShellScriptBin "show-me-speech" ''
+            exec ${speechEnvironment}/bin/python ${./show-me-speech}/speech-generate.py "$@"
+          '')
         ];
       };
     };
