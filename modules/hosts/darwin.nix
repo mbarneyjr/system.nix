@@ -30,6 +30,7 @@ in
             homeManager.tmux
             homeManager.ghostty
             homeManager.rex
+            homeManager.hex
             homeManager.wallpaper
             homeManager.awsume
             homeManager.awsuse
