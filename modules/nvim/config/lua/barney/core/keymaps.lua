@@ -13,6 +13,11 @@ key.nmap("<leader>bn", "<cmd>bnext<CR>", "Next buffer")
 
 key.nmap("<c-/>", "<cmd>noh<cr>", "Clear search highlight")
 
+key.nmap("<Esc>", function()
+  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+  vim.cmd("nohlsearch")
+end, "Clear multicursors and search highlight")
+
 key.nmap("<leader>w", "<cmd>set wrap!<CR>", "Toggle wrap")
 
 key.nmap("<C-M-j>", "<cmd>m .+1<CR>==", "Move line down")
