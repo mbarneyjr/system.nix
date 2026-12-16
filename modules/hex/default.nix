@@ -18,6 +18,7 @@
           };
           meetings = {
             enabled = true;
+            stop_when_call_ends = true;
             recording_indicator_corner = "top_left";
             recording_indicator_display = "3";
             export = {
