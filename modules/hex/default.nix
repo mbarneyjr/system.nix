@@ -31,6 +31,26 @@
                 label = "Zoom";
                 policy = "always_record";
               }
+              {
+                key = "meet.google.com";
+                label = "Google Meet";
+                policy = "always_record";
+              }
+              {
+                key = "com.microsoft.teams2";
+                label = "Microsoft Teams";
+                policy = "always_record";
+              }
+              {
+                key = "com.tinyspeck.slackmacgap";
+                label = "Slack";
+                policy = "always_record";
+              }
+              {
+                key = "com.webex.meetingmanager";
+                label = "Webex";
+                policy = "always_record";
+              }
             ];
             calendar = {
               remind = false;
