@@ -27,6 +27,12 @@ let
         type = "http";
         url = "https://aws-mcp.us-east-1.api.aws/mcp";
       };
+      hex = {
+        command = "/opt/homebrew/bin/hex";
+        args = [
+          "mcp"
+        ];
+      };
     };
   };
 in
