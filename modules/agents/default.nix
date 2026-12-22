@@ -4,6 +4,7 @@ let
     context = ./AGENTS.md;
 
     skills = {
+      code-walkthrough = ./skills/code-walkthrough;
       i-have-adhd = ./skills/i-have-adhd;
       rex-digest = ./skills/rex-digest;
       rubber-duck = ./skills/rubber-duck;
