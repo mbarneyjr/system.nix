@@ -15,6 +15,7 @@ let
         cp -r ${inputs.manim-skill}/skills/manim-skill $out/manim-skill
       '';
       stop-slop = ./skills/stop-slop;
+      tts = ./skills/tts;
     };
 
     mcpServers = {
@@ -39,27 +40,7 @@ let
 in
 {
   perSystem =
-    { pkgs, lib, ... }:
-    let
-      speechWorkspace = inputs.uv2nix.lib.workspace.loadWorkspace { workspaceRoot = ./show-me-speech; };
-      speechPythonSet =
-        (pkgs.callPackage inputs.pyproject-nix.build.packages { python = pkgs.python313; }).overrideScope
-          (
-            lib.composeManyExtensions [
-              inputs.pyproject-build-systems.overlays.default
-              (speechWorkspace.mkPyprojectOverlay { sourcePreference = "wheel"; })
-              (final: prev: {
-                mlx = prev.mlx.overrideAttrs (old: {
-                  postFixup = (old.postFixup or "") + ''
-                    install_name_tool -add_rpath ${final.mlx-metal}/${final.python.sitePackages}/mlx/lib \
-                      $out/${final.python.sitePackages}/mlx/core.cpython-313-darwin.so
-                  '';
-                });
-              })
-            ]
-          );
-      speechEnvironment = speechPythonSet.mkVirtualEnv "show-me-speech-environment" speechWorkspace.deps.default;
-    in
+    { pkgs, ... }:
     {
       devShells.show-me = pkgs.mkShell {
         packages = [
@@ -73,11 +54,6 @@ in
           ]))
           pkgs.ffmpeg
           pkgs.nodejs
-        ]
-        ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
-          (pkgs.writeShellScriptBin "show-me-speech" ''
-            exec ${speechEnvironment}/bin/python ${./show-me-speech}/speech-generate.py "$@"
-          '')
         ];
       };
     };
@@ -98,6 +74,8 @@ in
           export CLAUDE_CODE_USE_BEDROCK=1
           exec ${pkgs.claude-code}/bin/claude "$@"
         '')
+        pkgs.pocket-tts
+        pkgs.sox
       ]
       ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
         pkgs.openusage

@@ -138,7 +138,7 @@ All tools come from the `show-me` devShell of the system flake. Run every `node`
 nix develop ~/system.nix#show-me -c sh -c '<command>'
 ```
 
-- Do not install anything. Ignore every `uv`, `pip`, `brew`, or `npm` instruction in the bundled skills. The devShell already has Manim, LaTeX, ffmpeg, Node.js, and the `show-me-speech` command.
+- Do not install anything. Ignore every `uv`, `pip`, `brew`, or `npm` instruction in the bundled skills. The devShell already has Manim, LaTeX, ffmpeg, and Node.js. The `pocket-tts` command is in the user profile.
 - Write all output in `~/.show-me/<slug>/`. `<slug>` is a short kebab-case topic name. Add `-2`, `-3` if the folder exists.
 - Do not write output in the bundled skill directories. They are read-only.
 - Read the source material in place. Do not change the user's files.
@@ -169,12 +169,24 @@ The bundled skill `manim-skill/` makes the clips, and `visual-explainer/` makes 
      - Tell the listener where to look: "Notice that...", "Look at what happens when...".
      - Show a concrete example before the general rule.
      - Give the key result its own short narration line, so that the animation can wait for it.
-3. **Clips.** Read `<SKILL_DIR>/manim-skill/SKILL.md` and the files that it names, and follow its workflow. Set `MANIM_SKILL_HOME=~/.show-me/<slug>/manim-work`. For speech, use the Fish Audio Drama 3 model, not Kokoro:
-   - In Phase 2, run `show-me-speech --narration narration.txt` in place of `tts-generate.py`. It writes the same `voiceover.mp3` and `timestamps.json`, and it accepts `--bust <index or text fragment>`.
+3. **Clips.** Read `<SKILL_DIR>/manim-skill/SKILL.md` and the files that it names, and follow its workflow. Set `MANIM_SKILL_HOME=~/.show-me/<slug>/manim-work`. For speech, use Pocket TTS, not Kokoro:
+   - In Phase 2, do these steps in place of `tts-generate.py`:
+     1. For each narration line, run `pocket-tts generate --quiet --text "<line>" --output-path speech/<index>.wav`. `<index>` has three digits and starts at `000`.
+     2. Read the duration of each WAV file with `ffprobe`. Write `timestamps.json`. Each line starts at the end of the previous line:
+
+        ```json
+        {
+          "total_duration_s": 3.529,
+          "subtitles": [
+            { "index": 0, "text": "<line>", "start_s": 0.0, "end_s": 3.529, "duration_s": 3.529 }
+          ]
+        }
+        ```
+
+     3. Write `speech/list.txt` with one `file '<index>.wav'` entry for each line. Join the files: `ffmpeg -y -f concat -i speech/list.txt -codec:a libmp3lame -q:a 2 voiceover.mp3`.
+   - To correct one line, generate its WAV file again, then do steps 2 and 3 again.
    - Write file names, acronyms, and commands as they appear on screen, for example `package.json` and `AWS`. The model pronounces them correctly.
-   - Do not put square brackets in narration lines. The model reads text in brackets as a delivery cue.
-   - Do not use `--voice`. The command always uses one fixed reference voice.
-   - `show-me-speech` runs only on Apple silicon. On other systems, make silent clips and tell the user.
+   - Do not use `--voice`. Use the default voice for all lines.
 
    Then make these files in `~/.show-me/<slug>/clips/`:
    - `<id>.mp4` for each section. Use the outline narration word for word. Each clip has only the audio for its section: cut `voiceover.mp3` from the start of the first line to the end of the last line of the section, with the times in `timestamps.json`. Use H.264, AAC, `-movflags +faststart`, 1920x1080, 30 fps.
