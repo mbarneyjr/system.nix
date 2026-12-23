@@ -14,6 +14,24 @@
         enable = true;
         setAsDefaultBrowser = pkgs.stdenv.hostPlatform.isLinux;
         profiles.default.services.browserUpdates = false;
+        profiles.default.settings.bookmark_bar.show_on_all_tabs = true;
+        profiles.work.services.browserUpdates = false;
+        profiles.work.settings.bookmark_bar.show_on_all_tabs = true;
+        profiles.default.settings.extensions.external_uninstalls = [ "pfdpdjehhdefhccflemdljlgidemmdnp" ];
+        profiles.work.settings.extensions.external_uninstalls = [ "gbbacdmgjdfajabgglpjifcedoajdimg" ];
+        localState.profile.info_cache.Default.name = "Personal";
+        localState.profile.info_cache.Default.is_using_default_name = false;
+        localState.profile.info_cache.work.name = "Work";
+        localState.profile.info_cache.work.is_using_default_name = false;
+        extensions = [
+          { id = "dbepggeogbaibhgnhhndojpepiihcmeb"; } # Vimium
+          { id = "aeblfdkhhhdcdjpifhhbdiojplfjncoa"; } # 1Password
+          { id = "hdannnflhlmdablckfkjpleikpphncik"; } # YouTube Playback Speed Control
+          { id = "kgjfgplpablkjnlkjmjdecgdpfankdle"; } # Zoom Chrome Extension
+          { id = "fcoeoabgfenejglbffodgkkbkcdhcgfn"; } # Claude
+          { id = "gbbacdmgjdfajabgglpjifcedoajdimg"; } # Oceanic
+          { id = "pfdpdjehhdefhccflemdljlgidemmdnp"; } # Solid Green theme
+        ];
       };
 
       home.activation.heliumUserscripts = lib.hm.dag.entryAfter [ "writeBoundary" ] ''

@@ -1,0 +1,93 @@
+[
+  {
+    "title": "AWS",
+    "children": [
+      {
+        "title": "AWS:mbarney",
+        "url": "https://mbarney.awsapps.com/start#/"
+      }
+    ]
+  },
+  {
+    "title": "Dev",
+    "children": [
+      {
+        "title": "Hacker News",
+        "url": "https://news.ycombinator.com/"
+      }
+    ]
+  },
+  {
+    "title": "Gaming",
+    "children": [
+      {
+        "title": "Planet Minecraft",
+        "url": "https://www.planetminecraft.com/"
+      },
+      {
+        "title": "Minecraft Forum",
+        "url": "https://www.minecraftforum.net/"
+      }
+    ]
+  },
+  {
+    "title": "References",
+    "children": [
+      {
+        "title": "Website Inspiration",
+        "children": [
+          {
+            "title": "home - mel",
+            "url": "https://melqtx.com/"
+          }
+        ]
+      },
+      {
+        "title": "Kickball/awesome-selfhosted: This is a list of Free Software network services and web applications which can be hosted locally. Selfhosting is the process of locally hosting and managing applications instead of renting from SaaS providers.",
+        "url": "https://github.com/Kickball/awesome-selfhosted"
+      },
+      {
+        "title": "[GEN III] Mystery Gift Tool - Nintendo Events, Wondercards, e-Trainer cards and e-Berry editor (and more!) - Saves - Tools - Project Pokemon Forums",
+        "url": "https://projectpokemon.org/home/forums/topic/39184-gen-iii-mystery-gift-tool-nintendo-events-wondercards-e-trainer-cards-and-e-berry-editor-and-more/"
+      },
+      {
+        "title": "[GEN 3] Mystery Event/Gift Research - Saves - Research - Project Pokemon Forums",
+        "url": "https://projectpokemon.org/home/forums/topic/35903-gen-3-mystery-eventgift-research/page/50/"
+      }
+    ]
+  },
+  {
+    "title": "Shopping",
+    "children": [
+      {
+        "title": "Retro Modding",
+        "url": "https://www.retromodding.com/"
+      },
+      {
+        "title": "Lukie Games",
+        "url": "https://www.lukiegames.com/"
+      },
+      {
+        "title": "Ubiquiti Store",
+        "url": "https://store.ui.com/"
+      }
+    ]
+  },
+  {
+    "title": "Tools",
+    "children": [
+      {
+        "title": "UniFi Portal",
+        "url": "https://unifi.ui.com/dashboard"
+      },
+      {
+        "title": "AWS service endpoints by region and IPv6 support",
+        "url": "https://awsipv6.neveragain.de/"
+      },
+      {
+        "title": "Nixpkgs-tracker",
+        "url": "https://nixpkgs-tracker.ocfox.me/"
+      }
+    ]
+  }
+]
