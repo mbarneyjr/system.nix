@@ -128,6 +128,10 @@
             run = "move-node-to-workspace 2";
           }
           {
+            "if".app-id = "net.imput.helium";
+            run = "move-node-to-workspace 2";
+          }
+          {
             "if".app-id = "com.mitchellh.ghostty";
             run = "move-node-to-workspace 3";
           }
