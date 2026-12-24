@@ -7,32 +7,44 @@
       pkgs,
       ...
     }:
+    let
+      sharedProfile = {
+        services.browserUpdates = false;
+        appearance.layout = "compact";
+        settings.bookmark_bar.show_on_all_tabs = true;
+        settings.webkit.webprefs.fonts.fixed.Zyyy = "IoskeleyMono Nerd Font Mono";
+        settings.browser.theme.color_variant2 = 1;
+        settings.browser.theme.is_grayscale2 = false;
+        settings.extensions.theme.id = "user_color_theme_id";
+        settings.profile.using_custom_avatar = true;
+      };
+      sharedProfileRecord = {
+        is_using_default_name = false;
+        is_using_custom_avatar = true;
+        custom_avatar_picture_file_name = "Custom Avatar Picture.png";
+      };
+    in
     {
       imports = [ inputs.helium-browser.homeModules.default ];
 
       programs.helium-browser = {
         enable = true;
         setAsDefaultBrowser = pkgs.stdenv.hostPlatform.isLinux;
-        profiles.default.services.browserUpdates = false;
-        profiles.default.settings.bookmark_bar.show_on_all_tabs = true;
-        profiles.work.services.browserUpdates = false;
-        profiles.work.settings.bookmark_bar.show_on_all_tabs = true;
-        profiles.default.settings.extensions.external_uninstalls = [ "pfdpdjehhdefhccflemdljlgidemmdnp" ];
-        profiles.work.settings.extensions.external_uninstalls = [ "gbbacdmgjdfajabgglpjifcedoajdimg" ];
-        localState.profile.info_cache.Default.name = "Personal";
-        localState.profile.info_cache.Default.is_using_default_name = false;
-        localState.profile.info_cache.work.name = "Work";
-        localState.profile.info_cache.work.is_using_default_name = false;
+        profiles.default = lib.recursiveUpdate sharedProfile { settings.browser.theme.user_color2 = -16622996; };
+        profiles.work = lib.recursiveUpdate sharedProfile { settings.browser.theme.user_color2 = -13670845; };
+        localState.profile.info_cache.Default = sharedProfileRecord // { name = "Personal"; };
+        localState.profile.info_cache.work = sharedProfileRecord // { name = "Work"; };
         extensions = [
           { id = "dbepggeogbaibhgnhhndojpepiihcmeb"; } # Vimium
           { id = "aeblfdkhhhdcdjpifhhbdiojplfjncoa"; } # 1Password
           { id = "hdannnflhlmdablckfkjpleikpphncik"; } # YouTube Playback Speed Control
           { id = "kgjfgplpablkjnlkjmjdecgdpfankdle"; } # Zoom Chrome Extension
           { id = "fcoeoabgfenejglbffodgkkbkcdhcgfn"; } # Claude
-          { id = "gbbacdmgjdfajabgglpjifcedoajdimg"; } # Oceanic
-          { id = "pfdpdjehhdefhccflemdljlgidemmdnp"; } # Solid Green theme
         ];
       };
+
+      home.file."Library/Application Support/net.imput.helium/Default/Custom Avatar Picture.png".source = ../../assets/avatar.png;
+      home.file."Library/Application Support/net.imput.helium/work/Custom Avatar Picture.png".source = ../../assets/avatar.png;
 
       home.activation.heliumUserscripts = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         state="${config.xdg.stateHome}/helium-userscripts"

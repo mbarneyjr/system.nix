@@ -70,6 +70,7 @@ in
             "/Applications/TickTick.app"
             "/Applications/Slack.app"
             "/Applications/Google Chrome.app"
+            "/Users/${flakeConfig.user.name}/Applications/Home Manager Apps/Helium.app"
             "/Applications/Ghostty.app"
             "/Applications/Rex.app"
           ];

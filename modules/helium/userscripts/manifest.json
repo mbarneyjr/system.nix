@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Userscripts",
+  "name": "system.nix",
   "description": "Content scripts and bookmarks declared in system.nix",
   "permissions": ["bookmarks"],
   "background": {
