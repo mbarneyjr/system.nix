@@ -43,6 +43,11 @@
         ];
       };
 
+      targets.darwin.defaults."net.imput.helium".NSUserKeyEquivalents = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+        "Select Previous Tab" = "^$h";
+        "Select Next Tab" = "^$l";
+      };
+
       home.file."Library/Application Support/net.imput.helium/Default/Custom Avatar Picture.png".source = ../../assets/avatar.png;
       home.file."Library/Application Support/net.imput.helium/work/Custom Avatar Picture.png".source = ../../assets/avatar.png;
 
