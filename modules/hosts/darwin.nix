@@ -35,6 +35,7 @@ in
             homeManager.awsume
             homeManager.awsuse
             homeManager.agents
+            homeManager.text-to-speech
             homeManager.ssh
             homeManager.npm
             homeManager.helium

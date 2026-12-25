@@ -1,0 +1,5 @@
+[project]
+name = "text-to-speech-environment"
+version = "0"
+requires-python = ">=3.11"
+dependencies = ["mlx-audio[server]==0.6.10"]

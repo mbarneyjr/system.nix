@@ -65,9 +65,6 @@
     helium-browser.inputs.nixpkgs.follows = "nixpkgs";
     helium-browser.inputs.home-manager.follows = "home-manager";
 
-    visual-explainer.url = "github:nicobailon/visual-explainer";
-    visual-explainer.flake = false;
-
     manim-skill.url = "github:Yusuke710/manim-skill";
     manim-skill.flake = false;
   };

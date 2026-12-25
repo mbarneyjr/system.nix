@@ -11,11 +11,9 @@ let
       show-me = pkgs.runCommandLocal "show-me-skill" { } ''
         cp -r ${./skills/show-me} $out
         chmod u+w $out
-        cp -r ${inputs.visual-explainer}/plugins/visual-explainer $out/visual-explainer
         cp -r ${inputs.manim-skill}/skills/manim-skill $out/manim-skill
       '';
       stop-slop = ./skills/stop-slop;
-      tts = ./skills/tts;
     };
 
     mcpServers = {
@@ -53,7 +51,6 @@ in
             ps.preview
           ]))
           pkgs.ffmpeg
-          pkgs.nodejs
         ];
       };
     };
@@ -74,8 +71,6 @@ in
           export CLAUDE_CODE_USE_BEDROCK=1
           exec ${pkgs.claude-code}/bin/claude "$@"
         '')
-        pkgs.pocket-tts
-        pkgs.sox
       ]
       ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
         pkgs.openusage
