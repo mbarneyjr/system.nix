@@ -17,6 +17,10 @@
         $aerospace layout floating
         /usr/bin/osascript -l JavaScript ${centerWindowJs} "$screen" "$pid"
       '';
+      listeningModeToggle = pkgs.runCommandCC "airpods-listening-mode-toggle" { } ''
+        mkdir -p $out/bin
+        $CC ${./airpods-listening-mode-toggle.c} -framework CoreAudio -o $out/bin/airpods-listening-mode-toggle
+      '';
     in
     {
       environment.systemPackages = [ centerToggle ];
@@ -91,6 +95,7 @@
           alt-shift-f = "fullscreen";
           alt-shift-c = "exec-and-forget ${centerToggle}/bin/aerospace-center-toggle";
           alt-shift-d = "exec-and-forget /usr/bin/osascript -e 'tell application \"System Events\" to tell appearance preferences to set dark mode to not dark mode'";
+          alt-shift-t = "exec-and-forget ${listeningModeToggle}/bin/airpods-listening-mode-toggle";
         };
         mode.service.binding = {
           esc = [
