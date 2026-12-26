@@ -1,4 +1,4 @@
-{ ... }:
+{ inputs, ... }:
 {
   flake.modules.homeManager.rex =
     { lib, pkgs, ... }:
@@ -11,6 +11,16 @@
         ];
         text = builtins.readFile ./rex-switch-session.sh;
       };
+      clipboardRead =
+        if pkgs.stdenv.hostPlatform.isDarwin then
+          ''{ "/usr/bin/pbpaste" }''
+        else
+          ''{ "${pkgs.wl-clipboard}/bin/wl-paste", "--no-newline" }'';
+      clipboardWrite =
+        if pkgs.stdenv.hostPlatform.isDarwin then
+          ''{ "/usr/bin/pbcopy" }''
+        else
+          ''{ "${pkgs.wl-clipboard}/bin/wl-copy" }'';
     in
     {
       home.packages = [
@@ -52,6 +62,7 @@
         "Workspace.cursorShadersEnabled" = false;
         "Workspace.shellIconTheme" = "themedAlt";
         "Workspace.showsActivePaneBorder" = true;
+        "Workspace.showsKeySequenceHints" = false;
         "Workspace.showsPaneHeaders" = false;
         "Workspace.sidebarCollapsed" = false;
         "Workspace.sidebarPosition" = "left";
@@ -90,6 +101,9 @@
       xdg.configFile."rex/navigator.lua".source = ./navigator.lua;
       xdg.configFile."rex/init.lua".text = ''
         local REX_SWITCH_SESSION = "${switchSession}/bin/rex-switch-session"
+        local NVIM = "${inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.nvim}/bin/nvim"
+        local CLIPBOARD_READ = ${clipboardRead}
+        local CLIPBOARD_WRITE = ${clipboardWrite}
         ${builtins.readFile ./init.lua}
       '';
     };

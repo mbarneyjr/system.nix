@@ -90,7 +90,7 @@ Before you load the plan, read each range again and make sure that `first` and `
 Each Neovim instance in a Rex pane listens on a socket named after its block:
 
 ```text
-~/.local/state/nvim/walkthrough/<block ID without the "block:" prefix>.sock
+~/.local/state/nvim/rex/<block ID without the "block:" prefix>.sock
 ```
 
 1. List the blocks of the session: `rex block ls --json`.

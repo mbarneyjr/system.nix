@@ -139,7 +139,125 @@ rex.action({
 	end,
 })
 
+local function perform_client_action(ctx, action, args)
+	local performed, err = rex.client.perform({
+		session_id = ctx.session_id,
+		block_id = ctx.block_id,
+		action = action,
+		args = args,
+	})
+	if performed == nil then
+		error(err, 0)
+	end
+end
+
+rex.action({
+	name = "open_reference",
+	title = "Open Reference Under Copy Mode Cursor",
+	run = function(ctx)
+		local utf8_locale = { LC_ALL = "en_US.UTF-8" }
+		local clipboard = rex.exec(CLIPBOARD_READ, { env = utf8_locale })
+		perform_client_action(ctx, "pane.copy_mode.move", { to = "right" })
+		perform_client_action(ctx, "pane.copy_mode.move", { to = "big_word_backward" })
+		perform_client_action(ctx, "pane.copy_mode.move", { to = "big_word_end", select = true })
+		perform_client_action(ctx, "pane.copy_mode.yank")
+		local word = rex.exec(CLIPBOARD_READ, { env = utf8_locale }).stdout
+		rex.exec(CLIPBOARD_WRITE, { stdin = clipboard.stdout, env = utf8_locale })
+
+		local reference = word:gsub("^%a+%(", ""):gsub("^[%s%(%[{<\"'`]+", ""):gsub("[%s%)%]}>\"'`,;:%.!?]+$", "")
+		if reference == "" then
+			error("no reference under the cursor", 0)
+		end
+		if reference:match("^https?://") then
+			rex.client.queue("client.url.open", { url = reference })
+			return
+		end
+
+		local process, process_err = rex.block.call("com.superlogical.terminal", "process", {
+			session_id = ctx.session_id,
+			block_id = ctx.block_id,
+		})
+		if process == nil then
+			error(process_err, 0)
+		end
+		local cwd = process.foreground and process.foreground.cwd or os.getenv("HOME")
+		local path, line, column = reference:match("^([^:]+):(%d+):?(%d*)")
+		path = (path or reference):gsub("^~/", os.getenv("HOME") .. "/")
+		if path:sub(1, 1) ~= "/" then
+			path = cwd .. "/" .. path
+		end
+		local file = io.open(path, "r")
+		if file == nil then
+			error("no such file: " .. path, 0)
+		end
+		file:close()
+		local cursor = line and ("cursor(%d, %d)"):format(line, tonumber(column) or 1)
+
+		local listing, listing_err = rex.session.list_blocks({ session_id = ctx.session_id })
+		if listing == nil then
+			error(listing_err, 0)
+		end
+		local source_window_id
+		for _, block in ipairs(listing.blocks) do
+			if block.block_id == ctx.block_id then
+				source_window_id = block.window_id
+			end
+		end
+		local candidates = {}
+		for _, block in ipairs(listing.blocks) do
+			if block.window_id == source_window_id then
+				table.insert(candidates, 1, block)
+			elseif block.window_id then
+				table.insert(candidates, block)
+			end
+		end
+		for _, block in ipairs(candidates) do
+			local socket = ("%s/.local/state/nvim/rex/%s.sock"):format(os.getenv("HOME"), (block.block_id:gsub("^block:", "")))
+			local opened = rex.exec({ NVIM, "--server", socket, "--remote-expr", "1" }, { timeout = 2 })
+			if opened and opened.ok then
+				opened = rex.exec({ NVIM, "--server", socket, "--remote", path }, { timeout = 5 })
+				if not opened.ok then
+					error(opened.stderr, 0)
+				end
+				if cursor then
+					rex.exec({ NVIM, "--server", socket, "--remote-expr", cursor }, { timeout = 5 })
+				end
+				local focused, focus_err = rex.session.focus_block({
+					session_id = ctx.session_id,
+					block_id = block.block_id,
+				})
+				if focused == nil then
+					error(focus_err, 0)
+				end
+				rex.client.queue("session.select", { session_id = ctx.session_id, window_id = block.window_id })
+				return
+			end
+		end
+
+		local command = { "nvim", path }
+		if cursor then
+			command = { "nvim", "+call " .. cursor, path }
+		end
+		local split, split_err = rex.session.new_split({
+			session_id = ctx.session_id,
+			anchor_id = ctx.block_id,
+			direction = "horizontal",
+			side = "after",
+			focus = true,
+			layout = rex.layout.block({
+				flavor = "com.superlogical.terminal.shell",
+				options = { command = command, cwd = cwd },
+			}),
+		})
+		if split == nil then
+			error(split_err, 0)
+		end
+	end,
+})
+
 rex.bind("ctrl+b>b", "fork_agent_session")
+rex.bind("copy/g>x", "open_reference")
+rex.bind("copy/g>g", "pane.copy_mode.move", { to = "history_top" })
 rex.bind("ctrl+f", "sessionizer")
 rex.bind("ctrl+;", "switch_session")
 rex.bind("ctrl+shift+;", "switch_session")
