@@ -229,7 +229,12 @@ rex.action({
 				if focused == nil then
 					error(focus_err, 0)
 				end
-				rex.client.queue("session.select", { session_id = ctx.session_id, window_id = block.window_id })
+				perform_client_action(
+					ctx,
+					"session.select",
+					{ session_id = ctx.session_id, window_id = block.window_id }
+				)
+				rex.client.perform({ session_id = ctx.session_id, action = "client.mode.exit_all" })
 				return
 			end
 		end
@@ -252,11 +257,13 @@ rex.action({
 		if split == nil then
 			error(split_err, 0)
 		end
+		rex.client.perform({ session_id = ctx.session_id, action = "client.mode.exit_all" })
 	end,
 })
 
 rex.bind("ctrl+b>b", "fork_agent_session")
-rex.bind("cmd+o", "open_reference")
+rex.bind("copy/g>x", "open_reference")
+rex.bind("copy/g>g", "pane.copy_mode.move", { to = "history_top" })
 rex.bind("ctrl+f", "sessionizer")
 rex.bind("ctrl+;", "switch_session")
 rex.bind("ctrl+shift+;", "switch_session")
