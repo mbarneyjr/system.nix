@@ -9,7 +9,7 @@
     }:
     let
       sharedProfile = {
-        services.browserUpdates = false;
+        services.browserUpdates = true;
         appearance.layout = "compact";
         settings.bookmark_bar.show_on_all_tabs = true;
         settings.webkit.webprefs.fonts.fixed.Zyyy = "IoskeleyMono Nerd Font Mono";
@@ -43,6 +43,7 @@
         ];
       };
 
+      targets.darwin.defaults."net.imput.helium".SUAutomaticallyUpdate = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin false;
       targets.darwin.defaults."net.imput.helium".NSUserKeyEquivalents = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
         "Select Previous Tab" = "^$h";
         "Select Next Tab" = "^$l";
