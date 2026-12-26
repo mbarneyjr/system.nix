@@ -256,8 +256,7 @@ rex.action({
 })
 
 rex.bind("ctrl+b>b", "fork_agent_session")
-rex.bind("copy/g>x", "open_reference")
-rex.bind("copy/g>g", "pane.copy_mode.move", { to = "history_top" })
+rex.bind("cmd+o", "open_reference")
 rex.bind("ctrl+f", "sessionizer")
 rex.bind("ctrl+;", "switch_session")
 rex.bind("ctrl+shift+;", "switch_session")

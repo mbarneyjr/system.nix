@@ -62,7 +62,6 @@
         "Workspace.cursorShadersEnabled" = false;
         "Workspace.shellIconTheme" = "themedAlt";
         "Workspace.showsActivePaneBorder" = true;
-        "Workspace.showsKeySequenceHints" = false;
         "Workspace.showsPaneHeaders" = false;
         "Workspace.sidebarCollapsed" = false;
         "Workspace.sidebarPosition" = "left";
