@@ -7,6 +7,7 @@ let
       animate = ./skills/animate;
       code-walkthrough = ./skills/code-walkthrough;
       guided-lesson = ./skills/guided-lesson;
+      fork-session = ./skills/fork-session;
       i-have-adhd = ./skills/i-have-adhd;
       rex-digest = ./skills/rex-digest;
       rubber-duck = ./skills/rubber-duck;
