@@ -61,9 +61,9 @@ nix develop ~/system.nix#show-me -c sh -c '<command>'
 3. **Clips.** Read `<SKILL_DIR>/manim-skill/SKILL.md` and the files that it names, and follow its workflow.
    Set `MANIM_SKILL_HOME=~/.show-me/<slug>/manim-work`.
    In Phase 2, do not run `tts-generate.py`.
-   Make its two output files with the `tts` skill.
-   If the `tts` skill is not installed, make silent clips and tell the user.
-   1. For each narration line, generate `speech/<index>.wav` with steps 1 and 2 of the `tts` skill.
+   Make its two output files with the `tts` command.
+   If the `tts` command is not installed, make silent clips and tell the user.
+   1. For each narration line, run `tts save speech/<index>.wav "<line>"`.
       `<index>` has three digits and starts at `000`.
    2. Write `timestamps.json` from the `ffprobe` duration of each file.
       Each line starts at the end of the previous line:

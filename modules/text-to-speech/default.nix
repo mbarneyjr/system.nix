@@ -25,6 +25,14 @@
     {
       programs.claude-code.skills.tts = ./skill;
 
+      home.packages = [
+        (pkgs.writeShellApplication {
+          name = "tts";
+          text = builtins.readFile ./tts.sh;
+          runtimeEnv.VOICE_REFERENCE = ./voice-reference.flac;
+        })
+      ];
+
       launchd.agents.text-to-speech = {
         enable = true;
         config = {
