@@ -37,7 +37,10 @@ rex.action({
 			local items = {}
 			for listed in listing.stdout:gmatch("[^\n]+") do
 				labels[listed] = listed == home .. "/system.nix" and "~/system.nix" or listed:match("([^/]+/[^/]+)$")
-				table.insert(items, { id = listed, title = labels[listed], subtitle = "~" .. listed:sub(#home + 1), icon = "folder" })
+				table.insert(
+					items,
+					{ id = listed, title = labels[listed], subtitle = "~" .. listed:sub(#home + 1), icon = "folder" }
+				)
 			end
 			dir = rex.ui.pick({ title = "Project Sessions", placeholder = "Filter projects", items = items })
 			if dir == nil then
@@ -71,7 +74,8 @@ rex.action({
 	name = "new_project",
 	title = "New Project Session",
 	run = function()
-		local input = rex.ui.input({ title = "Project directory", placeholder = "work/<company>/…, personal/…, or temp/…" })
+		local input =
+			rex.ui.input({ title = "Project directory", placeholder = "work/<company>/…, personal/…, or temp/…" })
 		if input == nil then
 			return
 		end
@@ -99,6 +103,43 @@ rex.action({
 	end,
 })
 
+rex.action({
+	name = "fork_agent_session",
+	title = "Fork Agent Session",
+	run = function(ctx)
+		local resume, err = rex.block.call("com.superlogical.terminal", "program_resume_records", {
+			session_id = ctx.session_id,
+			block_id = ctx.block_id,
+		})
+		if resume == nil then
+			error(err, 0)
+		end
+		for _, record in ipairs(resume.records or {}) do
+			if record.chosen and record.program == "claude" then
+				table.insert(record.command, "--fork-session")
+				local split, split_err = rex.call("session.new_split", {
+					session_id = ctx.session_id,
+					anchor_id = ctx.block_id,
+					direction = "horizontal",
+					side = "after",
+					focus = true,
+					layout = rex.layout.block({
+						flavor = "com.superlogical.terminal.shell",
+						label = "fork",
+						options = { command = record.command, cwd = record.cwd },
+					}),
+				})
+				if split == nil then
+					error(split_err, 0)
+				end
+				return
+			end
+		end
+		error("no agent session in this pane", 0)
+	end,
+})
+
+rex.bind("ctrl+b>b", "fork_agent_session")
 rex.bind("ctrl+f", "sessionizer")
 rex.bind("ctrl+;", "switch_session")
 rex.bind("ctrl+shift+;", "switch_session")
