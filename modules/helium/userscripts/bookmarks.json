@@ -85,6 +85,10 @@
         "url": "https://awsipv6.neveragain.de/"
       },
       {
+        "title": "Nixpkgs Search",
+        "url": "https://search.nixos.org/packages"
+      },
+      {
         "title": "Nixpkgs-tracker",
         "url": "https://nixpkgs-tracker.ocfox.me/"
       }
