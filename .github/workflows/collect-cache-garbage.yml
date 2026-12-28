@@ -1,0 +1,29 @@
+name: collect-cache-garbage
+
+on:
+  schedule:
+    - cron: '0 8 * * 0'
+  workflow_dispatch: {}
+
+concurrency:
+  group: collect-cache-garbage
+
+jobs:
+  collect-cache-garbage:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: assume role
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-region: us-east-2
+          role-to-assume: arn:aws:iam::792172458894:role/github-actions
+          role-session-name: GitHubActions-${{ github.run_id }}
+      - name: collect garbage
+        run: |
+          aws configure set default.s3.max_concurrent_requests 64
+          ./scripts/collect-cache-garbage.sh
