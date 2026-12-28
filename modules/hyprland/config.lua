@@ -63,6 +63,11 @@ hl.bind(mod .. " + CTRL + H", hl.dsp.workspace.move({ monitor = "left" }))
 hl.bind(mod .. " + CTRL + L", hl.dsp.workspace.move({ monitor = "right" }))
 hl.bind(mod .. " + CTRL + K", hl.dsp.workspace.move({ monitor = "up" }))
 hl.bind(mod .. " + CTRL + J", hl.dsp.workspace.move({ monitor = "down" }))
+
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true, repeating = true })
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
+hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true })
 for i = 1, 9 do
 	hl.bind(mod .. " + " .. i, hl.dsp.focus({ workspace = i }))
 	hl.bind(mod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
