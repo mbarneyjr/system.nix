@@ -10,49 +10,26 @@ on:
       - '*'
 
 jobs:
-  linux-aarch64:
-    runs-on: ubuntu-24.04-arm
-    permissions:
-      id-token: write
-      contents: read
-    steps:
-      - name: checkout PR
-        uses: actions/checkout@v4
-      - name: setup nix
-        uses: ./.github/actions/setup-nix
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-      - name: build aarch64 workstation configuration
-        run: |
-          nix build --quiet --out-link result .#nixosConfigurations.workstation-aarch64.config.system.build.toplevel
-      - name: upload to cache
-        uses: ./.github/actions/upload-cache
-
-  linux-x86_64:
-    runs-on: ubuntu-latest
-    permissions:
-      id-token: write
-      contents: read
-    steps:
-      - name: checkout PR
-        uses: actions/checkout@v4
-      - name: setup nix
-        uses: ./.github/actions/setup-nix
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-      - name: build x86_64 workstation configuration
-        run: |
-          nix build --quiet --out-link result .#nixosConfigurations.workstation-x86_64.config.system.build.toplevel
-      - name: upload to cache
-        uses: ./.github/actions/upload-cache
-
-  darwin-aarch64:
-    runs-on: macos-latest
+  build:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux-aarch64
+            runs-on: ubuntu-24.04-arm
+            attribute: nixosConfigurations.workstation-aarch64.config.system.build.toplevel
+          - name: linux-x86_64
+            runs-on: ubuntu-latest
+            attribute: nixosConfigurations.workstation-x86_64.config.system.build.toplevel
+          - name: darwin-aarch64
+            runs-on: macos-latest
+            attribute: darwinConfigurations.aarch64-ci.system
+    runs-on: ${{ matrix.runs-on }}
     permissions:
       id-token: write
       contents: read
       actions: read
-      pull-requests: write
     steps:
       - name: checkout PR
         uses: actions/checkout@v4
@@ -64,7 +41,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
       - name: build PR head
         run: |
-          nix build --quiet --out-link result .#darwinConfigurations.aarch64-ci.system
+          nix build --quiet --out-link result .#${{ matrix.attribute }}
       - name: upload to cache
         uses: ./.github/actions/upload-cache
       - name: download main snapshot
@@ -73,9 +50,9 @@ jobs:
         run: |
           set -euo pipefail
           run=$(gh run list --workflow build.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')
-          if ! gh run download "$run" --name snapshot; then
+          if ! gh run download "$run" --name snapshot-${{ matrix.name }}; then
             git checkout main
-            before=$(nix build --quiet --no-link --print-out-paths .#darwinConfigurations.aarch64-ci.system)
+            before=$(nix build --quiet --no-link --print-out-paths .#${{ matrix.attribute }})
             git checkout ${{ github.sha }}
             nix run --inputs-from . nixpkgs#dix -- snapshot "$before" > snapshot.json
           fi
@@ -83,15 +60,39 @@ jobs:
         run: |
           set -euo pipefail
           {
-            echo "## Package Changes"
+            echo "### ${{ matrix.name }}"
             echo ""
             echo '```'
             nix run --inputs-from . nixpkgs#dix -- --color never diff snapshot.json ./result
             echo '```'
-          } > package-changes.md
+            echo ""
+          } > package-changes-${{ matrix.name }}.md
+      - name: upload package diff
+        uses: actions/upload-artifact@v4
+        with:
+          name: package-changes-${{ matrix.name }}
+          path: package-changes-${{ matrix.name }}.md
+          retention-days: 1
+
+  comment:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: download package diffs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: package-changes-*
+          merge-multiple: true
       - name: comment on PR
-        if: github.event_name == 'pull_request'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          gh pr comment ${{ github.event.number }} --body "$(cat package-changes.md)"
+          {
+            echo "## Package Changes"
+            echo ""
+            cat package-changes-*.md
+          } > package-changes.md
+          gh pr comment ${{ github.event.number }} --body-file package-changes.md

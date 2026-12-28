@@ -7,8 +7,22 @@ on:
       - main
 
 jobs:
-  linux-aarch64:
-    runs-on: ubuntu-24.04-arm
+  build:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux-aarch64
+            runs-on: ubuntu-24.04-arm
+            attribute: nixosConfigurations.workstation-aarch64.config.system.build.toplevel
+          - name: linux-x86_64
+            runs-on: ubuntu-latest
+            attribute: nixosConfigurations.workstation-x86_64.config.system.build.toplevel
+          - name: darwin-aarch64
+            runs-on: macos-latest
+            attribute: darwinConfigurations.aarch64-ci.system
+    runs-on: ${{ matrix.runs-on }}
     permissions:
       id-token: write
       contents: read
@@ -19,45 +33,9 @@ jobs:
         uses: ./.github/actions/setup-nix
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-      - name: build aarch64 workstation configuration
+      - name: build ${{ matrix.name }} configuration
         run: |
-          nix build --quiet --out-link result .#nixosConfigurations.workstation-aarch64.config.system.build.toplevel
-      - name: upload to cache
-        uses: ./.github/actions/upload-cache
-
-  linux-x86_64:
-    runs-on: ubuntu-latest
-    permissions:
-      id-token: write
-      contents: read
-    steps:
-      - name: checkout
-        uses: actions/checkout@v4
-      - name: setup nix
-        uses: ./.github/actions/setup-nix
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-      - name: build x86_64 workstation configuration
-        run: |
-          nix build --quiet --out-link result .#nixosConfigurations.workstation-x86_64.config.system.build.toplevel
-      - name: upload to cache
-        uses: ./.github/actions/upload-cache
-
-  darwin-aarch64:
-    runs-on: macos-latest
-    permissions:
-      id-token: write
-      contents: read
-    steps:
-      - name: checkout
-        uses: actions/checkout@v4
-      - name: setup nix
-        uses: ./.github/actions/setup-nix
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-      - name: build ci darwin configuration
-        run: |
-          nix build --quiet --out-link result .#darwinConfigurations.aarch64-ci.system
+          nix build --quiet --out-link result .#${{ matrix.attribute }}
       - name: upload to cache
         uses: ./.github/actions/upload-cache
       - name: generate closure snapshot
@@ -66,6 +44,6 @@ jobs:
       - name: upload closure snapshot
         uses: actions/upload-artifact@v4
         with:
-          name: snapshot
+          name: snapshot-${{ matrix.name }}
           path: snapshot.json
           retention-days: 90
