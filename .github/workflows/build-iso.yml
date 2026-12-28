@@ -1,0 +1,50 @@
+name: build-iso
+
+on:
+  schedule:
+    - cron: '0 12 1 * *'
+  workflow_dispatch: {}
+
+jobs:
+  build-iso:
+    name: build-iso (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: aarch64
+            runs-on: ubuntu-24.04-arm
+          - arch: x86_64
+            runs-on: ubuntu-latest
+    runs-on: ${{ matrix.runs-on }}
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: free disk space
+        run: |
+          sudo rm -rf /opt/ghc /opt/hostedtoolcache /usr/local/.ghcup /usr/local/lib/android /usr/share/dotnet /usr/share/swift
+          df -h /
+      - name: setup nix
+        uses: ./.github/actions/setup-nix
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: build iso
+        run: |
+          nix build --quiet --out-link result .#packages.${{ matrix.arch }}-linux.installer-iso
+      - name: assume role
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-region: us-east-2
+          role-to-assume: arn:aws:iam::792172458894:role/github-actions
+          role-session-name: GitHubActions-${{ github.run_id }}
+      - name: publish iso
+        run: |
+          aws s3 cp --no-progress --cache-control 'public, max-age=0, s-maxage=31536000' \
+            result/iso/*.iso s3://nix.barney.dev/dist/system.nix/latest-${{ matrix.arch }}.iso
+      - name: invalidate cdn
+        run: |
+          aws cloudfront create-invalidation --distribution-id E7MX12JN3FB53 \
+            --paths /dist/system.nix/latest-${{ matrix.arch }}.iso
