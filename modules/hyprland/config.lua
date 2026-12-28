@@ -22,6 +22,10 @@ hl.config({
 
 hl.layer_rule({ match = { namespace = "quickshell:bar" }, blur = true, xray = true })
 
+hl.animation({ leaf = "windows", enabled = false })
+hl.animation({ leaf = "fadeIn", enabled = false })
+hl.animation({ leaf = "fadeOut", enabled = false })
+
 hl.bind(mod .. " + RETURN", hl.dsp.exec_cmd("ghostty"))
 hl.bind(mod .. " + B", hl.dsp.exec_cmd("helium"))
 hl.bind(mod .. " + Q", hl.dsp.window.close())
