@@ -18,6 +18,16 @@ hl.config({
 	misc = {
 		disable_splash_rendering = true,
 	},
+	input = {
+		kb_options = "caps:escape",
+		repeat_delay = 150,
+		repeat_rate = 66,
+		touchpad = {
+			natural_scroll = true,
+			tap_to_click = true,
+			disable_while_typing = true,
+		},
+	},
 })
 
 hl.layer_rule({ match = { namespace = "quickshell:bar" }, blur = true, xray = true })
