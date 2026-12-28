@@ -50,6 +50,7 @@ in
           homeManager.ghostty
           homeManager.hyprland
           homeManager.helium
+          homeManager.hex
           homeManager.quickshell
           homeManager.dark-text
           homeManager.awsume

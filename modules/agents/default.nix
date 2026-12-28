@@ -31,7 +31,11 @@ let
         url = "https://aws-mcp.us-east-1.api.aws/mcp";
       };
       hex = {
-        command = "/opt/homebrew/bin/hex";
+        command =
+          if pkgs.stdenv.hostPlatform.isDarwin then
+            "${inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.hex}/bin/hex"
+          else
+            "${inputs.hex.packages.${pkgs.stdenv.hostPlatform.system}.hex}/bin/hex";
         args = [
           "mcp"
         ];

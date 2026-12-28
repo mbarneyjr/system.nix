@@ -185,6 +185,29 @@
         "type": "github"
       }
     },
+    "hex": {
+      "inputs": {
+        "home-manager": [
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798491333,
+        "narHash": "sha256-ZZHmWpKWgklKCZRp/UMKT6w0hvuiyeoow8v9Yn9NPLA=",
+        "owner": "anomalyco",
+        "repo": "hex",
+        "rev": "2b9bd1a193b059d7b769d5f02b2f2c03a6541a35",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anomalyco",
+        "repo": "hex",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -428,6 +451,7 @@
         "gcalsync": "gcalsync",
         "gh-review-nvim": "gh-review-nvim",
         "helium-browser": "helium-browser",
+        "hex": "hex",
         "home-manager": "home-manager",
         "homebrew-anomalyco-tap": "homebrew-anomalyco-tap",
         "homebrew-cask": "homebrew-cask",
