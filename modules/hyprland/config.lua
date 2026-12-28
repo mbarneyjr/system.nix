@@ -51,6 +51,18 @@ hl.bind(mod .. " + L", hl.dsp.focus({ direction = "right" }))
 hl.bind(mod .. " + K", hl.dsp.focus({ direction = "up" }))
 hl.bind(mod .. " + J", hl.dsp.focus({ direction = "down" }))
 
+hl.bind(mod .. " + SHIFT + H", hl.dsp.window.move({ direction = "left" }))
+hl.bind(mod .. " + SHIFT + L", hl.dsp.window.move({ direction = "right" }))
+hl.bind(mod .. " + SHIFT + K", hl.dsp.window.move({ direction = "up" }))
+hl.bind(mod .. " + SHIFT + J", hl.dsp.window.move({ direction = "down" }))
+
+hl.bind(mod .. " + SHIFT + minus", hl.dsp.window.resize({ x = -50, y = -50, relative = true }), { repeating = true })
+hl.bind(mod .. " + SHIFT + equal", hl.dsp.window.resize({ x = 50, y = 50, relative = true }), { repeating = true })
+
+hl.bind(mod .. " + CTRL + H", hl.dsp.workspace.move({ monitor = "left" }))
+hl.bind(mod .. " + CTRL + L", hl.dsp.workspace.move({ monitor = "right" }))
+hl.bind(mod .. " + CTRL + K", hl.dsp.workspace.move({ monitor = "up" }))
+hl.bind(mod .. " + CTRL + J", hl.dsp.workspace.move({ monitor = "down" }))
 for i = 1, 9 do
 	hl.bind(mod .. " + " .. i, hl.dsp.focus({ workspace = i }))
 	hl.bind(mod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
