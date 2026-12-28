@@ -1,0 +1,37 @@
+diff --git a/src-tauri/src/lib.rs b/src-tauri/src/lib.rs
+index 04ef476..aacf908 100644
+--- a/src-tauri/src/lib.rs
++++ b/src-tauri/src/lib.rs
+@@ -9,7 +9,6 @@ use tauri::{
+     Manager,
+ };
+ use tauri_plugin_autostart::MacosLauncher;
+-use tauri_plugin_updater::UpdaterExt;
+ 
+ mod clipboard;
+ mod placement;
+@@ -90,7 +89,6 @@ pub fn run() {
+             MacosLauncher::LaunchAgent,
+             Some(vec![]),
+         ))
+-        .plugin(tauri_plugin_updater::Builder::new().build())
+         .invoke_handler(tauri::generate_handler![clipboard::copy_gif])
+         .setup(|app| {
+             // Hide from dock — this is a menu-bar-only app
+@@ -146,16 +144,6 @@ pub fn run() {
+                 let _ = window.hide();
+             }
+ 
+-            // Check for updates in the background
+-            let handle = app.handle().clone();
+-            tauri::async_runtime::spawn(async move {
+-                if let Ok(updater) = handle.updater() {
+-                    if let Ok(Some(update)) = updater.check().await {
+-                        let _ = update.download_and_install(|_, _| {}, || {}).await;
+-                    }
+-                }
+-            });
+-
+             Ok(())
+         })
+         .run(tauri::generate_context!())

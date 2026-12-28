@@ -39,6 +39,7 @@ in
             homeManager.ssh
             homeManager.npm
             homeManager.helium
+            homeManager.gifbar
           ];
         };
       }
