@@ -1,0 +1,280 @@
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import Quickshell
+import Quickshell.Io
+import Quickshell.Wayland
+import Quickshell.Widgets
+
+// qmllint disable uncreatable-type
+PanelWindow {
+    id: launcher
+
+    readonly property string textFont: Qt.fontFamilies().includes("Berkeley Mono") ? "Berkeley Mono" : "IoskeleyMono Nerd Font Mono"
+    readonly property string iconFont: "IoskeleyMono Nerd Font Mono"
+    readonly property int rowHeight: 36
+    readonly property var commands: [
+        {
+            icon: "\uf186",
+            name: "Toggle dark mode",
+            command: "if [ \"$(dconf read /org/gnome/desktop/interface/color-scheme)\" = \"'prefer-dark'\" ]; then dconf write /org/gnome/desktop/interface/color-scheme \"'prefer-light'\"; else dconf write /org/gnome/desktop/interface/color-scheme \"'prefer-dark'\"; fi"
+        },
+        {
+            icon: "\uf06c",
+            name: "Power profile: power saver",
+            command: "powerprofilesctl set power-saver"
+        },
+        {
+            icon: "\uf24e",
+            name: "Power profile: balanced",
+            command: "powerprofilesctl set balanced"
+        },
+        {
+            icon: "\uf0e7",
+            name: "Power profile: performance",
+            command: "powerprofilesctl set performance"
+        },
+        {
+            icon: "\uf236",
+            name: "Suspend",
+            command: "systemctl suspend"
+        },
+        {
+            icon: "\uf021",
+            name: "Restart",
+            command: "systemctl reboot"
+        },
+        {
+            icon: "\uf011",
+            name: "Power off",
+            command: "systemctl poweroff"
+        }
+    ]
+    property var results: []
+
+    function score(query: string, text: string): real {
+        const needle = query.toLowerCase();
+        const haystack = text.toLowerCase();
+        if (needle.length === 0)
+            return 0;
+        let total = 0;
+        let position = 0;
+        let previous = -2;
+        for (let index = 0; index < needle.length; index++) {
+            const found = haystack.indexOf(needle[index], position);
+            if (found < 0)
+                return -1;
+            total += 1;
+            if (found === previous + 1)
+                total += 4;
+            if (found === 0 || " -_./:".includes(haystack[found - 1]))
+                total += 3;
+            previous = found;
+            position = found + 1;
+        }
+        return total + 1 / (1 + haystack.length);
+    }
+
+    function compare(left: var, right: var): real {
+        if (left.score !== right.score)
+            return right.score - left.score;
+        return left.candidate.name.localeCompare(right.candidate.name);
+    }
+
+    function refresh(): void {
+        const candidates = [];
+        for (const command of launcher.commands)
+            candidates.push({
+                icon: command.icon,
+                name: command.name,
+                command: command.command,
+                entry: null
+            });
+        for (const entry of DesktopEntries.applications.values)
+            candidates.push({
+                icon: "",
+                name: entry.name,
+                command: "",
+                entry: entry
+            });
+
+        const scored = [];
+        for (const candidate of candidates) {
+            const value = launcher.score(input.text, candidate.name);
+            if (value >= 0)
+                scored.push({
+                    score: value,
+                    candidate: candidate
+                });
+        }
+        scored.sort(launcher.compare);
+
+        const matches = [];
+        for (const item of scored)
+            matches.push(item.candidate);
+        launcher.results = matches;
+        list.currentIndex = 0;
+    }
+
+    function activate(candidate: var): void {
+        if (candidate.entry)
+            candidate.entry.execute();
+        else
+            Quickshell.execDetached(["sh", "-c", candidate.command]);
+        launcher.visible = false;
+    }
+
+    visible: false
+    color: "transparent"
+    implicitWidth: 640
+    implicitHeight: 48 + launcher.rowHeight * 10
+    exclusionMode: ExclusionMode.Ignore
+
+    WlrLayershell.namespace: "quickshell:launcher"
+    WlrLayershell.layer: WlrLayer.Overlay
+    WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+
+    onVisibleChanged: {
+        if (launcher.visible) {
+            input.text = "";
+            launcher.refresh();
+            input.forceActiveFocus();
+        }
+    }
+
+    Connections {
+        target: DesktopEntries.applications
+
+        function onValuesChanged(): void {
+            launcher.refresh();
+        }
+    }
+
+    IpcHandler {
+        target: "launcher"
+
+        function toggle(): void {
+            launcher.visible = !launcher.visible;
+        }
+    }
+
+    Rectangle {
+        anchors.fill: parent
+        color: Qt.rgba(0, 0, 0, 0.66)
+        border.color: Qt.rgba(1, 1, 1, 0.33)
+        border.width: 1
+    }
+
+    Text {
+        id: prompt
+
+        anchors.left: parent.left
+        anchors.leftMargin: 16
+        anchors.verticalCenter: input.verticalCenter
+        color: "#4cb9b9"
+        font.family: launcher.textFont
+        font.pixelSize: 18
+        text: ">"
+    }
+
+    TextInput {
+        id: input
+
+        anchors.top: parent.top
+        anchors.left: prompt.right
+        anchors.right: parent.right
+        anchors.topMargin: 12
+        anchors.leftMargin: 12
+        anchors.rightMargin: 16
+        height: 24
+        color: "white"
+        font.family: launcher.textFont
+        font.pixelSize: 18
+        clip: true
+
+        onTextEdited: launcher.refresh()
+
+        Keys.onEscapePressed: launcher.visible = false
+        Keys.onDownPressed: list.incrementCurrentIndex()
+        Keys.onUpPressed: list.decrementCurrentIndex()
+        Keys.onPressed: event => {
+            if (event.modifiers === Qt.ControlModifier && event.key === Qt.Key_J) {
+                list.incrementCurrentIndex();
+                event.accepted = true;
+            }
+            if (event.modifiers === Qt.ControlModifier && event.key === Qt.Key_K) {
+                list.decrementCurrentIndex();
+                event.accepted = true;
+            }
+        }
+        Keys.onReturnPressed: {
+            if (list.currentIndex >= 0 && list.currentIndex < launcher.results.length)
+                launcher.activate(launcher.results[list.currentIndex]);
+        }
+    }
+
+    ListView {
+        id: list
+
+        anchors.top: input.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.topMargin: 12
+        anchors.leftMargin: 1
+        anchors.rightMargin: 1
+        anchors.bottomMargin: 1
+        clip: true
+        model: launcher.results
+
+        delegate: Rectangle {
+            id: row
+
+            required property var modelData
+
+            width: list.width
+            height: launcher.rowHeight
+            color: ListView.isCurrentItem ? "#554cb9b9" : "transparent"
+
+            IconImage {
+                anchors.left: parent.left
+                anchors.leftMargin: 16
+                anchors.verticalCenter: parent.verticalCenter
+                implicitSize: 20
+                visible: row.modelData.entry !== null
+                source: row.modelData.entry ? Quickshell.iconPath(row.modelData.entry.icon, true) : ""
+            }
+
+            Text {
+                anchors.left: parent.left
+                anchors.leftMargin: 16
+                anchors.verticalCenter: parent.verticalCenter
+                width: 20
+                horizontalAlignment: Text.AlignHCenter
+                visible: row.modelData.entry === null
+                color: "white"
+                font.family: launcher.iconFont
+                font.pixelSize: 18
+                text: row.modelData.icon
+            }
+
+            Text {
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.leftMargin: 48
+                anchors.rightMargin: 16
+                anchors.verticalCenter: parent.verticalCenter
+                elide: Text.ElideRight
+                color: "white"
+                font.family: launcher.textFont
+                font.pixelSize: 16
+                text: row.modelData.name
+            }
+
+            MouseArea {
+                anchors.fill: parent
+                onClicked: launcher.activate(row.modelData)
+            }
+        }
+    }
+}

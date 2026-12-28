@@ -111,6 +111,8 @@ in
             "Quit UTM" = "@~$q";
             "Close" = "@~$w";
           };
+          "com.utmapp.UTM".WindowFocusAutoCapture = true;
+          "com.utmapp.UTM".FullScreenAutoCapture = true;
           "io.tailscale.ipn.macsys" = {
             HideDockIcon = true;
             TailscaleStartOnLogin = true;

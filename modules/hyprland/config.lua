@@ -31,6 +31,7 @@ hl.config({
 })
 
 hl.layer_rule({ match = { namespace = "quickshell:bar" }, blur = true, xray = true })
+hl.layer_rule({ match = { namespace = "quickshell:launcher" }, blur = true })
 
 hl.window_rule({ match = { class = "helium" }, workspace = "2" })
 hl.window_rule({ match = { class = "com.mitchellh.ghostty" }, workspace = "3" })
@@ -40,6 +41,7 @@ hl.animation({ leaf = "fadeIn", enabled = false })
 hl.animation({ leaf = "fadeOut", enabled = false })
 
 hl.bind(mod .. " + RETURN", hl.dsp.exec_cmd("ghostty"))
+hl.bind(mod .. " + SPACE", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
 hl.bind(mod .. " + B", hl.dsp.exec_cmd("helium"))
 hl.bind(mod .. " + Q", hl.dsp.window.close())
 hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))

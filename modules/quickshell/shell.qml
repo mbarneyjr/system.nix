@@ -10,6 +10,8 @@ import Quickshell.Wayland
 import Quickshell.Widgets
 
 ShellRoot {
+    Launcher {}
+
     Variants {
         model: Quickshell.screens
 
