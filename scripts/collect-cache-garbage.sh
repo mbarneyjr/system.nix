@@ -12,6 +12,23 @@ one_hour_ago=$(date -u -d "1 hour ago" "$TIME_FORMAT")
 cd "$(mktemp -d)"
 mkdir ./roots ./narinfo
 
+echo "checking roots..."
+aws s3api list-objects-v2 \
+  --bucket "$BUCKET" \
+  --prefix 'roots/' \
+  --query 'Contents[].[Key,LastModified]' \
+  --output text >./root-objects
+if [[ "${FORCE:-}" != "true" ]] && ! grep -q '^roots/' ./root-objects; then
+  echo "no roots exist"
+  exit 1
+fi
+
+newest_root=$(cut -f 2 ./root-objects | sort | tail -n 1)
+if [[ "${FORCE:-}" != "true" && "$newest_root" > "$one_hour_ago" ]]; then
+  echo "an upload started at ${newest_root}, less than 1 hour before this collection"
+  exit 1
+fi
+
 echo "listing nar files..."
 aws s3api list-objects-v2 \
   --bucket "$BUCKET" \
@@ -23,22 +40,6 @@ echo "downloading narinfo files..."
 aws s3 cp --only-show-errors --recursive --exclude '*' --include '*.narinfo' "s3://${BUCKET}/" ./narinfo
 
 echo "downloading roots..."
-aws s3api list-objects-v2 \
-  --bucket "$BUCKET" \
-  --prefix 'roots/' \
-  --query 'Contents[].[Key,LastModified]' \
-  --output text >./root-objects
-if ! grep -q '^roots/' ./root-objects; then
-  echo "no roots exist"
-  exit 1
-fi
-
-newest_root=$(cut -f 2 ./root-objects | sort | tail -n 1)
-if [[ "$newest_root" > "$one_hour_ago" ]]; then
-  echo "an upload started at ${newest_root}, less than 1 hour before this collection"
-  exit 1
-fi
-
 aws s3 cp --only-show-errors --recursive "s3://${BUCKET}/roots/" ./roots
 find ./roots -type f -exec sed -nE 's|^/nix/store/([0-9a-z]{32})-.*|\1.narinfo|p' {} + | sort -u >./reachable
 
@@ -68,7 +69,7 @@ aws s3api list-objects-v2 \
   --query 'Contents[].[Key,LastModified]' \
   --output text >./root-objects
 newest_root=$(cut -f 2 ./root-objects | sort | tail -n 1)
-if [[ "$newest_root" > "$one_hour_ago" ]]; then
+if [[ "${FORCE:-}" != "true" && "$newest_root" > "$one_hour_ago" ]]; then
   echo "an upload started at ${newest_root}, during this collection"
   exit 1
 fi

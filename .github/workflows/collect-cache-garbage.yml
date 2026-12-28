@@ -3,7 +3,12 @@ name: collect-cache-garbage
 on:
   schedule:
     - cron: '0 8 * * 0'
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Collect even if a check fails
+        type: boolean
+        default: false
 
 concurrency:
   group: collect-cache-garbage
@@ -24,6 +29,8 @@ jobs:
           role-to-assume: arn:aws:iam::792172458894:role/github-actions
           role-session-name: GitHubActions-${{ github.run_id }}
       - name: collect garbage
+        env:
+          FORCE: ${{ inputs.force }}
         run: |
           aws configure set default.s3.max_concurrent_requests 64
           ./scripts/collect-cache-garbage.sh
