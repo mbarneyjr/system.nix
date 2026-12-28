@@ -1,10 +1,13 @@
+//@ pragma UseQApplication
 pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Hyprland
+import Quickshell.Services.SystemTray
 import Quickshell.Wayland
+import Quickshell.Widgets
 
 ShellRoot {
     Variants {
@@ -71,7 +74,51 @@ ShellRoot {
                 }
             }
 
+            RowLayout {
+                anchors.right: clockText.left
+                anchors.rightMargin: 12
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: 8
+
+                Repeater {
+                    model: SystemTray.items
+
+                    IconImage {
+                        id: trayItem
+
+                        required property var modelData
+                        source: modelData.icon
+                        implicitSize: 18
+
+                        QsMenuOpener {
+                            id: trayMenu
+
+                            menu: trayItem.modelData.menu
+                        }
+
+                        MouseArea {
+                            anchors.fill: parent
+                            acceptedButtons: Qt.LeftButton | Qt.RightButton
+                            onClicked: mouse => {
+                                if (mouse.button === Qt.LeftButton) {
+                                    if (trayMenu.children.values.length > 0) {
+                                        trayMenu.children.values[0].triggered();
+                                    } else {
+                                        trayItem.modelData.activate();
+                                    }
+                                } else if (trayItem.modelData.hasMenu) {
+                                    const position = trayItem.mapToItem(null, 0, trayItem.height);
+                                    trayItem.modelData.display(bar, position.x, position.y);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
             Text {
+                id: clockText
+
                 anchors.right: parent.right
                 anchors.rightMargin: 8
                 anchors.verticalCenter: parent.verticalCenter

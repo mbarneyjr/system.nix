@@ -57,6 +57,7 @@ in
           homeManager.agents
           homeManager.ssh
           homeManager.npm
+          homeManager.gifbar
         ];
       };
     };

@@ -21,10 +21,10 @@
             \( +clone -alpha extract \) \
             \( -clone 0 -alpha off -colorspace Gray -negate \) \
             -delete 0 -compose Multiply -composite \
-            -background black -alpha shape PNG32:src-tauri/icons/tray-icon.png
+            -background white -alpha shape PNG32:src-tauri/icons/tray-icon.png
         ''
         + lib.optionalString pkgs.stdenv.hostPlatform.isLinux ''
-          substituteInPlace $cargoDepsCopy/libappindicator-sys-*/src/lib.rs \
+          substituteInPlace $cargoDepsCopy/source-registry-0/libappindicator-sys-*/src/lib.rs \
             --replace-fail "libayatana-appindicator3.so.1" "${pkgs.libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
         '';
 
@@ -50,6 +50,8 @@
           pkgs.pkg-config
         ]
         ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.wrapGAppsHook4 ];
+
+        nativeCheckInputs = [ pkgs.cacert ];
 
         buildInputs = [
           pkgs.aws-lc
