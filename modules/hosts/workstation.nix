@@ -35,6 +35,7 @@ in
       services.hardware.bolt.enable = true;
       services.power-profiles-daemon.enable = true;
       services.upower.enable = true;
+      services.upower.criticalPowerAction = "PowerOff";
       services.speechd.enable = false;
       programs.steam.enable = pkgs.stdenv.hostPlatform.isx86_64;
 
