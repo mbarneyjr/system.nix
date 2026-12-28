@@ -43,6 +43,8 @@ in
         "x86_64-linux"
         "i686-linux"
       ];
+      nix.linux-builder.config.boot.binfmt.registrations.i686-linux.magicOrExtension =
+        lib.mkForce ''\x7fELF\x01\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x03\x00'';
       nix.gc = {
         automatic = true;
         interval = [
