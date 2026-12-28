@@ -22,7 +22,10 @@
         programs.zsh.enable = true;
         users.users.${config.user.name} = {
           isNormalUser = true;
-          extraGroups = [ "wheel" ];
+          extraGroups = [
+            "wheel"
+            "networkmanager"
+          ];
           shell = pkgs.zsh;
         };
       };
