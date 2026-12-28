@@ -16,6 +16,7 @@
         settings.browser.theme.color_variant2 = 1;
         settings.browser.theme.is_grayscale2 = false;
         settings.extensions.theme.id = "user_color_theme_id";
+        settings.extensions.pinned_extensions = [ ];
         settings.profile.using_custom_avatar = true;
       };
       sharedProfileRecord = {
@@ -49,14 +50,14 @@
         "Select Next Tab" = "^$l";
       };
 
-      home.file."Library/Application Support/net.imput.helium/Default/Custom Avatar Picture.png".source = ../../assets/avatar.png;
-      home.file."Library/Application Support/net.imput.helium/work/Custom Avatar Picture.png".source = ../../assets/avatar.png;
+      home.file."${config.programs.helium-browser.configDirectory}/Default/Custom Avatar Picture.png".source = ../../assets/avatar.png;
+      home.file."${config.programs.helium-browser.configDirectory}/work/Custom Avatar Picture.png".source = ../../assets/avatar.png;
 
       home.activation.heliumUserscripts = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         state="${config.xdg.stateHome}/helium-userscripts"
         external="${config.programs.helium-browser.configDirectory}/External Extensions"
         mkdir -p "$state" "$external"
-        if [ ! -f "$state/key.pem" ]; then
+        if [ ! -s "$state/key.pem" ]; then
           ${lib.getExe pkgs.go-crx3} keygen "$state/key.pem"
           chmod 600 "$state/key.pem"
         fi

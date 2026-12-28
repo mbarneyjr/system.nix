@@ -85,7 +85,7 @@ in
         target="${config.programs.claude-code.configDir}/settings.json"
         managed="${config.home.file."${config.programs.claude-code.configDir}/settings.json".source}"
         current="{}"
-        if [ -f "$target" ]; then current="$(cat "$target")"; fi
+        if [ -s "$target" ]; then current="$(cat "$target")"; fi
         rm -f "$target"
         printf '%s' "$current" | ${pkgs.jq}/bin/jq -s '.[0] * .[1]' - "$managed" > "$target"
         chmod 644 "$target"

@@ -30,6 +30,8 @@ in
     };
 
   flake.modules.homeManager.hyprland = {
+    dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+
     wayland.windowManager.hyprland = {
       enable = true;
       configType = "lua";

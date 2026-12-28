@@ -13,6 +13,7 @@ in
         nixos.fonts
         nixos.hyprland
         nixos.generic-hardware
+        nixos.plymouth
         nixos.disk-layout
         inputs.home-manager.nixosModules.home-manager
       ];
