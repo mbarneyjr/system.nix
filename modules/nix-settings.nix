@@ -37,8 +37,12 @@ in
       nix.linux-builder.systems = [
         "aarch64-linux"
         "x86_64-linux"
+        "i686-linux"
       ];
-      nix.linux-builder.config.boot.binfmt.emulatedSystems = [ "x86_64-linux" ];
+      nix.linux-builder.config.boot.binfmt.emulatedSystems = [
+        "x86_64-linux"
+        "i686-linux"
+      ];
       nix.gc = {
         automatic = true;
         interval = [
