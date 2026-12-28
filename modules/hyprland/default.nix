@@ -30,26 +30,33 @@ in
       };
     };
 
-  flake.modules.homeManager.hyprland = {
-    dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+  flake.modules.homeManager.hyprland =
+    { pkgs, ... }:
+    {
+      dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
 
-    wayland.windowManager.hyprland = {
-      enable = true;
-      configType = "lua";
-      package = null;
-      portalPackage = null;
-      extraLuaFiles.config = ./config.lua;
-    };
+      home.pointerCursor.enable = true;
+      home.pointerCursor.name = "macOS";
+      home.pointerCursor.package = pkgs.apple-cursor;
+      home.pointerCursor.size = 24;
 
-    services.hyprpaper = {
-      enable = true;
-      settings = {
-        splash = false;
-        wallpaper = {
-          monitor = "";
-          path = "${../../assets/orion-nebula.jxl}";
+      wayland.windowManager.hyprland = {
+        enable = true;
+        configType = "lua";
+        package = null;
+        portalPackage = null;
+        extraLuaFiles.config = ./config.lua;
+      };
+
+      services.hyprpaper = {
+        enable = true;
+        settings = {
+          splash = false;
+          wallpaper = {
+            monitor = "";
+            path = "${../../assets/orion-nebula.jxl}";
+          };
         };
       };
     };
-  };
 }
