@@ -22,6 +22,7 @@ hl.config({
 		kb_options = "caps:escape",
 		repeat_delay = 150,
 		repeat_rate = 66,
+		sensitivity = -0.5,
 		touchpad = {
 			natural_scroll = true,
 			tap_to_click = true,
@@ -32,6 +33,7 @@ hl.config({
 
 hl.layer_rule({ match = { namespace = "quickshell:bar" }, blur = true, xray = true })
 hl.layer_rule({ match = { namespace = "quickshell:launcher" }, blur = true })
+hl.layer_rule({ match = { namespace = "quickshell:popup" }, blur = true })
 
 hl.window_rule({ match = { class = "helium" }, workspace = "2" })
 hl.window_rule({ match = { class = "com.mitchellh.ghostty" }, workspace = "3" })
