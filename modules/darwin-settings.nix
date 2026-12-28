@@ -107,6 +107,10 @@ in
             "60".enabled = false;
             "263".enabled = false;
           };
+          "com.utmapp.UTM".NSUserKeyEquivalents = {
+            "Quit UTM" = "@~$q";
+            "Close" = "@~$w";
+          };
           "io.tailscale.ipn.macsys" = {
             HideDockIcon = true;
             TailscaleStartOnLogin = true;
