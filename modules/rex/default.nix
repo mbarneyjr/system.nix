@@ -49,6 +49,7 @@
         "Workspace.lightUsesExtendedThemePalette" = true;
         "Workspace.animationStyle" = "natural";
         "Workspace.appIcon" = "shell";
+        "Workspace.appIconVisibility" = "dockOnly";
         "Workspace.appearance" = "system";
         "Workspace.experiments.terminalGridAnchor" = "bottom";
         "Workspace.quickTerminalHidesDuringScreenSharing" = false;

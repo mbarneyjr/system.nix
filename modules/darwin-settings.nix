@@ -44,11 +44,11 @@ in
         };
         controlcenter = {
           BatteryShowPercentage = true;
-          Sound = true;
-          Bluetooth = true;
-          AirDrop = true;
-          Display = true;
-          NowPlaying = true;
+          Sound = false;
+          Bluetooth = false;
+          AirDrop = false;
+          Display = false;
+          NowPlaying = false;
         };
         dock = {
           autohide = true;
@@ -127,6 +127,7 @@ in
         /usr/bin/pmset -b sleep 1
         /bin/mkdir -p /nix/.fseventsd
         /usr/bin/touch /nix/.fseventsd/ignore
+        /usr/bin/sudo -u ${flakeConfig.user.name} /usr/bin/defaults -currentHost write com.apple.controlcenter WiFi -int 24
         spotlight_config=/System/Volumes/Data/.Spotlight-V100/VolumeConfiguration.plist
         if ! /usr/libexec/PlistBuddy -c "Print :Exclusions" "$spotlight_config" | /usr/bin/grep -qxF "    /Users/${flakeConfig.user.name}/dev"; then
           /usr/libexec/PlistBuddy -c "Add :Exclusions: string /Users/${flakeConfig.user.name}/dev" "$spotlight_config"
