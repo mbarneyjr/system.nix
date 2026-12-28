@@ -32,6 +32,9 @@ hl.config({
 
 hl.layer_rule({ match = { namespace = "quickshell:bar" }, blur = true, xray = true })
 
+hl.window_rule({ match = { class = "helium" }, workspace = "2" })
+hl.window_rule({ match = { class = "com.mitchellh.ghostty" }, workspace = "3" })
+
 hl.animation({ leaf = "windows", enabled = false })
 hl.animation({ leaf = "fadeIn", enabled = false })
 hl.animation({ leaf = "fadeOut", enabled = false })
