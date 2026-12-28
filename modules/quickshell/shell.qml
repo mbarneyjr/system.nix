@@ -4,15 +4,114 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Bluetooth
 import Quickshell.Hyprland
+import Quickshell.Networking
+import Quickshell.Services.Pipewire
 import Quickshell.Services.SystemTray
+import Quickshell.Services.UPower
 import Quickshell.Wayland
 import Quickshell.Widgets
 
 ShellRoot {
+    id: root
+
+    function wiredConnected(): bool {
+        for (const device of Networking.devices.values) {
+            if (device.connected && device.type === DeviceType.Wired)
+                return true;
+        }
+        return false;
+    }
+
+    function networkIcon(): string {
+        if (root.wiredConnected())
+            return "\uf0e8";
+        for (const device of Networking.devices.values) {
+            if (device.connected)
+                return "\uf1eb";
+        }
+        return "\uf127";
+    }
+
+    function powerIcon(): string {
+        if (!UPower.displayDevice.isLaptopBattery)
+            return "\uf0e7";
+        if (!UPower.onBattery)
+            return "\uf0e7" + root.batteryIcon();
+        return root.batteryIcon();
+    }
+
+    function batteryIcon(): string {
+        if (UPower.displayDevice.percentage > 0.875)
+            return "\uf240";
+        if (UPower.displayDevice.percentage > 0.625)
+            return "\uf241";
+        if (UPower.displayDevice.percentage > 0.375)
+            return "\uf242";
+        if (UPower.displayDevice.percentage > 0.125)
+            return "\uf243";
+        return "\uf244";
+    }
+
+    function volumeIcon(): string {
+        if (Pipewire.defaultAudioSink.audio.muted)
+            return "\uf026";
+        if (Pipewire.defaultAudioSink.audio.volume < 0.5)
+            return "\uf027";
+        return "\uf028";
+    }
+
+    PwObjectTracker {
+        objects: [Pipewire.defaultAudioSink]
+    }
+
+    Connections {
+        target: UPower
+
+        function onOnBatteryChanged(): void {
+            PowerProfiles.profile = UPower.onBattery ? PowerProfile.PowerSaver : PowerProfile.Balanced;
+        }
+    }
+
     Launcher {}
 
+    function togglePopup(popup: var): void {
+        const show = !popup.visible;
+        networkPopup.visible = false;
+        bluetoothPopup.visible = false;
+        audioPopup.visible = false;
+        powerPopup.visible = false;
+        popup.visible = show;
+    }
+
+    NetworkPopup {
+        id: networkPopup
+
+        barWindows: bars.instances
+    }
+
+    BluetoothPopup {
+        id: bluetoothPopup
+
+        barWindows: bars.instances
+    }
+
+    AudioPopup {
+        id: audioPopup
+
+        barWindows: bars.instances
+    }
+
+    PowerPopup {
+        id: powerPopup
+
+        barWindows: bars.instances
+    }
+
     Variants {
+        id: bars
+
         model: Quickshell.screens
 
         // qmllint disable uncreatable-type
@@ -22,7 +121,6 @@ ShellRoot {
             required property var modelData
             screen: modelData
             property var monitor: Hyprland.monitorFor(modelData)
-            readonly property string barFont: Qt.fontFamilies().includes("Berkeley Mono") ? "Berkeley Mono" : "IoskeleyMono Nerd Font Mono"
 
             anchors {
                 top: true
@@ -30,21 +128,21 @@ ShellRoot {
                 right: true
             }
 
-            implicitHeight: 32
+            implicitHeight: Theme.barHeight
             color: "transparent"
 
             WlrLayershell.namespace: "quickshell:bar"
 
             Rectangle {
                 anchors.fill: parent
-                color: Qt.rgba(0, 0, 0, 0.33)
+                color: Theme.barBackground
             }
 
             RowLayout {
                 anchors.left: parent.left
-                anchors.leftMargin: 8
+                anchors.leftMargin: Theme.spacing
                 anchors.verticalCenter: parent.verticalCenter
-                spacing: 6
+                spacing: Theme.spacing
 
                 Repeater {
                     model: Hyprland.workspaces
@@ -56,16 +154,16 @@ ShellRoot {
                         visible: modelData.monitor === bar.monitor
                         implicitWidth: 22
                         implicitHeight: 22
-                        color: modelData.focused ? "#554cb9b9" : "transparent"
-                        border.color: "white"
+                        color: modelData.focused ? Theme.selection : "transparent"
+                        border.color: Theme.text
                         border.width: modelData.active && !modelData.focused ? 1 : 0
 
                         Text {
                             anchors.centerIn: parent
                             text: ws.modelData.name
-                            color: "white"
-                            font.family: bar.barFont
-                            font.pixelSize: 16
+                            color: Theme.text
+                            font.family: Theme.textFont
+                            font.pixelSize: Theme.textSize
                         }
 
                         MouseArea {
@@ -78,9 +176,9 @@ ShellRoot {
 
             RowLayout {
                 anchors.right: clockText.left
-                anchors.rightMargin: 12
+                anchors.rightMargin: Theme.padding
                 anchors.verticalCenter: parent.verticalCenter
-                spacing: 8
+                spacing: Theme.spacing
 
                 Repeater {
                     model: SystemTray.items
@@ -116,17 +214,42 @@ ShellRoot {
                         }
                     }
                 }
+
+                StatusItem {
+                    visible: Bluetooth.defaultAdapter !== null
+                    opacity: Bluetooth.defaultAdapter && Bluetooth.defaultAdapter.enabled ? 1 : 0.4
+                    icon: "\uf294"
+                    onClicked: root.togglePopup(bluetoothPopup)
+                }
+
+                StatusItem {
+                    icon: root.networkIcon()
+                    onClicked: root.togglePopup(networkPopup)
+                }
+
+                StatusItem {
+                    visible: Pipewire.defaultAudioSink !== null && Pipewire.defaultAudioSink.audio !== null
+                    icon: visible ? root.volumeIcon() : ""
+                    onClicked: root.togglePopup(audioPopup)
+                    onScrolled: delta => Pipewire.defaultAudioSink.audio.volume = Math.max(0, Math.min(1, Pipewire.defaultAudioSink.audio.volume + (delta > 0 ? 0.05 : -0.05)))
+                }
+
+                StatusItem {
+                    icon: root.powerIcon()
+                    label: UPower.displayDevice.isLaptopBattery ? Math.round(UPower.displayDevice.percentage * 100) + "%" : ""
+                    onClicked: root.togglePopup(powerPopup)
+                }
             }
 
             Text {
                 id: clockText
 
                 anchors.right: parent.right
-                anchors.rightMargin: 8
+                anchors.rightMargin: Theme.spacing
                 anchors.verticalCenter: parent.verticalCenter
-                color: "white"
-                font.family: bar.barFont
-                font.pixelSize: 16
+                color: Theme.text
+                font.family: Theme.textFont
+                font.pixelSize: Theme.textSize
                 text: Qt.formatDateTime(clock.date, "ddd MMM dd hh:mm:ss AP")
             }
 

@@ -26,8 +26,88 @@
         systemd.enable = true;
       };
 
+      xdg.configFile."quickshell/AudioPopup.qml" = {
+        source = ./AudioPopup.qml;
+        onChange = ''
+          XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" \
+            ${pkgs.systemd}/bin/systemctl --user try-restart quickshell.service || true
+        '';
+      };
+
+      xdg.configFile."quickshell/BluetoothPopup.qml" = {
+        source = ./BluetoothPopup.qml;
+        onChange = ''
+          XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" \
+            ${pkgs.systemd}/bin/systemctl --user try-restart quickshell.service || true
+        '';
+      };
+
+      xdg.configFile."quickshell/Label.qml" = {
+        source = ./Label.qml;
+        onChange = ''
+          XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" \
+            ${pkgs.systemd}/bin/systemctl --user try-restart quickshell.service || true
+        '';
+      };
+
+      xdg.configFile."quickshell/LevelSlider.qml" = {
+        source = ./LevelSlider.qml;
+        onChange = ''
+          XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" \
+            ${pkgs.systemd}/bin/systemctl --user try-restart quickshell.service || true
+        '';
+      };
+
+      xdg.configFile."quickshell/PopupPanel.qml" = {
+        source = ./PopupPanel.qml;
+        onChange = ''
+          XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" \
+            ${pkgs.systemd}/bin/systemctl --user try-restart quickshell.service || true
+        '';
+      };
+
+      xdg.configFile."quickshell/PopupRow.qml" = {
+        source = ./PopupRow.qml;
+        onChange = ''
+          XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" \
+            ${pkgs.systemd}/bin/systemctl --user try-restart quickshell.service || true
+        '';
+      };
+
       xdg.configFile."quickshell/Launcher.qml" = {
         source = ./Launcher.qml;
+        onChange = ''
+          XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" \
+            ${pkgs.systemd}/bin/systemctl --user try-restart quickshell.service || true
+        '';
+      };
+
+      xdg.configFile."quickshell/NetworkPopup.qml" = {
+        source = ./NetworkPopup.qml;
+        onChange = ''
+          XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" \
+            ${pkgs.systemd}/bin/systemctl --user try-restart quickshell.service || true
+        '';
+      };
+
+      xdg.configFile."quickshell/PowerPopup.qml" = {
+        source = ./PowerPopup.qml;
+        onChange = ''
+          XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" \
+            ${pkgs.systemd}/bin/systemctl --user try-restart quickshell.service || true
+        '';
+      };
+
+      xdg.configFile."quickshell/StatusItem.qml" = {
+        source = ./StatusItem.qml;
+        onChange = ''
+          XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" \
+            ${pkgs.systemd}/bin/systemctl --user try-restart quickshell.service || true
+        '';
+      };
+
+      xdg.configFile."quickshell/Theme.qml" = {
+        source = ./Theme.qml;
         onChange = ''
           XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" \
             ${pkgs.systemd}/bin/systemctl --user try-restart quickshell.service || true

@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell
+import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Widgets
@@ -10,9 +11,6 @@ import Quickshell.Widgets
 PanelWindow {
     id: launcher
 
-    readonly property string textFont: Qt.fontFamilies().includes("Berkeley Mono") ? "Berkeley Mono" : "IoskeleyMono Nerd Font Mono"
-    readonly property string iconFont: "IoskeleyMono Nerd Font Mono"
-    readonly property int rowHeight: 36
     readonly property var commands: [
         {
             icon: "\uf186",
@@ -127,14 +125,22 @@ PanelWindow {
     visible: false
     color: "transparent"
     implicitWidth: 640
-    implicitHeight: 48 + launcher.rowHeight * 10
+    implicitHeight: Theme.padding * 2 + Theme.rowHeight * 11
     exclusionMode: ExclusionMode.Ignore
 
     WlrLayershell.namespace: "quickshell:launcher"
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
 
+    HyprlandFocusGrab {
+        id: grab
+
+        windows: [launcher]
+        onCleared: launcher.visible = false
+    }
+
     onVisibleChanged: {
+        grab.active = launcher.visible;
         if (launcher.visible) {
             input.text = "";
             launcher.refresh();
@@ -160,20 +166,20 @@ PanelWindow {
 
     Rectangle {
         anchors.fill: parent
-        color: Qt.rgba(0, 0, 0, 0.66)
-        border.color: Qt.rgba(1, 1, 1, 0.33)
-        border.width: 1
+        color: Theme.panelBackground
+        border.color: Theme.panelBorder
+        border.width: Theme.borderWidth
     }
 
     Text {
         id: prompt
 
         anchors.left: parent.left
-        anchors.leftMargin: 16
+        anchors.leftMargin: Theme.padding
         anchors.verticalCenter: input.verticalCenter
-        color: "#4cb9b9"
-        font.family: launcher.textFont
-        font.pixelSize: 18
+        color: Theme.accent
+        font.family: Theme.textFont
+        font.pixelSize: Theme.largeTextSize
         text: ">"
     }
 
@@ -183,13 +189,14 @@ PanelWindow {
         anchors.top: parent.top
         anchors.left: prompt.right
         anchors.right: parent.right
-        anchors.topMargin: 12
-        anchors.leftMargin: 12
-        anchors.rightMargin: 16
-        height: 24
-        color: "white"
-        font.family: launcher.textFont
-        font.pixelSize: 18
+        anchors.topMargin: Theme.padding
+        anchors.leftMargin: Theme.spacing
+        anchors.rightMargin: Theme.padding
+        height: Theme.rowHeight
+        verticalAlignment: TextInput.AlignVCenter
+        color: Theme.text
+        font.family: Theme.textFont
+        font.pixelSize: Theme.largeTextSize
         clip: true
 
         onTextEdited: launcher.refresh()
@@ -220,10 +227,10 @@ PanelWindow {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        anchors.topMargin: 12
-        anchors.leftMargin: 1
-        anchors.rightMargin: 1
-        anchors.bottomMargin: 1
+        anchors.topMargin: Theme.padding
+        anchors.leftMargin: Theme.borderWidth
+        anchors.rightMargin: Theme.borderWidth
+        anchors.bottomMargin: Theme.borderWidth
         clip: true
         model: launcher.results
 
@@ -233,41 +240,41 @@ PanelWindow {
             required property var modelData
 
             width: list.width
-            height: launcher.rowHeight
-            color: ListView.isCurrentItem ? "#554cb9b9" : "transparent"
+            height: Theme.rowHeight
+            color: ListView.isCurrentItem ? Theme.selection : "transparent"
 
             IconImage {
                 anchors.left: parent.left
-                anchors.leftMargin: 16
+                anchors.leftMargin: Theme.padding
                 anchors.verticalCenter: parent.verticalCenter
-                implicitSize: 20
+                implicitSize: Theme.iconSize
                 visible: row.modelData.entry !== null
                 source: row.modelData.entry ? Quickshell.iconPath(row.modelData.entry.icon, true) : ""
             }
 
             Text {
                 anchors.left: parent.left
-                anchors.leftMargin: 16
+                anchors.leftMargin: Theme.padding
                 anchors.verticalCenter: parent.verticalCenter
-                width: 20
+                width: Theme.iconSize
                 horizontalAlignment: Text.AlignHCenter
                 visible: row.modelData.entry === null
-                color: "white"
-                font.family: launcher.iconFont
-                font.pixelSize: 18
+                color: Theme.text
+                font.family: Theme.iconFont
+                font.pixelSize: Theme.largeTextSize
                 text: row.modelData.icon
             }
 
             Text {
                 anchors.left: parent.left
                 anchors.right: parent.right
-                anchors.leftMargin: 48
-                anchors.rightMargin: 16
+                anchors.leftMargin: Theme.padding + Theme.iconSize + Theme.spacing
+                anchors.rightMargin: Theme.padding
                 anchors.verticalCenter: parent.verticalCenter
                 elide: Text.ElideRight
-                color: "white"
-                font.family: launcher.textFont
-                font.pixelSize: 16
+                color: Theme.text
+                font.family: Theme.textFont
+                font.pixelSize: Theme.textSize
                 text: row.modelData.name
             }
 
