@@ -94,7 +94,7 @@ PopupPanel {
     function requestForget(device: var): void {
         if (device.pairing)
             device.cancelPair();
-        else if (device.paired && popup.forgetCandidate !== device)
+        else if ((device.paired || device.trusted || device.connected) && popup.forgetCandidate !== device)
             popup.forgetCandidate = device;
         else
             popup.forgetCandidate = null;
