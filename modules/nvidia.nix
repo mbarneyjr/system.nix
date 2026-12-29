@@ -5,6 +5,7 @@
     {
       services.xserver.videoDrivers = [ "nvidia" ];
       hardware.nvidia.open = lib.mkDefault true;
+      hardware.nvidia.powerManagement.enable = true;
       environment.systemPackages = [
         (pkgs.writeShellScriptBin "nvidia-offload" ''
           export __NV_PRIME_RENDER_OFFLOAD=1
