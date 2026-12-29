@@ -29,6 +29,12 @@ in
       ];
 
       networking.networkmanager.enable = true;
+      services.tailscale.enable = true;
+      services.tailscale.useRoutingFeatures = "client";
+      services.tailscale.openFirewall = true;
+      services.resolved.enable = true;
+      networking.firewall.trustedInterfaces = [ "tailscale0" ];
+      services.tailscale.extraSetFlags = [ "--operator=${config.user.name}" ];
       zramSwap.enable = true;
       hardware.bluetooth.enable = true;
       environment.systemPackages = [
@@ -97,6 +103,7 @@ in
           homeManager.pods
           homeManager.system-repository
         ];
+        services.tailscale-systray.enable = true;
       };
     };
 
