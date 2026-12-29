@@ -56,7 +56,9 @@
           Service = {
             ExecStart = pkgs.writeShellScript "clipboard-x11-to-wayland" ''
               while ${pkgs.clipnotify}/bin/clipnotify -s clipboard; do
-                ${pkgs.xclip}/bin/xclip -o -selection clipboard | ${pkgs.wl-clipboard}/bin/wl-copy
+                if ! ${pkgs.diffutils}/bin/cmp -s <(${pkgs.xclip}/bin/xclip -o -selection clipboard) <(${pkgs.wl-clipboard}/bin/wl-paste --no-newline); then
+                  ${pkgs.xclip}/bin/xclip -o -selection clipboard | ${pkgs.wl-clipboard}/bin/wl-copy
+                fi
               done
             '';
             Restart = "on-failure";
