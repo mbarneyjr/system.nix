@@ -21,6 +21,8 @@
     home-manager.users.${config.user.name} =
       { pkgs, ... }:
       {
+        systemd.user.services.gifbar.Service.Environment = "LIBGL_ALWAYS_SOFTWARE=1";
+
         systemd.user.services.spice-vdagent = {
           Unit = {
             Description = "SPICE guest session agent";
