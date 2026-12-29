@@ -68,6 +68,8 @@ ShellRoot {
 
     LockScreen {}
 
+    Osd {}
+
     function togglePopup(popup: var): void {
         const show = !popup.visible;
         networkPopup.visible = false;

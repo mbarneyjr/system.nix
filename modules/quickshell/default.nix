@@ -84,6 +84,14 @@
         '';
       };
 
+      xdg.configFile."quickshell/Osd.qml" = {
+        source = ./Osd.qml;
+        onChange = ''
+          XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" \
+            ${pkgs.systemd}/bin/systemctl --user try-restart quickshell.service || true
+        '';
+      };
+
       xdg.configFile."quickshell/PopupPanel.qml" = {
         source = ./PopupPanel.qml;
         onChange = ''

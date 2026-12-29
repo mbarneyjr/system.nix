@@ -52,6 +52,11 @@ in
     {
       dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
 
+      home.packages = [
+        pkgs.brightnessctl
+        pkgs.playerctl
+      ];
+
       home.pointerCursor.enable = true;
       home.pointerCursor.name = "macOS";
       home.pointerCursor.package = pkgs.apple-cursor;
