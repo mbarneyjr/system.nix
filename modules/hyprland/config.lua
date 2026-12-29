@@ -24,6 +24,7 @@ hl.config({
 		repeat_rate = 66,
 		sensitivity = -0.5,
 		follow_mouse = 2,
+		float_switch_override_focus = 0,
 		touchpad = {
 			natural_scroll = true,
 			tap_to_click = true,
