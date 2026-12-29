@@ -3,7 +3,7 @@ Window.SetBackgroundBottomColor(0, 0, 0);
 
 font = "IoskeleyMono Nerd Font Mono Bold 16";
 character = Image.Text("M", 1, 1, 1, 1, font);
-logo_top = Window.GetY() + (Window.GetHeight() - (text_logo_rows + 3) * character.GetHeight()) / 2;
+logo_top = Window.GetY() + (Window.GetHeight() - (text_logo_rows + 5) * character.GetHeight()) / 2;
 text_top = logo_top + (text_logo_rows + 2) * character.GetHeight();
 draw_text_logo(font, Window.GetX() + (Window.GetWidth() - text_logo_columns * character.GetWidth()) / 2, logo_top);
 
@@ -18,9 +18,14 @@ spinner_images[7] = Image.Text("⠧", 0.5, 0.5, 0.5, 1, font);
 spinner_images[8] = Image.Text("⠇", 0.5, 0.5, 0.5, 1, font);
 spinner_images[9] = Image.Text("⠏", 0.5, 0.5, 0.5, 1, font);
 spinner = Sprite();
-spinner.SetPosition(Window.GetX() + (Window.GetWidth() - character.GetWidth()) / 2, text_top, 10);
+spinner.SetPosition(Window.GetX() + (Window.GetWidth() - character.GetWidth()) / 2, text_top + character.GetHeight(), 10);
 spinner_tick = 0;
 dialog = Sprite();
+box_columns = 30;
+box_border = "";
+for (i = 0; i < box_columns + 5; i++) {
+    box_border += "─";
+}
 
 fun advance_spinner()
 {
@@ -31,7 +36,15 @@ fun advance_spinner()
 fun display_password(prompt, bullets)
 {
     spinner.SetOpacity(0);
-    image = Image.Text("Passphrase: ", 0.85, 0.85, 0.85, 1, font);
+    content = "";
+    for (i = 0; i < box_columns; i++) {
+        if (i < bullets) {
+            content += "•";
+        } else {
+            content += " ";
+        }
+    }
+    image = Image.Text("┌" + box_border + "┐\n│   " + content + " │\n└" + box_border + "┘", 0.85, 0.85, 0.85, 1, font);
     dialog.SetImage(image);
     dialog.SetPosition(Window.GetX() + (Window.GetWidth() - image.GetWidth()) / 2, text_top, 10);
     dialog.SetOpacity(1);

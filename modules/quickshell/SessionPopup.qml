@@ -15,6 +15,12 @@ PopupPanel {
         width: parent.width
 
         PopupRow {
+            icon: "\uf023"
+            label: "Lock"
+            onClicked: popup.run(["qs", "ipc", "call", "lock", "lock"])
+        }
+
+        PopupRow {
             icon: "\uf186"
             label: "Sleep"
             onClicked: popup.run(["systemctl", "suspend"])

@@ -38,6 +38,11 @@ PanelWindow {
             command: "systemctl suspend"
         },
         {
+            icon: "\uf023",
+            name: "Lock",
+            command: "qs ipc call lock lock"
+        },
+        {
             icon: "",
             name: "Restart",
             command: "systemctl reboot"

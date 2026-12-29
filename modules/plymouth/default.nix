@@ -14,7 +14,7 @@
           cat > $theme/terminal-prompt.plymouth <<EOF
           [Plymouth Theme]
           Name=Terminal prompt
-          Description=The NixOS text logo, a spinner, and a passphrase prompt
+          Description=The NixOS text logo, a spinner, and a password prompt
           ModuleName=script
 
           [script]

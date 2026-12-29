@@ -14,16 +14,31 @@ in
       startHyprland = pkgs.writeShellScript "start-hyprland" ''
         exec ${pkgs.systemd}/bin/systemd-cat --identifier=hyprland ${lib.getExe' config.programs.hyprland.package "start-hyprland"}
       '';
+      greeterConfiguration = pkgs.runCommand "quickshell-greeter-configuration" { } ''
+        mkdir $out
+        cp ${../quickshell/greeter.qml} $out/shell.qml
+        cp ${../quickshell/NixosLogo.qml} $out/NixosLogo.qml
+        cp ${../quickshell/PassphraseScreen.qml} $out/PassphraseScreen.qml
+      '';
+      greeter = pkgs.writeShellScript "quickshell-greeter" ''
+        export XDG_CACHE_HOME="$XDG_RUNTIME_DIR/cache"
+        export XDG_STATE_HOME="$XDG_RUNTIME_DIR/state"
+        export GREETER_USER=${username}
+        export GREETER_SESSION=${startHyprland}
+        export QT_WAYLAND_DISABLE_WINDOWDECORATION=1
+        exec ${pkgs.cage}/bin/cage -d -s -- ${pkgs.quickshell}/bin/quickshell --path ${greeterConfiguration}
+      '';
     in
     {
       programs.hyprland.enable = true;
+      security.pam.services.quickshell = { };
       environment.sessionVariables.NIXOS_OZONE_WL = "1";
       fonts.enableDefaultPackages = true;
 
       services.greetd = {
         enable = true;
         settings = {
-          default_session.command = "${pkgs.greetd}/bin/agreety --cmd ${startHyprland}";
+          default_session.command = "${greeter}";
           initial_session = {
             command = startHyprland;
             user = username;

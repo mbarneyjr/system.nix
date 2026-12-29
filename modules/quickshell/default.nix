@@ -60,6 +60,30 @@
         '';
       };
 
+      xdg.configFile."quickshell/LockScreen.qml" = {
+        source = ./LockScreen.qml;
+        onChange = ''
+          XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" \
+            ${pkgs.systemd}/bin/systemctl --user try-restart quickshell.service || true
+        '';
+      };
+
+      xdg.configFile."quickshell/NixosLogo.qml" = {
+        source = ./NixosLogo.qml;
+        onChange = ''
+          XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" \
+            ${pkgs.systemd}/bin/systemctl --user try-restart quickshell.service || true
+        '';
+      };
+
+      xdg.configFile."quickshell/PassphraseScreen.qml" = {
+        source = ./PassphraseScreen.qml;
+        onChange = ''
+          XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" \
+            ${pkgs.systemd}/bin/systemctl --user try-restart quickshell.service || true
+        '';
+      };
+
       xdg.configFile."quickshell/PopupPanel.qml" = {
         source = ./PopupPanel.qml;
         onChange = ''

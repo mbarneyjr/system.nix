@@ -66,6 +66,8 @@ ShellRoot {
 
     Launcher {}
 
+    LockScreen {}
+
     function togglePopup(popup: var): void {
         const show = !popup.visible;
         networkPopup.visible = false;
