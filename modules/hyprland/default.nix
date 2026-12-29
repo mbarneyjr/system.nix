@@ -11,7 +11,9 @@ in
       ...
     }:
     let
-      startHyprland = lib.getExe' config.programs.hyprland.package "start-hyprland";
+      startHyprland = pkgs.writeShellScript "start-hyprland" ''
+        exec ${pkgs.systemd}/bin/systemd-cat --identifier=hyprland ${lib.getExe' config.programs.hyprland.package "start-hyprland"}
+      '';
     in
     {
       programs.hyprland.enable = true;
