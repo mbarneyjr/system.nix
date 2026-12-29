@@ -34,6 +34,7 @@ in
       programs.hyprland.enable = true;
       security.pam.services.quickshell = { };
       environment.sessionVariables.NIXOS_OZONE_WL = "1";
+      environment.sessionVariables.QT_QPA_PLATFORMTHEME = "xdgdesktopportal";
       fonts.enableDefaultPackages = true;
 
       services.greetd = {

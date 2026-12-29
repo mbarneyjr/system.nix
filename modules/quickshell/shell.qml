@@ -78,7 +78,14 @@ ShellRoot {
         powerPopup.visible = false;
         sessionPopup.visible = false;
         podsPopup.visible = false;
+        trayMenuPopup.visible = false;
         popup.visible = show;
+    }
+
+    TrayMenuPopup {
+        id: trayMenuPopup
+
+        barWindows: bars.instances
     }
 
     NetworkPopup {
@@ -208,15 +215,15 @@ ShellRoot {
                             anchors.fill: parent
                             acceptedButtons: Qt.LeftButton | Qt.RightButton
                             onClicked: mouse => {
-                                if (mouse.button === Qt.LeftButton) {
-                                    if (trayMenu.children.values.length > 0) {
-                                        trayMenu.children.values[0].triggered();
-                                    } else {
-                                        trayItem.modelData.activate();
+                                if (mouse.button === Qt.RightButton || trayItem.modelData.onlyMenu) {
+                                    if (trayItem.modelData.hasMenu) {
+                                        trayMenuPopup.item = trayItem.modelData;
+                                        root.togglePopup(trayMenuPopup);
                                     }
-                                } else if (trayItem.modelData.hasMenu) {
-                                    const position = trayItem.mapToItem(null, 0, trayItem.height);
-                                    trayItem.modelData.display(bar, position.x, position.y);
+                                } else if (trayMenu.children.values.length > 0) {
+                                    trayMenu.children.values[0].triggered();
+                                } else {
+                                    trayItem.modelData.activate();
                                 }
                             }
                         }
