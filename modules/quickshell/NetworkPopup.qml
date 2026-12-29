@@ -8,8 +8,17 @@ PopupPanel {
     id: popup
 
     readonly property var wifiDevice: popup.findWifiDevice()
-    readonly property var networks: popup.wifiDevice ? popup.sortNetworks(popup.wifiDevice.networks.values) : []
+    readonly property var scannedNetworks: popup.wifiDevice ? popup.sortNetworks(popup.wifiDevice.networks.values) : []
+    property var networks: []
     property var pendingNetwork: null
+
+    Binding {
+        target: popup
+        property: "networks"
+        value: popup.scannedNetworks
+        when: popup.pendingNetwork === null
+        restoreMode: Binding.RestoreNone
+    }
     property var attemptedNetwork: null
     property bool attemptedWasKnown: false
     property string failure: ""
