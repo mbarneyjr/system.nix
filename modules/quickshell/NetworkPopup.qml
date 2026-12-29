@@ -135,8 +135,10 @@ PopupPanel {
     }
 
     title: "Network"
-    action: popup.wifiDevice === null ? "" : Networking.wifiEnabled ? "Wi-Fi on" : "Wi-Fi off"
-    onActionClicked: Networking.wifiEnabled = !Networking.wifiEnabled
+    toggleVisible: popup.wifiDevice !== null
+    toggleOn: Networking.wifiEnabled
+    toggleLabel: "Wi-Fi"
+    onToggled: Networking.wifiEnabled = !Networking.wifiEnabled
 
     onVisibleChanged: {
         popup.pendingNetwork = null;

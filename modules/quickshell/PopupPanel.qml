@@ -10,11 +10,13 @@ PanelWindow {
     id: panel
 
     required property string title
-    property string action: ""
+    property bool toggleVisible: false
+    property bool toggleOn: false
+    property string toggleLabel: ""
     property var barWindows: []
     default property alias content: body.data
 
-    signal actionClicked
+    signal toggled
 
     function takeFocus(): void {
         column.forceActiveFocus();
@@ -77,16 +79,39 @@ PanelWindow {
                 text: panel.title
             }
 
-            Label {
+            Rectangle {
+                id: toggle
+
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
-                visible: panel.action !== ""
-                text: panel.action
+                visible: panel.toggleVisible
+                width: Theme.iconSize * 2
+                height: Theme.iconSize
+                radius: height / 2
+                color: panel.toggleOn ? Theme.accent : Theme.panelBorder
+
+                Rectangle {
+                    anchors.verticalCenter: parent.verticalCenter
+                    x: panel.toggleOn ? parent.width - width - 2 : 2
+                    width: parent.height - 4
+                    height: parent.height - 4
+                    radius: height / 2
+                    color: Theme.text
+                }
 
                 MouseArea {
                     anchors.fill: parent
-                    onClicked: panel.actionClicked()
+                    onClicked: panel.toggled()
                 }
+            }
+
+            Label {
+                anchors.right: toggle.left
+                anchors.rightMargin: Theme.spacing
+                anchors.verticalCenter: parent.verticalCenter
+                visible: panel.toggleVisible
+                color: Theme.textDim
+                text: panel.toggleLabel
             }
         }
 

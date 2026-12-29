@@ -95,8 +95,9 @@ PopupPanel {
     }
 
     title: "Bluetooth"
-    action: popup.adapter === null ? "" : popup.adapter.enabled ? "On" : "Off"
-    onActionClicked: popup.adapter.enabled = !popup.adapter.enabled
+    toggleVisible: popup.adapter !== null
+    toggleOn: popup.adapter !== null && popup.adapter.enabled
+    onToggled: popup.adapter.enabled = !popup.adapter.enabled
 
     Binding {
         target: popup.adapter
