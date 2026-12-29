@@ -72,6 +72,7 @@ ShellRoot {
         bluetoothPopup.visible = false;
         audioPopup.visible = false;
         powerPopup.visible = false;
+        sessionPopup.visible = false;
         popup.visible = show;
     }
 
@@ -95,6 +96,12 @@ ShellRoot {
 
     PowerPopup {
         id: powerPopup
+
+        barWindows: bars.instances
+    }
+
+    SessionPopup {
+        id: sessionPopup
 
         barWindows: bars.instances
     }
@@ -228,6 +235,11 @@ ShellRoot {
                     icon: root.powerIcon()
                     label: UPower.displayDevice.isLaptopBattery ? Math.round(UPower.displayDevice.percentage * 100) + "%" : ""
                     onClicked: root.togglePopup(powerPopup)
+                }
+
+                StatusItem {
+                    icon: "\uf011"
+                    onClicked: root.togglePopup(sessionPopup)
                 }
             }
 
