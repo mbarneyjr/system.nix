@@ -35,7 +35,7 @@ ShellRoot {
     }
 
     function powerIcon(): string {
-        if (!UPower.displayDevice.isLaptopBattery)
+        if (!UPower.onBattery)
             return "";
         if (UPower.displayDevice.percentage > 0.8)
             return "";

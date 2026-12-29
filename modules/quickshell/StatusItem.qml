@@ -5,7 +5,6 @@ Item {
 
     required property string icon
     property string label: ""
-
     signal clicked
     signal scrolled(delta: int)
 
