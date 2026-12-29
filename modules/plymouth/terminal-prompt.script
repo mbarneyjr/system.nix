@@ -1,7 +1,7 @@
 Window.SetBackgroundTopColor(0, 0, 0);
 Window.SetBackgroundBottomColor(0, 0, 0);
 
-font = "IoskeleyMono Nerd Font Mono 16";
+font = "IoskeleyMono Nerd Font Mono Bold 16";
 character = Image.Text("M", 1, 1, 1, 1, font);
 logo_top = Window.GetY() + (Window.GetHeight() - (text_logo_rows + 3) * character.GetHeight()) / 2;
 text_top = logo_top + (text_logo_rows + 2) * character.GetHeight();

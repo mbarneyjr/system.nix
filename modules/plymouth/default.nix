@@ -5,7 +5,7 @@
     {
       boot.plymouth.enable = true;
       boot.plymouth.theme = "terminal-prompt";
-      boot.plymouth.font = "${pkgs.ioskeley-mono.nf}/share/fonts/truetype/IoskeleyMonoNerdFontMono-Regular.ttf";
+      boot.plymouth.font = "${pkgs.ioskeley-mono.nf}/share/fonts/truetype/IoskeleyMonoNerdFontMono-Bold.ttf";
       boot.plymouth.themePackages = [
         (pkgs.runCommand "plymouth-theme-terminal-prompt" { } ''
           theme=$out/share/plymouth/themes/terminal-prompt
