@@ -10,6 +10,9 @@ PopupPanel {
     readonly property var adapter: Bluetooth.defaultAdapter
     readonly property var devices: popup.adapter ? popup.sortDevices(popup.adapter.devices.values) : []
     property var pairingDevice: null
+    property var forgetCandidate: null
+
+    onVisibleChanged: popup.forgetCandidate = null
 
     function compareDevices(left: var, right: var): real {
         if (left.connected !== right.connected)
@@ -75,6 +78,7 @@ PopupPanel {
     }
 
     function selectDevice(device: var): void {
+        popup.forgetCandidate = null;
         if (device.pairing || device.state === BluetoothDeviceState.Connecting || device.state === BluetoothDeviceState.Disconnecting)
             return;
         if (device.connected) {
@@ -87,11 +91,18 @@ PopupPanel {
         }
     }
 
-    function forgetDevice(device: var): void {
+    function requestForget(device: var): void {
         if (device.pairing)
             device.cancelPair();
-        else if (device.paired)
-            device.forget();
+        else if (device.paired && popup.forgetCandidate !== device)
+            popup.forgetCandidate = device;
+        else
+            popup.forgetCandidate = null;
+    }
+
+    function forgetDevice(device: var): void {
+        popup.forgetCandidate = null;
+        device.forget();
     }
 
     title: "Bluetooth"
@@ -134,17 +145,30 @@ PopupPanel {
         Repeater {
             model: popup.devices
 
-            PopupRow {
+            Column {
                 id: deviceRow
 
                 required property var modelData
 
-                active: deviceRow.modelData.connected
-                icon: popup.deviceIcon(deviceRow.modelData)
-                label: deviceRow.modelData.name
-                detail: popup.deviceDetail(deviceRow.modelData)
-                onClicked: popup.selectDevice(deviceRow.modelData)
-                onSecondaryClicked: popup.forgetDevice(deviceRow.modelData)
+                width: parent.width
+
+                PopupRow {
+                    active: deviceRow.modelData.connected
+                    icon: popup.deviceIcon(deviceRow.modelData)
+                    label: deviceRow.modelData.name
+                    detail: popup.deviceDetail(deviceRow.modelData)
+                    onClicked: popup.selectDevice(deviceRow.modelData)
+                    onSecondaryClicked: popup.requestForget(deviceRow.modelData)
+                }
+
+                PopupRow {
+                    x: Theme.spacing + Theme.iconSize
+                    width: parent.width - x
+                    visible: popup.forgetCandidate === deviceRow.modelData
+                    icon: ""
+                    label: "Forget this device"
+                    onClicked: popup.forgetDevice(deviceRow.modelData)
+                }
             }
         }
     }

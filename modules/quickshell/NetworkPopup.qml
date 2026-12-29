@@ -11,6 +11,7 @@ PopupPanel {
     readonly property var scannedNetworks: popup.wifiDevice ? popup.sortNetworks(popup.wifiDevice.networks.values) : []
     property var networks: []
     property var pendingNetwork: null
+    property var forgetCandidate: null
 
     Binding {
         target: popup
@@ -101,6 +102,7 @@ PopupPanel {
         if (network.stateChanging)
             return;
         popup.failure = "";
+        popup.forgetCandidate = null;
         popup.pendingNetwork = null;
         if (network.connected) {
             network.disconnect();
@@ -116,6 +118,7 @@ PopupPanel {
     }
 
     function forgetNetwork(network: var): void {
+        popup.forgetCandidate = null;
         if (!network.known)
             return;
         if (network.connected)
@@ -141,6 +144,7 @@ PopupPanel {
     onToggled: Networking.wifiEnabled = !Networking.wifiEnabled
 
     onVisibleChanged: {
+        popup.forgetCandidate = null;
         popup.pendingNetwork = null;
         popup.failure = "";
         if (popup.wifiDevice)
@@ -201,11 +205,21 @@ PopupPanel {
                     label: networkRow.modelData.name
                     detail: popup.networkDetail(networkRow.modelData)
                     onClicked: popup.selectNetwork(networkRow.modelData)
-                    onSecondaryClicked: popup.forgetNetwork(networkRow.modelData)
+                    onSecondaryClicked: popup.forgetCandidate = networkRow.modelData.known && popup.forgetCandidate !== networkRow.modelData ? networkRow.modelData : null
+                }
+
+                PopupRow {
+                    x: Theme.spacing + Theme.iconSize
+                    width: parent.width - x
+                    visible: popup.forgetCandidate === networkRow.modelData
+                    icon: ""
+                    label: "Forget this network"
+                    onClicked: popup.forgetNetwork(networkRow.modelData)
                 }
 
                 Item {
-                    width: parent.width
+                    x: Theme.spacing + Theme.iconSize
+                    width: parent.width - x
                     height: Theme.rowHeight
                     visible: popup.pendingNetwork === networkRow.modelData
                     onVisibleChanged: {
