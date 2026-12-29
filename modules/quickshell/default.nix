@@ -26,6 +26,8 @@
         systemd.enable = true;
       };
 
+      systemd.user.services.quickshell.Unit.PartOf = [ "graphical-session.target" ];
+
       xdg.configFile."quickshell/AudioPopup.qml" = {
         source = ./AudioPopup.qml;
         onChange = ''
