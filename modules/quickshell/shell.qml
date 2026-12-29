@@ -175,7 +175,7 @@ ShellRoot {
                 anchors.right: clockText.left
                 anchors.rightMargin: Theme.padding
                 anchors.verticalCenter: parent.verticalCenter
-                spacing: Theme.spacing
+                spacing: Theme.padding
 
                 Repeater {
                     model: SystemTray.items
