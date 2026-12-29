@@ -77,6 +77,7 @@ ShellRoot {
         audioPopup.visible = false;
         powerPopup.visible = false;
         sessionPopup.visible = false;
+        podsPopup.visible = false;
         popup.visible = show;
     }
 
@@ -106,6 +107,12 @@ ShellRoot {
 
     SessionPopup {
         id: sessionPopup
+
+        barWindows: bars.instances
+    }
+
+    PodsPopup {
+        id: podsPopup
 
         barWindows: bars.instances
     }
@@ -214,6 +221,13 @@ ShellRoot {
                             }
                         }
                     }
+                }
+
+                StatusItem {
+                    visible: podsPopup.connected
+                    icon: ""
+                    label: podsPopup.level >= 0 ? podsPopup.level + "%" : ""
+                    onClicked: root.togglePopup(podsPopup)
                 }
 
                 StatusItem {

@@ -73,6 +73,9 @@
     hex.url = "github:anomalyco/hex";
     hex.inputs.nixpkgs.follows = "nixpkgs";
     hex.inputs.home-manager.follows = "home-manager";
+
+    pods.url = "github:superultrainc/pods";
+    pods.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =

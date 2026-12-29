@@ -62,6 +62,7 @@ in
           homeManager.ssh
           homeManager.npm
           homeManager.gifbar
+          homeManager.pods
         ];
       };
     };
