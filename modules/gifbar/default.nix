@@ -72,8 +72,33 @@
     };
 
   flake.modules.homeManager.gifbar =
-    { pkgs, ... }:
+    { pkgs, lib, ... }:
     {
       home.packages = [ inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.gifbar ];
+
+      launchd.agents.gifbar = {
+        enable = true;
+        config = {
+          ProgramArguments = [
+            "${
+              inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.gifbar
+            }/Applications/GifBar.app/Contents/MacOS/gifbar"
+          ];
+          RunAtLoad = true;
+        };
+      };
+
+      systemd.user.services.gifbar = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+        Unit = {
+          Description = "GifBar";
+          PartOf = [ "graphical-session.target" ];
+          After = [ "graphical-session.target" ];
+        };
+        Service = {
+          ExecStart = "${inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.gifbar}/bin/gifbar";
+          Restart = "on-failure";
+        };
+        Install.WantedBy = [ "graphical-session.target" ];
+      };
     };
 }
