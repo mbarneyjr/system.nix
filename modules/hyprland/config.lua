@@ -22,13 +22,15 @@ hl.config({
 		kb_options = "caps:escape",
 		repeat_delay = 150,
 		repeat_rate = 66,
-		sensitivity = -0.5,
+		sensitivity = -0.3,
+		scroll_factor = 0.5,
 		follow_mouse = 2,
 		float_switch_override_focus = 0,
 		touchpad = {
 			natural_scroll = true,
 			tap_to_click = true,
 			disable_while_typing = true,
+			scroll_factor = 0.5,
 		},
 	},
 })
