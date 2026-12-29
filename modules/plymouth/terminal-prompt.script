@@ -1,31 +1,59 @@
 Window.SetBackgroundTopColor(0, 0, 0);
 Window.SetBackgroundBottomColor(0, 0, 0);
 
+wallpaper_size = Math.Max(Window.GetWidth(), Window.GetHeight());
+wallpaper = Sprite(Image("blurred-wallpaper.png").Scale(wallpaper_size, wallpaper_size));
+wallpaper.SetPosition(Window.GetX() + (Window.GetWidth() - wallpaper_size) / 2, Window.GetY() + (Window.GetHeight() - wallpaper_size) / 2, 0);
+
 font = "IoskeleyMono Nerd Font Mono Bold 16";
 character = Image.Text("M", 1, 1, 1, 1, font);
-logo_top = Window.GetY() + (Window.GetHeight() - (text_logo_rows + 5) * character.GetHeight()) / 2;
-text_top = logo_top + (text_logo_rows + 2) * character.GetHeight();
-draw_text_logo(font, Window.GetX() + (Window.GetWidth() - text_logo_columns * character.GetWidth()) / 2, logo_top);
 
-spinner_images[0] = Image.Text("⠋", 0.5, 0.5, 0.5, 1, font);
-spinner_images[1] = Image.Text("⠙", 0.5, 0.5, 0.5, 1, font);
-spinner_images[2] = Image.Text("⠹", 0.5, 0.5, 0.5, 1, font);
-spinner_images[3] = Image.Text("⠸", 0.5, 0.5, 0.5, 1, font);
-spinner_images[4] = Image.Text("⠼", 0.5, 0.5, 0.5, 1, font);
-spinner_images[5] = Image.Text("⠴", 0.5, 0.5, 0.5, 1, font);
-spinner_images[6] = Image.Text("⠦", 0.5, 0.5, 0.5, 1, font);
-spinner_images[7] = Image.Text("⠧", 0.5, 0.5, 0.5, 1, font);
-spinner_images[8] = Image.Text("⠇", 0.5, 0.5, 0.5, 1, font);
-spinner_images[9] = Image.Text("⠏", 0.5, 0.5, 0.5, 1, font);
-spinner = Sprite();
-spinner.SetPosition(Window.GetX() + (Window.GetWidth() - character.GetWidth()) / 2, text_top + character.GetHeight(), 10);
-spinner_tick = 0;
-dialog = Sprite();
+logo_size = character.GetHeight() * 12;
 box_columns = 30;
-box_border = "";
-for (i = 0; i < box_columns + 5; i++) {
-    box_border += "─";
-}
+box_border_width = 2;
+box_width = character.GetWidth() * (box_columns + 7);
+box_height = Math.Int(character.GetHeight() * 2.4);
+logo_top = Window.GetY() + (Window.GetHeight() - logo_size - character.GetHeight() * 2 - box_height) / 2;
+box_left = Window.GetX() + (Window.GetWidth() - box_width) / 2;
+box_top = logo_top + logo_size + character.GetHeight() * 2;
+text_top = box_top + (box_height - character.GetHeight()) / 2;
+
+logo = Sprite(Image("nixos-logo.png").Scale(logo_size, logo_size));
+logo.SetPosition(Window.GetX() + (Window.GetWidth() - logo_size) / 2, logo_top, 10);
+
+box_top_edge = Sprite(Image("box-border.png").Scale(box_width, box_border_width));
+box_top_edge.SetPosition(box_left, box_top, 10);
+box_top_edge.SetOpacity(0);
+
+box_bottom_edge = Sprite(Image("box-border.png").Scale(box_width, box_border_width));
+box_bottom_edge.SetPosition(box_left, box_top + box_height - box_border_width, 10);
+box_bottom_edge.SetOpacity(0);
+
+box_left_edge = Sprite(Image("box-border.png").Scale(box_border_width, box_height));
+box_left_edge.SetPosition(box_left, box_top, 10);
+box_left_edge.SetOpacity(0);
+
+box_right_edge = Sprite(Image("box-border.png").Scale(box_border_width, box_height));
+box_right_edge.SetPosition(box_left + box_width - box_border_width, box_top, 10);
+box_right_edge.SetOpacity(0);
+
+box_text = Sprite();
+box_text.SetPosition(box_left + character.GetWidth() * 2, text_top, 12);
+box_text.SetOpacity(0);
+
+spinner_images[0] = Image.Text("⠋", 0.85, 0.85, 0.85, 1, font);
+spinner_images[1] = Image.Text("⠙", 0.85, 0.85, 0.85, 1, font);
+spinner_images[2] = Image.Text("⠹", 0.85, 0.85, 0.85, 1, font);
+spinner_images[3] = Image.Text("⠸", 0.85, 0.85, 0.85, 1, font);
+spinner_images[4] = Image.Text("⠼", 0.85, 0.85, 0.85, 1, font);
+spinner_images[5] = Image.Text("⠴", 0.85, 0.85, 0.85, 1, font);
+spinner_images[6] = Image.Text("⠦", 0.85, 0.85, 0.85, 1, font);
+spinner_images[7] = Image.Text("⠧", 0.85, 0.85, 0.85, 1, font);
+spinner_images[8] = Image.Text("⠇", 0.85, 0.85, 0.85, 1, font);
+spinner_images[9] = Image.Text("⠏", 0.85, 0.85, 0.85, 1, font);
+spinner = Sprite();
+spinner.SetPosition(Window.GetX() + (Window.GetWidth() - character.GetWidth()) / 2, text_top, 10);
+spinner_tick = 0;
 
 fun advance_spinner()
 {
@@ -37,22 +65,24 @@ fun display_password(prompt, bullets)
 {
     spinner.SetOpacity(0);
     content = "";
-    for (i = 0; i < box_columns; i++) {
-        if (i < bullets) {
-            content += "•";
-        } else {
-            content += " ";
-        }
+    for (i = 0; i < bullets && i < box_columns - 1; i++) {
+        content += "•";
     }
-    image = Image.Text("┌" + box_border + "┐\n│   " + content + " │\n└" + box_border + "┘", 0.85, 0.85, 0.85, 1, font);
-    dialog.SetImage(image);
-    dialog.SetPosition(Window.GetX() + (Window.GetWidth() - image.GetWidth()) / 2, text_top, 10);
-    dialog.SetOpacity(1);
+    box_text.SetImage(Image.Text("  " + content + "█", 0.85, 0.85, 0.85, 1, font));
+    box_top_edge.SetOpacity(1);
+    box_bottom_edge.SetOpacity(1);
+    box_left_edge.SetOpacity(1);
+    box_right_edge.SetOpacity(1);
+    box_text.SetOpacity(1);
 }
 
 fun display_normal()
 {
-    dialog.SetOpacity(0);
+    box_top_edge.SetOpacity(0);
+    box_bottom_edge.SetOpacity(0);
+    box_left_edge.SetOpacity(0);
+    box_right_edge.SetOpacity(0);
+    box_text.SetOpacity(0);
     spinner.SetOpacity(1);
 }
 

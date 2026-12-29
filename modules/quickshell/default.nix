@@ -68,8 +68,16 @@
         '';
       };
 
-      xdg.configFile."quickshell/NixosLogo.qml" = {
-        source = ./NixosLogo.qml;
+      xdg.configFile."quickshell/blurred-wallpaper.png" = {
+        source = pkgs.blurred-wallpaper;
+        onChange = ''
+          XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" \
+            ${pkgs.systemd}/bin/systemctl --user try-restart quickshell.service || true
+        '';
+      };
+
+      xdg.configFile."quickshell/nixos-logo.svg" = {
+        source = "${pkgs.nixos-icons.src}/logo/nix-snowflake-rainbow.svg";
         onChange = ''
           XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" \
             ${pkgs.systemd}/bin/systemctl --user try-restart quickshell.service || true

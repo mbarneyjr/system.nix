@@ -36,12 +36,14 @@ Scope {
         onPamMessage: {
             if (pam.responseRequired)
                 pam.respond(root.passphrase);
+            else
+                root.message = pam.message.trim();
         }
         onCompleted: result => {
             root.passphrase = "";
             if (result === PamResult.Success)
                 sessionLock.locked = false;
-            else
+            else if (root.message === "")
                 root.message = "Wrong password";
         }
         onError: {

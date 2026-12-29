@@ -22,16 +22,20 @@ ShellRoot {
         function onAuthMessage(message: string, error: bool, responseRequired: bool, echoResponse: bool): void {
             if (responseRequired)
                 Greetd.respond(root.passphrase);
+            else
+                root.message = message.trim();
         }
 
         function onAuthFailure(message: string): void {
             root.passphrase = "";
-            root.message = "Wrong password";
+            if (root.message === "")
+                root.message = "Wrong password";
         }
 
         function onError(error: string): void {
             root.passphrase = "";
-            root.message = error;
+            if (root.message === "")
+                root.message = "Login error";
         }
 
         function onReadyToLaunch(): void {

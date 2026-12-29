@@ -17,8 +17,9 @@ in
       greeterConfiguration = pkgs.runCommand "quickshell-greeter-configuration" { } ''
         mkdir $out
         cp ${../quickshell/greeter.qml} $out/shell.qml
-        cp ${../quickshell/NixosLogo.qml} $out/NixosLogo.qml
+        cp ${pkgs.nixos-icons.src}/logo/nix-snowflake-rainbow.svg $out/nixos-logo.svg
         cp ${../quickshell/PassphraseScreen.qml} $out/PassphraseScreen.qml
+        cp ${pkgs.blurred-wallpaper} $out/blurred-wallpaper.png
       '';
       greeter = pkgs.writeShellScript "quickshell-greeter" ''
         export XDG_CACHE_HOME="$XDG_RUNTIME_DIR/cache"

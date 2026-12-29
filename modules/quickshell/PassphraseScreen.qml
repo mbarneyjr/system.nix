@@ -17,13 +17,13 @@ Rectangle {
 
     signal submitted(passphrase: string)
 
-    function boxText(): string {
-        const border = "\u2500".repeat(screen.boxColumns + 5);
-        const content = screen.busy ? screen.spinnerFrames[screen.spinnerFrame] : "\u2022".repeat(Math.min(input.text.length, screen.boxColumns));
-        return "\u250c" + border + "\u2510\n\u2502 \uf023  " + content.padEnd(screen.boxColumns) + " \u2502\n\u2514" + border + "\u2518";
-    }
-
     color: "black"
+
+    Image {
+        anchors.fill: parent
+        fillMode: Image.PreserveAspectCrop
+        source: "blurred-wallpaper.png"
+    }
 
     Timer {
         interval: 80
@@ -36,21 +36,39 @@ Rectangle {
         anchors.centerIn: parent
         spacing: screen.textFont.pixelSize * 2
 
-        NixosLogo {
+        Image {
             anchors.horizontalCenter: parent.horizontalCenter
-            textFont: screen.textFont
+            source: "nixos-logo.svg"
+            sourceSize: Qt.size(screen.textFont.pixelSize * 12, screen.textFont.pixelSize * 12)
+        }
+
+        Rectangle {
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: boxMetrics.advanceWidth + screen.textFont.pixelSize * 2
+            height: Math.round(screen.textFont.pixelSize * 2.4)
+            color: "transparent"
+            border.color: Qt.rgba(0.85, 0.85, 0.85, 1)
+            border.width: 2
+
+            TextMetrics {
+                id: boxMetrics
+
+                font: screen.textFont
+                text: "  " + "•".repeat(screen.boxColumns)
+            }
+
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                x: screen.textFont.pixelSize
+                color: Qt.rgba(0.85, 0.85, 0.85, 1)
+                font: screen.textFont
+                text: "  " + (screen.busy ? screen.spinnerFrames[screen.spinnerFrame] : "•".repeat(Math.min(input.text.length, screen.boxColumns - 1)) + "█")
+            }
         }
 
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
             color: Qt.rgba(0.85, 0.85, 0.85, 1)
-            font: screen.textFont
-            text: screen.boxText()
-        }
-
-        Text {
-            anchors.horizontalCenter: parent.horizontalCenter
-            color: Qt.rgba(0.5, 0.5, 0.5, 1)
             font: screen.textFont
             text: screen.message === "" ? " " : screen.message
         }
