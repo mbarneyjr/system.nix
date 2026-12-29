@@ -12,6 +12,7 @@ PopupPanel {
     readonly property var devices: popup.adapter ? popup.sortDevices(popup.adapter.devices.values) : []
     property var pairingDevice: null
     property var forgetCandidate: null
+    property string pairFailure: ""
 
     property bool lowEnergy: true
     readonly property list<string> lowEnergyCommand: ["/run/wrappers/bin/sudo", "-n", "/run/current-system/sw/bin/bluetooth-low-energy"]
@@ -86,7 +87,7 @@ PopupPanel {
     }
 
     function deviceDetail(device: var): string {
-        if (device.pairing)
+        if (device.pairing || popup.pairingDevice === device)
             return "Pairing...";
         if (device.state === BluetoothDeviceState.Connecting)
             return "Connecting...";
@@ -103,7 +104,7 @@ PopupPanel {
 
     function selectDevice(device: var): void {
         popup.forgetCandidate = null;
-        if (device.pairing || device.state === BluetoothDeviceState.Connecting || device.state === BluetoothDeviceState.Disconnecting)
+        if (pairProcess.running || device.pairing || device.state === BluetoothDeviceState.Connecting || device.state === BluetoothDeviceState.Disconnecting)
             return;
         if (device.connected) {
             device.disconnect();
@@ -111,7 +112,9 @@ PopupPanel {
             device.connect();
         } else {
             popup.pairingDevice = device;
-            device.pair();
+            popup.pairFailure = "";
+            pairProcess.command = ["/bin/sh", "-c", "b=/run/current-system/sw/bin/bluetoothctl; $b --agent NoInputNoOutput --timeout 30 pair \"$1\" && $b trust \"$1\" && $b connect \"$1\"", "pair", device.address];
+            pairProcess.running = true;
         }
     }
 
@@ -141,17 +144,22 @@ PopupPanel {
         when: popup.adapter !== null
     }
 
-    Connections {
-        target: popup.pairingDevice
+    Process {
+        id: pairProcess
 
-        function onPairedChanged(): void {
-            const device = popup.pairingDevice;
-            if (!device.paired)
-                return;
+        onExited: exitCode => {
             popup.pairingDevice = null;
-            device.trusted = true;
-            device.connect();
+            if (exitCode !== 0)
+                popup.pairFailure = "Pair failed. Put the device in pair mode, then click it again.";
         }
+    }
+
+    Label {
+        visible: text !== ""
+        width: parent.width
+        wrapMode: Text.WordWrap
+        color: Theme.textDim
+        text: popup.pairFailure
     }
 
     Label {
@@ -201,7 +209,7 @@ PopupPanel {
         visible: popup.adapter !== null
         active: popup.lowEnergy
         label: "Low energy"
-        detail: lowEnergyChange.running ? "..." : popup.lowEnergy ? "On" : "Off"
+        toggle: true
         onClicked: lowEnergyChange.running = true
     }
 }

@@ -140,6 +140,14 @@
         '';
       };
 
+      xdg.configFile."quickshell/ToggleSwitch.qml" = {
+        source = ./ToggleSwitch.qml;
+        onChange = ''
+          XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" \
+            ${pkgs.systemd}/bin/systemctl --user try-restart quickshell.service || true
+        '';
+      };
+
       xdg.configFile."quickshell/SessionPopup.qml" = {
         source = ./SessionPopup.qml;
         onChange = ''

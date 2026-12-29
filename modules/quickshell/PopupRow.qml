@@ -7,6 +7,7 @@ Rectangle {
     property string icon: ""
     property string detail: ""
     property bool active: false
+    property bool toggle: false
 
     signal clicked
     signal secondaryClicked
@@ -30,7 +31,7 @@ Rectangle {
 
     Label {
         anchors.left: iconText.right
-        anchors.right: detailText.left
+        anchors.right: row.toggle ? toggleSwitch.left : detailText.left
         anchors.leftMargin: Theme.spacing
         anchors.rightMargin: Theme.spacing
         anchors.verticalCenter: parent.verticalCenter
@@ -44,8 +45,19 @@ Rectangle {
         anchors.right: parent.right
         anchors.rightMargin: Theme.spacing
         anchors.verticalCenter: parent.verticalCenter
+        visible: !row.toggle
         color: Theme.textDim
         text: row.detail
+    }
+
+    ToggleSwitch {
+        id: toggleSwitch
+
+        anchors.right: parent.right
+        anchors.rightMargin: Theme.spacing
+        anchors.verticalCenter: parent.verticalCenter
+        visible: row.toggle
+        on: row.active
     }
 
     MouseArea {

@@ -153,7 +153,7 @@ PopupPanel {
             visible: popup.connected && popup.status.supports_conversational_awareness === true
             active: popup.connected && popup.status.conversational_awareness === true
             label: "Conversation Awareness"
-            detail: active ? "On" : "Off"
+            toggle: true
             onClicked: popup.set("conversational_awareness", active ? "false" : "true")
         }
 
@@ -161,7 +161,7 @@ PopupPanel {
             visible: popup.connected && popup.status.supports_one_bud_anc === true
             active: popup.connected && popup.status.one_bud_anc_mode === true
             label: "One-Bud ANC"
-            detail: active ? "On" : "Off"
+            toggle: true
             onClicked: popup.set("one_bud_anc", active ? "false" : "true")
         }
     }

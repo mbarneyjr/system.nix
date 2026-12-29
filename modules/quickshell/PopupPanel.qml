@@ -79,25 +79,13 @@ PanelWindow {
                 text: panel.title
             }
 
-            Rectangle {
+            ToggleSwitch {
                 id: toggle
 
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
                 visible: panel.toggleVisible
-                width: Theme.iconSize * 2
-                height: Theme.iconSize
-                radius: height / 2
-                color: panel.toggleOn ? Theme.accent : Theme.panelBorder
-
-                Rectangle {
-                    anchors.verticalCenter: parent.verticalCenter
-                    x: panel.toggleOn ? parent.width - width - 2 : 2
-                    width: parent.height - 4
-                    height: parent.height - 4
-                    radius: height / 2
-                    color: Theme.text
-                }
+                on: panel.toggleOn
 
                 MouseArea {
                     anchors.fill: parent
