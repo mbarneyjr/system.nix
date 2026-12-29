@@ -113,6 +113,7 @@ in
           };
           "com.utmapp.UTM".WindowFocusAutoCapture = true;
           "com.utmapp.UTM".FullScreenAutoCapture = true;
+          "com.utmapp.UTM".InvertScroll = true;
           "io.tailscale.ipn.macsys" = {
             HideDockIcon = true;
             TailscaleStartOnLogin = true;
