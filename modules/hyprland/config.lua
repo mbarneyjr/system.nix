@@ -53,6 +53,9 @@ hl.window_rule({
 hl.animation({ leaf = "windows", enabled = false })
 hl.animation({ leaf = "fadeIn", enabled = false })
 hl.animation({ leaf = "fadeOut", enabled = false })
+hl.animation({ leaf = "layers", enabled = true, speed = 2, bezier = "default" })
+hl.animation({ leaf = "fadeLayers", enabled = true, speed = 2, bezier = "default" })
+hl.animation({ leaf = "fadePopups", enabled = true, speed = 2, bezier = "default" })
 
 hl.bind(mod .. " + RETURN", hl.dsp.exec_cmd("ghostty"))
 hl.bind("CTRL + ALT + Q", hl.dsp.exec_cmd("qs ipc call lock lock"))
