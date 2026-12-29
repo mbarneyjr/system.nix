@@ -113,7 +113,7 @@ PopupPanel {
         } else {
             popup.pairingDevice = device;
             popup.pairFailure = "";
-            pairProcess.command = ["/bin/sh", "-c", "b=/run/current-system/sw/bin/bluetoothctl; $b --agent NoInputNoOutput --timeout 30 pair \"$1\" && $b trust \"$1\" && $b connect \"$1\"", "pair", device.address];
+            pairProcess.command = ["/bin/sh", "-c", "b=/run/current-system/sw/bin/bluetoothctl; $b pairable on; $b --agent NoInputNoOutput --timeout 30 pair \"$1\" && $b trust \"$1\" && $b connect \"$1\"", "pair", device.address];
             pairProcess.running = true;
         }
     }
