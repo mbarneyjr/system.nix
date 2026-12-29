@@ -37,6 +37,14 @@ hl.layer_rule({ match = { namespace = "quickshell:popup" }, blur = true })
 
 hl.window_rule({ match = { class = "helium" }, workspace = "2" })
 hl.window_rule({ match = { class = "com.mitchellh.ghostty" }, workspace = "3" })
+hl.window_rule({
+	match = { title = "GifBar" },
+	float = true,
+	pin = true,
+	border_size = 0,
+	rounding = 0,
+	no_shadow = true,
+})
 
 hl.animation({ leaf = "windows", enabled = false })
 hl.animation({ leaf = "fadeIn", enabled = false })
