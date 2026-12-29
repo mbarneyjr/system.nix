@@ -13,37 +13,37 @@ PanelWindow {
 
     readonly property var commands: [
         {
-            icon: "\uf186",
+            icon: "",
             name: "Toggle dark mode",
             command: "if [ \"$(dconf read /org/gnome/desktop/interface/color-scheme)\" = \"'prefer-dark'\" ]; then dconf write /org/gnome/desktop/interface/color-scheme \"'prefer-light'\"; else dconf write /org/gnome/desktop/interface/color-scheme \"'prefer-dark'\"; fi"
         },
         {
-            icon: "\uf06c",
+            icon: "",
             name: "Power profile: power saver",
             command: "powerprofilesctl set power-saver"
         },
         {
-            icon: "\uf24e",
+            icon: "",
             name: "Power profile: balanced",
             command: "powerprofilesctl set balanced"
         },
         {
-            icon: "\uf0e7",
+            icon: "",
             name: "Power profile: performance",
             command: "powerprofilesctl set performance"
         },
         {
-            icon: "\uf236",
+            icon: "",
             name: "Suspend",
             command: "systemctl suspend"
         },
         {
-            icon: "\uf021",
+            icon: "",
             name: "Restart",
             command: "systemctl reboot"
         },
         {
-            icon: "\uf011",
+            icon: "",
             name: "Power off",
             command: "systemctl poweroff"
         }

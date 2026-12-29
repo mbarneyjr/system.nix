@@ -77,7 +77,7 @@ PopupPanel {
             return "Connecting...";
         if (network.state === ConnectionState.Disconnecting)
             return "Disconnecting...";
-        return (network.known ? "\uf0c7 " : "") + (popup.requiresNoSecret(network) ? "" : "\uf023 ") + Math.round(network.signalStrength * 100) + "%";
+        return (network.known ? " " : "") + (popup.requiresNoSecret(network) ? "" : " ") + Math.round(network.signalStrength * 100) + "%";
     }
 
     function failureText(reason: int): string {
@@ -159,14 +159,14 @@ PopupPanel {
     PopupRow {
         visible: popup.wiredConnected()
         active: true
-        icon: "\uf0e8"
+        icon: ""
         label: "Wired"
         detail: "Connected"
     }
 
     PopupRow {
         visible: Networking.connectivity === NetworkConnectivity.Portal
-        icon: "\uf090"
+        icon: ""
         label: "Sign in to this network"
         onClicked: Quickshell.execDetached(["xdg-open", "http://nmcheck.gnome.org/"])
     }
@@ -190,7 +190,7 @@ PopupPanel {
                 required property var modelData
 
                 active: networkRow.modelData.connected
-                icon: "\uf1eb"
+                icon: ""
                 label: networkRow.modelData.name
                 detail: popup.networkDetail(networkRow.modelData)
                 onClicked: popup.selectNetwork(networkRow.modelData)

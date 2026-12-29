@@ -53,26 +53,26 @@ PopupPanel {
 
         PopupRow {
             active: PowerProfiles.profile === PowerProfile.PowerSaver
-            icon: "\uf06c"
+            icon: ""
             label: "Power saver"
-            detail: active ? "\uf00c" : ""
+            detail: active ? "" : ""
             onClicked: PowerProfiles.profile = PowerProfile.PowerSaver
         }
 
         PopupRow {
             active: PowerProfiles.profile === PowerProfile.Balanced
-            icon: "\uf24e"
+            icon: ""
             label: "Balanced"
-            detail: active ? "\uf00c" : ""
+            detail: active ? "" : ""
             onClicked: PowerProfiles.profile = PowerProfile.Balanced
         }
 
         PopupRow {
             visible: PowerProfiles.hasPerformanceProfile
             active: PowerProfiles.profile === PowerProfile.Performance
-            icon: "\uf0e7"
+            icon: ""
             label: "Performance"
-            detail: active ? "\uf00c" : ""
+            detail: active ? "" : ""
             onClicked: PowerProfiles.profile = PowerProfile.Performance
         }
     }

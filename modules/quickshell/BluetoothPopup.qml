@@ -46,16 +46,16 @@ PopupPanel {
 
     function deviceIcon(device: var): string {
         if (device.icon.includes("headset") || device.icon.includes("headphone") || device.icon.includes("audio"))
-            return "\uf025";
+            return "";
         if (device.icon.includes("keyboard"))
-            return "\uf11c";
+            return "";
         if (device.icon.includes("mouse"))
-            return "\uf245";
+            return "";
         if (device.icon.includes("phone"))
-            return "\uf10b";
+            return "";
         if (device.icon.includes("computer"))
-            return "\uf109";
-        return "\uf294";
+            return "";
+        return "";
     }
 
     function deviceDetail(device: var): string {
@@ -70,7 +70,7 @@ PopupPanel {
         if (device.connected)
             return "Connected";
         if (device.paired)
-            return "\uf0c7";
+            return "";
         return "";
     }
 

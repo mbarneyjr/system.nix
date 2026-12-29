@@ -44,7 +44,7 @@ PopupPanel {
 
     LevelSlider {
         visible: popup.sink !== null && popup.sink.audio !== null
-        icon: visible && popup.sink.audio.muted ? "\uf026" : "\uf028"
+        icon: visible && popup.sink.audio.muted ? "" : ""
         value: visible ? popup.sink.audio.volume : 0
         onMoved: value => popup.setVolume(popup.sink, value)
         onIconClicked: popup.sink.audio.muted = !popup.sink.audio.muted
@@ -62,7 +62,7 @@ PopupPanel {
                 required property var modelData
 
                 active: outputRow.modelData === popup.sink
-                icon: outputRow.active ? "\uf00c" : ""
+                icon: outputRow.active ? "" : ""
                 label: popup.deviceName(outputRow.modelData)
                 onClicked: Pipewire.preferredDefaultAudioSink = outputRow.modelData
             }
@@ -77,7 +77,7 @@ PopupPanel {
 
     LevelSlider {
         visible: popup.source !== null && popup.source.audio !== null
-        icon: visible && popup.source.audio.muted ? "\uf131" : "\uf130"
+        icon: visible && popup.source.audio.muted ? "" : ""
         value: visible ? popup.source.audio.volume : 0
         onMoved: value => popup.setVolume(popup.source, value)
         onIconClicked: popup.source.audio.muted = !popup.source.audio.muted
@@ -95,7 +95,7 @@ PopupPanel {
                 required property var modelData
 
                 active: inputRow.modelData === popup.source
-                icon: inputRow.active ? "\uf00c" : ""
+                icon: inputRow.active ? "" : ""
                 label: popup.deviceName(inputRow.modelData)
                 onClicked: Pipewire.preferredDefaultAudioSource = inputRow.modelData
             }

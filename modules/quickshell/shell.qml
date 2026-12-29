@@ -26,40 +26,30 @@ ShellRoot {
 
     function networkIcon(): string {
         if (root.wiredConnected())
-            return "\uf0e8";
+            return "";
         for (const device of Networking.devices.values) {
             if (device.connected)
-                return "\uf1eb";
+                return "";
         }
-        return "\uf127";
+        return "";
     }
 
     function powerIcon(): string {
         if (!UPower.displayDevice.isLaptopBattery)
-            return "\uf0e7";
-        if (!UPower.onBattery)
-            return "\uf0e7" + root.batteryIcon();
-        return root.batteryIcon();
-    }
-
-    function batteryIcon(): string {
-        if (UPower.displayDevice.percentage > 0.875)
-            return "\uf240";
-        if (UPower.displayDevice.percentage > 0.625)
-            return "\uf241";
-        if (UPower.displayDevice.percentage > 0.375)
-            return "\uf242";
-        if (UPower.displayDevice.percentage > 0.125)
-            return "\uf243";
-        return "\uf244";
+            return "";
+        if (UPower.displayDevice.percentage > 0.8)
+            return "";
+        if (UPower.displayDevice.percentage > 0.2)
+            return "";
+        return "";
     }
 
     function volumeIcon(): string {
         if (Pipewire.defaultAudioSink.audio.muted)
-            return "\uf026";
+            return "";
         if (Pipewire.defaultAudioSink.audio.volume < 0.5)
-            return "\uf027";
-        return "\uf028";
+            return "";
+        return "";
     }
 
     PwObjectTracker {
@@ -218,7 +208,7 @@ ShellRoot {
                 StatusItem {
                     visible: Bluetooth.defaultAdapter !== null
                     opacity: Bluetooth.defaultAdapter && Bluetooth.defaultAdapter.enabled ? 1 : 0.4
-                    icon: "\uf294"
+                    icon: ""
                     onClicked: root.togglePopup(bluetoothPopup)
                 }
 
