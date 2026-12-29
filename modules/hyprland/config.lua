@@ -59,7 +59,7 @@ hl.animation({ leaf = "fadePopups", enabled = true, speed = 2, bezier = "default
 
 hl.bind(mod .. " + RETURN", hl.dsp.exec_cmd("ghostty"))
 hl.bind("CTRL + ALT + Q", hl.dsp.exec_cmd("qs ipc call lock lock"))
-hl.bind(mod .. " + D", hl.dsp.global("anomaly.hex:dictation"))
+hl.bind("Alt_R", hl.dsp.global("anomaly.hex:dictation"), { ignore_mods = true })
 hl.bind(mod .. " + SPACE",hl.dsp.exec_cmd("qs ipc call launcher toggle"))
 hl.bind(mod .. " + B", hl.dsp.exec_cmd("helium"))
 hl.bind(mod .. " + Q", hl.dsp.window.close())

@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Bluetooth
+import Quickshell.Io
 
 PopupPanel {
     id: popup
@@ -12,7 +13,30 @@ PopupPanel {
     property var pairingDevice: null
     property var forgetCandidate: null
 
-    onVisibleChanged: popup.forgetCandidate = null
+    property bool lowEnergy: true
+    readonly property list<string> lowEnergyCommand: ["/run/wrappers/bin/sudo", "-n", "/run/current-system/sw/bin/bluetooth-low-energy"]
+
+    onVisibleChanged: {
+        popup.forgetCandidate = null;
+        if (popup.visible)
+            lowEnergyStatus.running = true;
+    }
+
+    Process {
+        id: lowEnergyStatus
+
+        command: popup.lowEnergyCommand.concat(["status"])
+        stdout: StdioCollector {
+            onStreamFinished: popup.lowEnergy = text.trim() !== "off"
+        }
+    }
+
+    Process {
+        id: lowEnergyChange
+
+        command: popup.lowEnergyCommand.concat([popup.lowEnergy ? "off" : "on"])
+        onExited: lowEnergyStatus.running = true
+    }
 
     function compareDevices(left: var, right: var): real {
         if (left.connected !== right.connected)
@@ -171,5 +195,13 @@ PopupPanel {
                 }
             }
         }
+    }
+
+    PopupRow {
+        visible: popup.adapter !== null
+        active: popup.lowEnergy
+        label: "Low energy"
+        detail: lowEnergyChange.running ? "..." : popup.lowEnergy ? "On" : "Off"
+        onClicked: lowEnergyChange.running = true
     }
 }

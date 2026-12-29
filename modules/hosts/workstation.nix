@@ -31,6 +31,38 @@ in
       networking.networkmanager.enable = true;
       zramSwap.enable = true;
       hardware.bluetooth.enable = true;
+      environment.systemPackages = [
+        (pkgs.writeShellScriptBin "bluetooth-low-energy" ''
+          case "$1" in
+            status)
+              if ${pkgs.util-linux}/bin/script -qec "${pkgs.bluez}/bin/btmgmt info" /dev/null | grep -m1 'current settings' | grep -qw le; then
+                echo on
+              else
+                echo off
+              fi
+              ;;
+            on | off)
+              ${pkgs.util-linux}/bin/script -qec "${pkgs.bluez}/bin/btmgmt power off" /dev/null
+              ${pkgs.util-linux}/bin/script -qec "${pkgs.bluez}/bin/btmgmt le $1" /dev/null
+              ${pkgs.util-linux}/bin/script -qec "${pkgs.bluez}/bin/btmgmt power on" /dev/null
+              ;;
+            *)
+              exit 2
+              ;;
+          esac
+        '')
+      ];
+      security.sudo.extraRules = [
+        {
+          users = [ config.user.name ];
+          commands = [
+            {
+              command = "/run/current-system/sw/bin/bluetooth-low-energy";
+              options = [ "NOPASSWD" ];
+            }
+          ];
+        }
+      ];
       services.fwupd.enable = true;
       services.hardware.bolt.enable = true;
       services.power-profiles-daemon.enable = true;
