@@ -32,6 +32,12 @@ if [[ "$(uname)" == "Linux" && -f /etc/NIXOS ]]; then
   if [[ -n "${1}" && "${1}" != -* ]]; then
     HOST="${1}"
     shift
+  elif [[ -f /etc/nixos/flake.nix ]]; then
+    echo "Building the host flake in /etc/nixos with ~/system.nix..."
+    exec sudo -H nix run \
+      "${NIX_FLAGS[@]}" \
+      nixpkgs#nixos-rebuild -- \
+      switch --flake /etc/nixos --override-input system "git+file://${HOME}/system.nix" ${@}
   elif [[ -f "${HOST_FILE}" ]]; then
     HOST="$(cat "${HOST_FILE}")"
   else

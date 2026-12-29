@@ -95,6 +95,7 @@ in
           homeManager.npm
           homeManager.gifbar
           homeManager.pods
+          homeManager.system-repository
         ];
       };
     };
