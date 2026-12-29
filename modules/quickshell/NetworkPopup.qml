@@ -88,12 +88,6 @@ PopupPanel {
         return "Connection failed";
     }
 
-    function promptPassphrase(network: var): void {
-        popup.pendingNetwork = network;
-        passphrase.text = "";
-        passphrase.forceActiveFocus();
-    }
-
     function selectNetwork(network: var): void {
         if (network.stateChanging)
             return;
@@ -106,7 +100,7 @@ PopupPanel {
             popup.attemptedWasKnown = network.known;
             network.connect();
         } else if (popup.requiresPassphrase(network)) {
-            popup.promptPassphrase(network);
+            popup.pendingNetwork = network;
         } else {
             popup.failure = "Enterprise networks need nmtui or nmcli";
         }
@@ -120,15 +114,14 @@ PopupPanel {
         network.forget();
     }
 
-    function submitPassphrase(): void {
-        if (passphrase.text.length < 8)
+    function submitPassphrase(passphrase: string): void {
+        if (passphrase.length < 8)
             return;
         popup.failure = "";
         popup.attemptedNetwork = popup.pendingNetwork;
         popup.attemptedWasKnown = popup.pendingNetwork.known;
-        popup.pendingNetwork.connectWithPsk(passphrase.text);
+        popup.pendingNetwork.connectWithPsk(passphrase);
         popup.pendingNetwork = null;
-        passphrase.text = "";
         popup.takeFocus();
     }
 
@@ -152,7 +145,7 @@ PopupPanel {
             if (!popup.attemptedWasKnown)
                 network.forget();
             if (reason !== ConnectionFailReason.WifiNetworkLost && popup.requiresPassphrase(network))
-                popup.promptPassphrase(network);
+                popup.pendingNetwork = network;
         }
     }
 
@@ -184,55 +177,79 @@ PopupPanel {
         Repeater {
             model: popup.networks
 
-            PopupRow {
+            Column {
                 id: networkRow
 
                 required property var modelData
 
-                active: networkRow.modelData.connected
-                icon: ""
-                label: networkRow.modelData.name
-                detail: popup.networkDetail(networkRow.modelData)
-                onClicked: popup.selectNetwork(networkRow.modelData)
-                onSecondaryClicked: popup.forgetNetwork(networkRow.modelData)
+                width: parent.width
+
+                PopupRow {
+                    active: networkRow.modelData.connected
+                    icon: networkRow.modelData.connected ? "" : ""
+                    label: networkRow.modelData.name
+                    detail: popup.networkDetail(networkRow.modelData)
+                    onClicked: popup.selectNetwork(networkRow.modelData)
+                    onSecondaryClicked: popup.forgetNetwork(networkRow.modelData)
+                }
+
+                Item {
+                    width: parent.width
+                    height: Theme.rowHeight
+                    visible: popup.pendingNetwork === networkRow.modelData
+                    onVisibleChanged: {
+                        if (visible) {
+                            passphrase.text = "";
+                            passphrase.forceActiveFocus();
+                        }
+                    }
+
+                    Text {
+                        id: passphraseIcon
+
+                        anchors.left: parent.left
+                        anchors.leftMargin: Theme.spacing
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: Theme.iconSize
+                        color: Theme.accent
+                        font.family: Theme.iconFont
+                        font.pixelSize: Theme.largeTextSize
+                        text: ""
+                    }
+
+                    Label {
+                        anchors.left: passphrase.left
+                        anchors.verticalCenter: parent.verticalCenter
+                        visible: passphrase.text === ""
+                        color: Theme.textDim
+                        text: popup.failure !== "" ? popup.failure : "Passphrase"
+                    }
+
+                    TextInput {
+                        id: passphrase
+
+                        anchors.left: passphraseIcon.right
+                        anchors.right: parent.right
+                        anchors.leftMargin: Theme.spacing
+                        anchors.rightMargin: Theme.spacing
+                        anchors.verticalCenter: parent.verticalCenter
+                        color: Theme.text
+                        font.family: Theme.textFont
+                        font.pixelSize: Theme.textSize
+                        echoMode: TextInput.Password
+                        passwordCharacter: "•"
+                        clip: true
+
+                        Keys.onReturnPressed: popup.submitPassphrase(passphrase.text)
+                    }
+                }
             }
         }
     }
 
     Label {
-        visible: text !== ""
+        visible: text !== "" && popup.pendingNetwork === null
         color: Theme.textDim
         text: popup.failure
-    }
-
-    Item {
-        width: parent.width
-        height: Theme.rowHeight
-        visible: popup.pendingNetwork !== null
-
-        Label {
-            id: passphraseLabel
-
-            anchors.left: parent.left
-            anchors.verticalCenter: parent.verticalCenter
-            color: Theme.accent
-            text: popup.pendingNetwork ? "Passphrase for " + popup.pendingNetwork.name + ":" : ""
-        }
-
-        TextInput {
-            id: passphrase
-
-            anchors.left: passphraseLabel.right
-            anchors.right: parent.right
-            anchors.leftMargin: Theme.spacing
-            anchors.verticalCenter: parent.verticalCenter
-            color: Theme.text
-            font.family: Theme.textFont
-            font.pixelSize: Theme.textSize
-            echoMode: TextInput.NoEcho
-            clip: true
-
-            Keys.onReturnPressed: popup.submitPassphrase()
-        }
     }
 }
