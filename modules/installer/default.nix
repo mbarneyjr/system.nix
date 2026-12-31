@@ -35,10 +35,10 @@ in
     { pkgs, modulesPath, ... }:
     let
       arch = pkgs.stdenv.hostPlatform.uname.processor;
-      workstation = nixosConfigurations."workstation-${arch}";
+      linux = nixosConfigurations.${arch};
 
-      installWorkstation = pkgs.writeShellApplication {
-        name = "install-workstation";
+      installLinux = pkgs.writeShellApplication {
+        name = "install-linux";
         runtimeInputs = [
           pkgs.bash
           pkgs.coreutils
@@ -55,11 +55,11 @@ in
         ];
         text = ''
           user="${config.user.name}"
-          state_version="${workstation.config.system.nixos.release}"
+          state_version="${linux.config.system.nixos.release}"
           system_source="${inputs.self.outPath}"
-          disko_script="${workstation.config.system.build.diskoScript}"
+          disko_script="${linux.config.system.build.diskoScript}"
         ''
-        + builtins.readFile ./install-workstation.sh;
+        + builtins.readFile ./install-linux.sh;
       };
     in
     {
@@ -84,7 +84,7 @@ in
         pkgs.lndir
       ];
 
-      environment.systemPackages = [ installWorkstation ];
+      environment.systemPackages = [ installLinux ];
 
       nix.settings.experimental-features = [
         "nix-command"
@@ -92,7 +92,7 @@ in
       ];
 
       systemd.services.installer = {
-        description = "Workstation installer";
+        description = "Linux installer";
         wantedBy = [ "multi-user.target" ];
         after = [ "systemd-user-sessions.service" ];
         conflicts = [ "getty@tty1.service" ];
@@ -107,7 +107,7 @@ in
           TTYVHangup = true;
           SendSIGHUP = true;
           ExecStart = pkgs.writeShellScript "installer-session" ''
-            ${installWorkstation}/bin/install-workstation || echo "Installer stopped. Shell on tty1."
+            ${installLinux}/bin/install-linux || echo "Installer stopped. Shell on tty1."
             exec ${pkgs.bashInteractive}/bin/bash -l
           '';
         };
@@ -117,9 +117,9 @@ in
   flake.nixosConfigurations.installer-aarch64 = inputs.nixpkgs.lib.nixosSystem {
     modules = [
       config.flake.modules.nixos.installer
-      { system.extraDependencies = systemDependencies nixosConfigurations.workstation-aarch64; }
-      { system.extraDependencies = systemDependencies nixosConfigurations.workstation-aarch64-vm; }
-      { system.extraDependencies = systemDependencies nixosConfigurations.workstation-aarch64-nvidia; }
+      { system.extraDependencies = systemDependencies nixosConfigurations.aarch64; }
+      { system.extraDependencies = systemDependencies nixosConfigurations.aarch64-vm; }
+      { system.extraDependencies = systemDependencies nixosConfigurations.aarch64-nvidia; }
       { nixpkgs.hostPlatform = "aarch64-linux"; }
     ];
   };
@@ -129,9 +129,9 @@ in
   flake.nixosConfigurations.installer-x86_64 = inputs.nixpkgs.lib.nixosSystem {
     modules = [
       config.flake.modules.nixos.installer
-      { system.extraDependencies = systemDependencies nixosConfigurations.workstation-x86_64; }
-      { system.extraDependencies = systemDependencies nixosConfigurations.workstation-x86_64-vm; }
-      { system.extraDependencies = systemDependencies nixosConfigurations.workstation-x86_64-nvidia; }
+      { system.extraDependencies = systemDependencies nixosConfigurations.x86_64; }
+      { system.extraDependencies = systemDependencies nixosConfigurations.x86_64-vm; }
+      { system.extraDependencies = systemDependencies nixosConfigurations.x86_64-nvidia; }
       { nixpkgs.hostPlatform = "x86_64-linux"; }
     ];
   };

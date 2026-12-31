@@ -15,10 +15,10 @@ jobs:
         include:
           - name: linux-aarch64
             runs-on: ubuntu-24.04-arm
-            attribute: nixosConfigurations.workstation-aarch64.config.system.build.toplevel
+            attribute: nixosConfigurations.aarch64.config.system.build.toplevel
           - name: linux-x86_64
             runs-on: ubuntu-latest
-            attribute: nixosConfigurations.workstation-x86_64.config.system.build.toplevel
+            attribute: nixosConfigurations.x86_64.config.system.build.toplevel
           - name: darwin-aarch64
             runs-on: macos-latest
             attribute: darwinConfigurations.aarch64-ci.system

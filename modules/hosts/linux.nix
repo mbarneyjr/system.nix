@@ -3,7 +3,7 @@ let
   inherit (config.flake.modules) nixos homeManager;
 in
 {
-  flake.modules.nixos.workstation =
+  flake.modules.nixos.linux =
     { pkgs, ... }:
     {
       imports = [
@@ -107,10 +107,10 @@ in
       };
     };
 
-  flake.modules.nixos.workstation-reference =
+  flake.modules.nixos.linux-reference =
     { config, ... }:
     {
-      imports = [ nixos.workstation ];
+      imports = [ nixos.linux ];
       system.stateVersion = config.system.nixos.release;
     };
 
@@ -118,24 +118,24 @@ in
     builtins.mapAttrs
       (
         name: modules:
-        inputs.nixpkgs.lib.nixosSystem { modules = [ nixos.workstation-reference ] ++ modules; }
+        inputs.nixpkgs.lib.nixosSystem { modules = [ nixos.linux-reference ] ++ modules; }
       )
       {
-        workstation-aarch64 = [ { nixpkgs.hostPlatform = "aarch64-linux"; } ];
-        workstation-aarch64-vm = [
+        aarch64 = [ { nixpkgs.hostPlatform = "aarch64-linux"; } ];
+        aarch64-vm = [
           nixos.vm
           { nixpkgs.hostPlatform = "aarch64-linux"; }
         ];
-        workstation-aarch64-nvidia = [
+        aarch64-nvidia = [
           nixos.nvidia
           { nixpkgs.hostPlatform = "aarch64-linux"; }
         ];
-        workstation-x86_64 = [ { nixpkgs.hostPlatform = "x86_64-linux"; } ];
-        workstation-x86_64-vm = [
+        x86_64 = [ { nixpkgs.hostPlatform = "x86_64-linux"; } ];
+        x86_64-vm = [
           nixos.vm
           { nixpkgs.hostPlatform = "x86_64-linux"; }
         ];
-        workstation-x86_64-nvidia = [
+        x86_64-nvidia = [
           nixos.nvidia
           { nixpkgs.hostPlatform = "x86_64-linux"; }
         ];

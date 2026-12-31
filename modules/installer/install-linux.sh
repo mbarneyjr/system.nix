@@ -103,7 +103,7 @@ rm -f "${host_flake}/flake.lock"
   outputs = { system, ... }: {
     nixosConfigurations.${hostname} = system.inputs.nixpkgs.lib.nixosSystem {
       modules = [
-        system.modules.nixos.workstation
+        system.modules.nixos.linux
 FLAKE
   for feature in "${features[@]}"; do
     printf '        system.modules.nixos.%s\n' "${feature}"
