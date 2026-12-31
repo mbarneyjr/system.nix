@@ -25,7 +25,7 @@ PanelWindow {
     visible: false
     color: "transparent"
     implicitWidth: 380
-    implicitHeight: column.implicitHeight + Theme.padding * 2
+    implicitHeight: column.implicitHeight + Theme.spacing
 
     anchors {
         top: true
@@ -62,8 +62,8 @@ PanelWindow {
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.right: parent.right
-        anchors.margins: Theme.padding
-        spacing: Theme.spacing
+        anchors.margins: Theme.spacing / 2
+        spacing: Theme.spacing / 2
         focus: true
 
         Keys.onEscapePressed: panel.visible = false
@@ -74,6 +74,7 @@ PanelWindow {
 
             Label {
                 anchors.left: parent.left
+                anchors.leftMargin: Theme.spacing
                 anchors.verticalCenter: parent.verticalCenter
                 color: Theme.accent
                 text: panel.title
@@ -83,6 +84,7 @@ PanelWindow {
                 id: toggle
 
                 anchors.right: parent.right
+                anchors.rightMargin: Theme.spacing
                 anchors.verticalCenter: parent.verticalCenter
                 visible: panel.toggleVisible
                 on: panel.toggleOn
@@ -107,7 +109,7 @@ PanelWindow {
             id: body
 
             width: parent.width
-            spacing: Theme.spacing
+            spacing: Theme.spacing / 2
         }
     }
 }

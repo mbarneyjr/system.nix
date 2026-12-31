@@ -26,8 +26,7 @@ PopupPanel {
 
         PopupRow {
             visible: popup.submenu !== null
-            icon: ""
-            label: "Back"
+            label: "‹ Back"
             onClicked: popup.submenu = null
         }
 
@@ -45,7 +44,8 @@ PopupPanel {
                 Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     visible: entry.modelData.isSeparator
-                    width: parent.width
+                    x: Theme.spacing
+                    width: parent.width - Theme.spacing * 2
                     height: Theme.borderWidth
                     color: Theme.panelBorder
                 }
@@ -54,9 +54,8 @@ PopupPanel {
                     visible: !entry.modelData.isSeparator
                     enabled: entry.modelData.enabled
                     opacity: entry.modelData.enabled ? 1 : 0.5
-                    icon: entry.modelData.checkState === Qt.Checked ? "" : ""
                     label: entry.modelData.text
-                    detail: entry.modelData.hasChildren ? "›" : ""
+                    detail: entry.modelData.hasChildren ? "›" : entry.modelData.checkState === Qt.Checked ? "" : ""
                     onClicked: {
                         if (entry.modelData.hasChildren) {
                             popup.submenu = entry.modelData;

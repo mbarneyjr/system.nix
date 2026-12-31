@@ -42,7 +42,8 @@ PopupPanel {
     title: "Power"
 
     Label {
-        width: parent.width
+        x: Theme.spacing
+        width: parent.width - Theme.spacing * 2
         wrapMode: Text.WordWrap
         color: Theme.textDim
         text: popup.batteryStatus()
@@ -78,8 +79,9 @@ PopupPanel {
     }
 
     Label {
+        x: Theme.spacing
+        width: parent.width - Theme.spacing * 2
         visible: text !== ""
-        width: parent.width
         wrapMode: Text.WordWrap
         color: Theme.textDim
         text: popup.degradationText()

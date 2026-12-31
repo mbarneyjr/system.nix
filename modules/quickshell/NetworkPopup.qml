@@ -180,6 +180,8 @@ PopupPanel {
     }
 
     Label {
+        x: Theme.spacing
+        width: parent.width - Theme.spacing * 2
         visible: text !== ""
         color: Theme.textDim
         text: popup.status()
@@ -273,6 +275,8 @@ PopupPanel {
     }
 
     Label {
+        x: Theme.spacing
+        width: parent.width - Theme.spacing * 2
         visible: text !== "" && popup.pendingNetwork === null
         color: Theme.textDim
         text: popup.failure

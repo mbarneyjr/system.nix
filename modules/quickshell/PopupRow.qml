@@ -23,6 +23,7 @@ Rectangle {
         anchors.leftMargin: Theme.spacing
         anchors.verticalCenter: parent.verticalCenter
         width: Theme.iconSize
+        visible: row.icon !== ""
         color: row.active ? Theme.accent : Theme.textDim
         font.family: Theme.iconFont
         font.pixelSize: Theme.largeTextSize
@@ -30,7 +31,7 @@ Rectangle {
     }
 
     Label {
-        anchors.left: iconText.right
+        anchors.left: row.icon !== "" ? iconText.right : parent.left
         anchors.right: row.toggle ? toggleSwitch.left : detailText.left
         anchors.leftMargin: Theme.spacing
         anchors.rightMargin: Theme.spacing

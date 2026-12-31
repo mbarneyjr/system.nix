@@ -17,9 +17,9 @@ Singleton {
     readonly property string textFont: Qt.fontFamilies().includes("Berkeley Mono") ? "Berkeley Mono" : "IoskeleyMono Nerd Font Mono"
     readonly property string iconFont: "Symbols Nerd Font"
 
-    readonly property int textSize: 16
-    readonly property int largeTextSize: 18
-    readonly property int barIconSize: 16
+    readonly property int textSize: 14
+    readonly property int largeTextSize: 16
+    readonly property int barIconSize: 14
 
     readonly property int barHeight: 32
     readonly property int rowHeight: 32

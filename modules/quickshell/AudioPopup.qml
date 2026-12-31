@@ -37,6 +37,8 @@ PopupPanel {
     }
 
     Label {
+        x: Theme.spacing
+        width: parent.width - Theme.spacing * 2
         visible: popup.outputs.length === 0
         color: Theme.textDim
         text: "No output device"
@@ -62,7 +64,7 @@ PopupPanel {
                 required property var modelData
 
                 active: outputRow.modelData === popup.sink
-                icon: outputRow.active ? "" : ""
+                detail: outputRow.active ? "" : ""
                 label: popup.deviceName(outputRow.modelData)
                 onClicked: Pipewire.preferredDefaultAudioSink = outputRow.modelData
             }
@@ -70,6 +72,8 @@ PopupPanel {
     }
 
     Label {
+        x: Theme.spacing
+        width: parent.width - Theme.spacing * 2
         visible: popup.inputs.length === 0
         color: Theme.textDim
         text: "No input device"
@@ -95,7 +99,7 @@ PopupPanel {
                 required property var modelData
 
                 active: inputRow.modelData === popup.source
-                icon: inputRow.active ? "" : ""
+                detail: inputRow.active ? "" : ""
                 label: popup.deviceName(inputRow.modelData)
                 onClicked: Pipewire.preferredDefaultAudioSource = inputRow.modelData
             }

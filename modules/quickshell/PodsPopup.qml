@@ -72,6 +72,8 @@ PopupPanel {
     }
 
     Label {
+        x: Theme.spacing
+        width: parent.width - Theme.spacing * 2
         visible: text !== ""
         color: Theme.textDim
         text: popup.stateText()
