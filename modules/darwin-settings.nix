@@ -66,12 +66,12 @@ in
             "/System/Applications/System Settings.app"
             "/System/Applications/Messages.app"
             "/System/Applications/Notes.app"
-            "/Applications/Obsidian.app"
-            "/Applications/TickTick.app"
-            "/Applications/Slack.app"
+            "/Applications/Nix Apps/Obsidian.app"
+            "/Applications/Nix Apps/TickTick.app"
+            "/Applications/Nix Apps/Slack.app"
             "/Users/${flakeConfig.user.name}/Applications/Home Manager Apps/Helium.app"
-            "/Applications/Ghostty.app"
-            "/Applications/Rex.app"
+            "/Applications/Nix Apps/Ghostty.app"
+            "/Applications/Nix Apps/Rex.app"
           ];
         };
         finder = {

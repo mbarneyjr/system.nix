@@ -31,6 +31,10 @@
           export PATH="$REX_BIN_DIR:$PATH"
         fi
 
+        if command -v rex >/dev/null; then
+          source <(rex completion zsh)
+        fi
+
         rex-clear() {
           rex session ls | awk -v group="$1" 'NR > 1 && index($1, group "/") == 1 { print $NF }' | xargs rex session kill
         }

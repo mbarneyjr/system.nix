@@ -129,10 +129,6 @@
             run = "move-node-to-workspace 1";
           }
           {
-            "if".app-id = "com.google.Chrome";
-            run = "move-node-to-workspace 2";
-          }
-          {
             "if".app-id = "net.imput.helium";
             run = "move-node-to-workspace 2";
           }

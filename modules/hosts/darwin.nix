@@ -8,7 +8,6 @@ in
       darwin.overlays
       darwin.nix-settings
       darwin.darwin-settings
-      darwin.homebrew
       darwin.aerospace
       darwin.sketchybar
       darwin.fonts
@@ -39,9 +38,32 @@ in
             homeManager.npm
             homeManager.helium
             homeManager.gifbar
+            homeManager.docker
           ];
         };
       }
+
+      (
+        { pkgs, ... }:
+        {
+          programs._1password-gui.enable = true;
+          environment.systemPackages = [
+            pkgs.discord
+            pkgs.ghostty-bin
+            pkgs.keybase
+            pkgs.obsidian
+            pkgs.proton-vpn
+            pkgs.raycast
+            pkgs.slack
+            pkgs.utm
+            pkgs.zoom-us
+            inputs.self.packages.aarch64-darwin.rex
+            inputs.self.packages.aarch64-darwin.spotify-app
+            inputs.self.packages.aarch64-darwin.tailscale-app
+            inputs.self.packages.aarch64-darwin.ticktick
+          ];
+        }
+      )
 
       { nixpkgs.hostPlatform = "aarch64-darwin"; }
     ];

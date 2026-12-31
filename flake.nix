@@ -14,16 +14,6 @@
     home-manager.url = "github:nix-community/home-manager/master";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-    nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
-    homebrew-core.url = "github:homebrew/homebrew-core";
-    homebrew-core.flake = false;
-
-    homebrew-cask.url = "github:homebrew/homebrew-cask";
-    homebrew-cask.flake = false;
-
-    homebrew-anomalyco-tap.url = "github:anomalyco/homebrew-tap";
-    homebrew-anomalyco-tap.flake = false;
-
     aws-iam-language-server.url = "github:mbarneyjr/aws-iam-language-server";
     aws-iam-language-server.inputs.nixpkgs.follows = "nixpkgs";
     aws-iam-language-server.inputs.flake-parts.follows = "flake-parts";
