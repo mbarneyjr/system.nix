@@ -94,7 +94,6 @@ in
           homeManager.hex
           homeManager.quickshell
           homeManager.dark-text
-          homeManager.awsume
           homeManager.awsuse
           homeManager.agents
           homeManager.ssh

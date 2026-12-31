@@ -30,24 +30,6 @@ _aws_profile() {
         printf "%%F{blue}($AWS_PROFILE%%F{blue})"
     elif [ $AWSUSE_PROFILE ]; then
         printf "%%F{blue}($AWSUSE_PROFILE%%F{blue})"
-    elif [ $AWSUME_PROFILE ]; then
-        printf "%%F{blue}($AWSUME_PROFILE"
-        if [ $AWSUME_EXPIRATION ]; then
-            EXPIRATION=$(date -d $AWSUME_EXPIRATION +"%H:%M:%S")
-            EXP_SECONDS=(`date -d $AWSUME_EXPIRATION +"%s"`)
-            NOW_SECONDS=(`date +%s`)
-            DIFF=$((EXP_SECONDS - NOW_SECONDS))
-            if ((DIFF < 60)); then
-                COLOR="%%F{red}"
-              elif ((DIFF < 300)); then
-                COLOR="%%F{yellow}"
-            else
-                COLOR="%%F{green}"
-            fi
-            printf "|"
-            printf "$COLOR$EXPIRATION"
-        fi
-        printf "%%F{blue})"
     fi
 }
 _exit_status() {
@@ -89,9 +71,6 @@ alias ytdl="yt-dlp -f \"bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best
 alias tf="terraform"
 alias tms="~/.local/bin/tmux-sessionizer.sh"
 alias tmn="~/.local/bin/tmux-new-session.sh"
-alias awsume="source awsume"
-alias awsumel="source awsume --role-duration 43200"
-alias awsumer="source awsume \${AWSUME_COMMAND}";
 alias timg="timg -pk"
 alias icat="timg"
 alias idot="dot -Tpng | timg -"

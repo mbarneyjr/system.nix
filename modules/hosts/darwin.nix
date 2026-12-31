@@ -32,7 +32,6 @@ in
             homeManager.rex
             homeManager.hex
             homeManager.wallpaper
-            homeManager.awsume
             homeManager.awsuse
             homeManager.agents
             homeManager.text-to-speech
