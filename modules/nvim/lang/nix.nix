@@ -1,10 +1,9 @@
 {
   perSystem =
-    { pkgs, ... }:
+    { inputs', pkgs, ... }:
     {
       nvim.extraPackages = [
-        pkgs.nil
-        pkgs.nixd
+        inputs'.nib.packages.default
         pkgs.nixfmt
       ];
     };

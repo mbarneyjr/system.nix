@@ -23,6 +23,9 @@
     cfn-nvim.inputs.flake-parts.follows = "flake-parts";
     cfn-nvim.inputs.import-tree.follows = "import-tree";
 
+    nib.url = "github:manic-systems/nib";
+    nib.inputs.nixpkgs.follows = "nixpkgs";
+
     lsplinks-nvim.url = "github:icholy/lsplinks.nvim";
     lsplinks-nvim.flake = false;
 
