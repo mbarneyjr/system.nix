@@ -22,7 +22,7 @@ let
 in
 {
   flake.modules.darwin.nix-settings =
-    { pkgs, lib, ... }:
+    { lib, ... }:
     {
       system.stateVersion = 6;
       nix.checkConfig = true;

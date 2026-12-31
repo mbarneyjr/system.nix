@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.overlays.lsplinks = final: prev: {
+  flake.overlays.lsplinks = _final: prev: {
     vimPlugins = prev.vimPlugins // {
       lsplinks = prev.vimUtils.buildVimPlugin {
         pname = "lsplinks-nvim";

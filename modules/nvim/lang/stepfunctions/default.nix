@@ -1,5 +1,5 @@
 {
-  flake.overlays.asl-language-server = final: prev: {
+  flake.overlays.asl-language-server = _final: prev: {
     asl-language-server = prev.buildNpmPackage {
       pname = "asl-language-server";
       version = "1.16.1";

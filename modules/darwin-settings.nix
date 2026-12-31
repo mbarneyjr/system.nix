@@ -1,7 +1,4 @@
-{ config, ... }:
-let
-  flakeConfig = config;
-in
+flakeArguments@{ ... }:
 {
   flake.modules.darwin.darwin-settings =
     { config, ... }:
@@ -69,7 +66,7 @@ in
             "/Applications/Nix Apps/Obsidian.app"
             "/Applications/Nix Apps/TickTick.app"
             "/Applications/Nix Apps/Slack.app"
-            "/Users/${flakeConfig.user.name}/Applications/Home Manager Apps/Helium.app"
+            "/Users/${flakeArguments.config.user.name}/Applications/Home Manager Apps/Helium.app"
             "/Applications/Nix Apps/Ghostty.app"
             "/Applications/Nix Apps/Rex.app"
           ];
@@ -85,7 +82,7 @@ in
           _FXShowPosixPathInTitle = true;
           _FXSortFoldersFirst = true;
           NewWindowTarget = "Other";
-          NewWindowTargetPath = "file:///Users/${flakeConfig.user.name}/Downloads";
+          NewWindowTargetPath = "file:///Users/${flakeArguments.config.user.name}/Downloads";
         };
         screensaver = {
           askForPassword = true;
@@ -126,14 +123,18 @@ in
       };
 
       system.activationScripts.postActivation.text = ''
+        # never sleep when plugged in, sleep after 1 minute on battery
         /usr/bin/pmset -c sleep 0
         /usr/bin/pmset -b sleep 1
+        # stop filesystem event logging on /nix
         /bin/mkdir -p /nix/.fseventsd
         /usr/bin/touch /nix/.fseventsd/ignore
-        /usr/bin/sudo -u ${flakeConfig.user.name} /usr/bin/defaults -currentHost write com.apple.controlcenter WiFi -int 24
+        # hide the wi-fi item in the menu bar
+        /usr/bin/sudo -u ${flakeArguments.config.user.name} /usr/bin/defaults -currentHost write com.apple.controlcenter WiFi -int 24
+        # exclude ~/dev from spotlight, and restart the indexer when the exclusion is new.
         spotlight_config=/System/Volumes/Data/.Spotlight-V100/VolumeConfiguration.plist
-        if ! /usr/libexec/PlistBuddy -c "Print :Exclusions" "$spotlight_config" | /usr/bin/grep -qxF "    /Users/${flakeConfig.user.name}/dev"; then
-          /usr/libexec/PlistBuddy -c "Add :Exclusions: string /Users/${flakeConfig.user.name}/dev" "$spotlight_config"
+        if ! /usr/libexec/PlistBuddy -c "Print :Exclusions" "$spotlight_config" | /usr/bin/grep -qxF "    /Users/${flakeArguments.config.user.name}/dev"; then
+          /usr/libexec/PlistBuddy -c "Add :Exclusions: string /Users/${flakeArguments.config.user.name}/dev" "$spotlight_config"
           /usr/bin/killall mds
         fi
       '';

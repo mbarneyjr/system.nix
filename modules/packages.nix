@@ -6,6 +6,7 @@
       home.packages = [
         inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.nvim
         inputs.gcalsync.packages.${pkgs.stdenv.hostPlatform.system}.default
+        inputs.nib.packages.${pkgs.stdenv.hostPlatform.system}.default
         pkgs.coreutils
         pkgs.curl
         pkgs.eza

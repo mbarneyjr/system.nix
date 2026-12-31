@@ -13,12 +13,12 @@
       luaPaths = pkgs.lib.concatMapStringsSep ";" luaEnv.getLuaPath cfg.luaPackages;
       neovimBase =
         (pkgs.wrapNeovimUnstable pkgs.neovim-unwrapped {
+          inherit (cfg) plugins;
           withNodeJs = true;
           withRuby = true;
           withPython3 = true;
           viAlias = false;
           vimAlias = false;
-          plugins = cfg.plugins;
           wrapRc = false;
           wrapperArgs = [
             "--suffix"

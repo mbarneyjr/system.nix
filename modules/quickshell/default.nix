@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.devShellPackages = builtins.mapAttrs (system: pkgs: [
+  flake.devShellPackages = builtins.mapAttrs (_system: pkgs: [
     pkgs.kdePackages.qtdeclarative
   ]) inputs.nixpkgs.legacyPackages;
 

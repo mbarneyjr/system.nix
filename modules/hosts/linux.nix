@@ -1,6 +1,6 @@
-{ config, inputs, ... }:
+flakeArguments@{ inputs, ... }:
 let
-  inherit (config.flake.modules) nixos homeManager;
+  inherit (flakeArguments.config.flake.modules) nixos homeManager;
 in
 {
   flake.modules.nixos.linux =
@@ -23,7 +23,7 @@ in
       services.xserver.xkb.options = "caps:escape";
       console.useXkbConfig = true;
       nixpkgs.overlays = [
-        (final: prev: {
+        (_final: prev: {
           claude-code = prev.claude-code.overrideAttrs { doInstallCheck = false; };
         })
       ];
@@ -34,7 +34,7 @@ in
       services.tailscale.openFirewall = true;
       services.resolved.enable = true;
       networking.firewall.trustedInterfaces = [ "tailscale0" ];
-      services.tailscale.extraSetFlags = [ "--operator=${config.user.name}" ];
+      services.tailscale.extraSetFlags = [ "--operator=${flakeArguments.config.user.name}" ];
       zramSwap.enable = true;
       hardware.bluetooth.enable = true;
       environment.systemPackages = [
@@ -60,7 +60,7 @@ in
       ];
       security.sudo.extraRules = [
         {
-          users = [ config.user.name ];
+          users = [ flakeArguments.config.user.name ];
           commands = [
             {
               command = "/run/current-system/sw/bin/bluetooth-low-energy";
@@ -79,7 +79,7 @@ in
 
       home-manager.useGlobalPkgs = true;
       home-manager.useUserPackages = true;
-      home-manager.users.${config.user.name} = {
+      home-manager.users.${flakeArguments.config.user.name} = {
         imports = [
           homeManager.user
           homeManager.packages
@@ -115,10 +115,7 @@ in
 
   flake.nixosConfigurations =
     builtins.mapAttrs
-      (
-        name: modules:
-        inputs.nixpkgs.lib.nixosSystem { modules = [ nixos.linux-reference ] ++ modules; }
-      )
+      (_name: modules: inputs.nixpkgs.lib.nixosSystem { modules = [ nixos.linux-reference ] ++ modules; })
       {
         aarch64 = [ { nixpkgs.hostPlatform = "aarch64-linux"; } ];
         aarch64-vm = [

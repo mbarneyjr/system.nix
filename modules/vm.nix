@@ -6,7 +6,7 @@
     boot.initrd.kernelModules = [ "virtio_gpu" ];
 
     nixpkgs.overlays = [
-      (final: prev: {
+      (_final: prev: {
         ghostty = prev.symlinkJoin {
           name = "ghostty-software-rendering";
           paths = [ prev.ghostty ];

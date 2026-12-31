@@ -1,6 +1,6 @@
-{ config, ... }:
+flakeArguments@{ ... }:
 let
-  username = config.user.name;
+  username = flakeArguments.config.user.name;
 in
 {
   flake.modules.nixos.hyprland =

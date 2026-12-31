@@ -9,15 +9,16 @@
           (
             pkgs.lib.composeManyExtensions [
               inputs.pyproject-build-systems.overlays.default
-              (workspace.mkPyprojectOverlay { sourcePreference = "wheel"; })
-              (final: prev: {
-                mlx = prev.mlx.overrideAttrs (old: {
-                  postFixup = (old.postFixup or "") + ''
-                    install_name_tool -add_rpath ${final.mlx-metal}/${final.python.sitePackages}/mlx/lib \
-                      $out/${final.python.sitePackages}/mlx/core.cpython-313-darwin.so
-                  '';
-                });
-              })
+              ((workspace.mkPyprojectOverlay { sourcePreference = "wheel"; }) (
+                final: prev: {
+                  mlx = prev.mlx.overrideAttrs (old: {
+                    postFixup = (old.postFixup or "") + ''
+                      install_name_tool -add_rpath ${final.mlx-metal}/${final.python.sitePackages}/mlx/lib \
+                        $out/${final.python.sitePackages}/mlx/core.cpython-313-darwin.so
+                    '';
+                  });
+                }
+              ))
             ]
           );
       environment = pythonSet.mkVirtualEnv "text-to-speech-environment" workspace.deps.default;

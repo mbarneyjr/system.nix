@@ -10,7 +10,7 @@
 
           src = pkgs.fetchurl {
             url = "https://anoma.ly/release/hex/files/5ff121c1438710d85830904ccf0c7100b607acbdca07272166e6235ff250e277/Hex.zip";
-            sha256 = "5ff121c1438710d85830904ccf0c7100b607acbdca07272166e6235ff250e277";
+            sha256 = "sha256-X/EhwUOHENhYMJBMzwxxALYHrL3KBychZuYjX/JQ4nc=";
           };
 
           nativeBuildInputs = [ pkgs.unzip ];

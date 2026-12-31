@@ -12,12 +12,13 @@
               (
                 pkgs.lib.composeManyExtensions [
                   inputs.pyproject-build-systems.overlays.default
-                  (workspace.mkPyprojectOverlay { sourcePreference = "wheel"; })
-                  (final: prev: {
-                    git-remote-codecommit = prev.git-remote-codecommit.overrideAttrs (old: {
-                      nativeBuildInputs = old.nativeBuildInputs ++ final.resolveBuildSystem { setuptools = [ ]; };
-                    });
-                  })
+                  ((workspace.mkPyprojectOverlay { sourcePreference = "wheel"; }) (
+                    final: prev: {
+                      git-remote-codecommit = prev.git-remote-codecommit.overrideAttrs (old: {
+                        nativeBuildInputs = old.nativeBuildInputs ++ final.resolveBuildSystem { setuptools = [ ]; };
+                      });
+                    }
+                  ))
                 ]
               );
           environment = pythonSet.mkVirtualEnv "${name}-environment" workspace.deps.default;
