@@ -18,7 +18,7 @@ in
         inputs.home-manager.nixosModules.home-manager
       ];
 
-      time.timeZone = "America/Indianapolis";
+      services.automatic-timezoned.enable = true;
       services.xserver.xkb.layout = "us";
       services.xserver.xkb.options = "caps:escape";
       console.useXkbConfig = true;
