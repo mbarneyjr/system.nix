@@ -1,5 +1,5 @@
 {
-  perSystem =
+  config.perSystem =
     {
       lib,
       config,

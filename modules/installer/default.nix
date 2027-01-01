@@ -31,7 +31,7 @@ let
   ];
 in
 {
-  flake.modules.nixos.installer =
+  config.flake.modules.nixos.installer =
     { pkgs, modulesPath, ... }:
     let
       arch = pkgs.stdenv.hostPlatform.uname.processor;
@@ -114,7 +114,7 @@ in
       };
     };
 
-  flake.nixosConfigurations.installer-aarch64 = inputs.nixpkgs.lib.nixosSystem {
+  config.flake.nixosConfigurations.installer-aarch64 = inputs.nixpkgs.lib.nixosSystem {
     modules = [
       config.flake.modules.nixos.installer
       { system.extraDependencies = systemDependencies nixosConfigurations.aarch64; }
@@ -123,10 +123,10 @@ in
       { nixpkgs.hostPlatform = "aarch64-linux"; }
     ];
   };
-  flake.packages.aarch64-linux.installer-iso =
+  config.flake.packages.aarch64-linux.installer-iso =
     nixosConfigurations.installer-aarch64.config.system.build.isoImage;
 
-  flake.nixosConfigurations.installer-x86_64 = inputs.nixpkgs.lib.nixosSystem {
+  config.flake.nixosConfigurations.installer-x86_64 = inputs.nixpkgs.lib.nixosSystem {
     modules = [
       config.flake.modules.nixos.installer
       { system.extraDependencies = systemDependencies nixosConfigurations.x86_64; }
@@ -135,6 +135,6 @@ in
       { nixpkgs.hostPlatform = "x86_64-linux"; }
     ];
   };
-  flake.packages.x86_64-linux.installer-iso =
+  config.flake.packages.x86_64-linux.installer-iso =
     nixosConfigurations.installer-x86_64.config.system.build.isoImage;
 }

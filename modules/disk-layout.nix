@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.modules.nixos.disk-layout = {
+  config.flake.modules.nixos.disk-layout = {
     imports = [ inputs.disko.nixosModules.disko ];
 
     disko.devices.disk.main = {

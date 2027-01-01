@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.homeManager.tmux =
+  config.flake.modules.homeManager.tmux =
     { pkgs, config, ... }:
     {
       programs.tmux = {

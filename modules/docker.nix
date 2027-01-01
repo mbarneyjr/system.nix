@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.homeManager.docker =
+  config.flake.modules.homeManager.docker =
     { pkgs, ... }:
     {
       home.packages = [ pkgs.docker ];

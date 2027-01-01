@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.modules.homeManager.pods =
+  config.flake.modules.homeManager.pods =
     { config, ... }:
     {
       imports = [ inputs.pods.homeManagerModules.default ];

@@ -1,6 +1,6 @@
 flakeArguments@{ ... }:
 {
-  flake.modules.darwin.darwin-settings =
+  config.flake.modules.darwin.darwin-settings =
     { config, ... }:
     {
       # enable touch id for sudo

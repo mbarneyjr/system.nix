@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.homeManager.system-repository =
+  config.flake.modules.homeManager.system-repository =
     { pkgs, ... }:
     {
       home.packages = [

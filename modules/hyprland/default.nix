@@ -3,7 +3,7 @@ let
   username = flakeArguments.config.user.name;
 in
 {
-  flake.modules.nixos.hyprland =
+  config.flake.modules.nixos.hyprland =
     {
       config,
       lib,
@@ -49,7 +49,7 @@ in
       };
     };
 
-  flake.modules.homeManager.hyprland =
+  config.flake.modules.homeManager.hyprland =
     { pkgs, ... }:
     {
       dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";

@@ -1,5 +1,5 @@
 {
-  flake.overlays.asl-language-server = _final: prev: {
+  config.flake.overlays.asl-language-server = _final: prev: {
     asl-language-server = prev.buildNpmPackage {
       pname = "asl-language-server";
       version = "1.16.1";
@@ -10,7 +10,7 @@
     };
   };
 
-  perSystem =
+  config.perSystem =
     { pkgs, ... }:
     {
       nvim.extraPackages = [

@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.overlays.gh-review-nvim = _final: prev: {
+  config.flake.overlays.gh-review-nvim = _final: prev: {
     vimPlugins = prev.vimPlugins // {
       gh-review-nvim = prev.vimUtils.buildVimPlugin {
         pname = "gh-review.nvim";
@@ -9,7 +9,7 @@
       };
     };
   };
-  perSystem =
+  config.perSystem =
     { pkgs, ... }:
     {
       nvim = {

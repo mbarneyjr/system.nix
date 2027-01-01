@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.homeManager.npm =
+  config.flake.modules.homeManager.npm =
     { config, ... }:
     {
       home.file.".config/npm/npmrc".text = ''

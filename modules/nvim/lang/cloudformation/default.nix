@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  perSystem =
+  config.perSystem =
     { pkgs, inputs', ... }:
     let
       workspace = inputs.uv2nix.lib.workspace.loadWorkspace { workspaceRoot = ./cfn-lint; };

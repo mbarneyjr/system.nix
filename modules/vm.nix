@@ -1,6 +1,6 @@
 { config, ... }:
 {
-  flake.modules.nixos.vm = {
+  config.flake.modules.nixos.vm = {
     services.qemuGuest.enable = true;
     services.spice-vdagentd.enable = true;
     boot.initrd.kernelModules = [ "virtio_gpu" ];

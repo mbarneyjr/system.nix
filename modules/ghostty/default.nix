@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.homeManager.ghostty =
+  config.flake.modules.homeManager.ghostty =
     { lib, pkgs, ... }:
     {
       home.packages = lib.optional pkgs.stdenv.hostPlatform.isLinux pkgs.ghostty;

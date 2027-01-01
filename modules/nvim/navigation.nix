@@ -1,5 +1,5 @@
 {
-  perSystem =
+  config.perSystem =
     { pkgs, ... }:
     let
       nvim-tree-lua = pkgs.vimUtils.buildVimPlugin {

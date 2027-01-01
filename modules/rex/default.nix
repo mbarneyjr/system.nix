@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.modules.homeManager.rex =
+  config.flake.modules.homeManager.rex =
     { lib, pkgs, ... }:
     let
       switchSession = pkgs.writeShellApplication {

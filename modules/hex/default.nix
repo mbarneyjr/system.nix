@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  perSystem =
+  config.perSystem =
     { pkgs, lib, ... }:
     {
       packages = lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
@@ -35,7 +35,7 @@
       };
     };
 
-  flake.modules.homeManager.hex =
+  config.flake.modules.homeManager.hex =
     {
       config,
       lib,

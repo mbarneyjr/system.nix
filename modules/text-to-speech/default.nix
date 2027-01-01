@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.modules.homeManager.text-to-speech =
+  config.flake.modules.homeManager.text-to-speech =
     { pkgs, ... }:
     let
       workspace = inputs.uv2nix.lib.workspace.loadWorkspace { workspaceRoot = ./environment; };

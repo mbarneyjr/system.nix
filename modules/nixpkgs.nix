@@ -1,6 +1,6 @@
 { inputs, config, ... }:
 {
-  perSystem =
+  config.perSystem =
     { system, ... }:
     {
       _module.args.pkgs = import inputs.nixpkgs {

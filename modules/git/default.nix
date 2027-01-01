@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.homeManager.git =
+  config.flake.modules.homeManager.git =
     { pkgs, ... }:
     {
       home.file.git-open = {

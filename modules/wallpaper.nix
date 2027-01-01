@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.homeManager.wallpaper =
+  config.flake.modules.homeManager.wallpaper =
     { lib, ... }:
     {
       home.activation.setWallpaper = lib.hm.dag.entryAfter [ "writeBoundary" ] ''

@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.homeManager.zsh =
+  config.flake.modules.homeManager.zsh =
     { pkgs, config, ... }:
     {
       programs.zsh = {

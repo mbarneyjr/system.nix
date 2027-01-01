@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  perSystem =
+  config.perSystem =
     { pkgs, ... }:
     let
       rex-navigator-nvim = pkgs.vimUtils.buildVimPlugin {

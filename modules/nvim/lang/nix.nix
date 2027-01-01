@@ -1,5 +1,5 @@
 {
-  perSystem =
+  config.perSystem =
     { inputs', pkgs, ... }:
     {
       nvim.extraPackages = [

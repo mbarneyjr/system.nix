@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.modules.homeManager.helium =
+  config.flake.modules.homeManager.helium =
     {
       config,
       lib,

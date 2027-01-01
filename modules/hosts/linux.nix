@@ -3,7 +3,7 @@ let
   inherit (flakeArguments.config.flake.modules) nixos homeManager;
 in
 {
-  flake.modules.nixos.linux =
+  config.flake.modules.nixos.linux =
     { pkgs, ... }:
     {
       imports = [
@@ -106,14 +106,14 @@ in
       };
     };
 
-  flake.modules.nixos.linux-reference =
+  config.flake.modules.nixos.linux-reference =
     { config, ... }:
     {
       imports = [ nixos.linux ];
       system.stateVersion = config.system.nixos.release;
     };
 
-  flake.nixosConfigurations =
+  config.flake.nixosConfigurations =
     builtins.mapAttrs
       (_name: modules: inputs.nixpkgs.lib.nixosSystem { modules = [ nixos.linux-reference ] ++ modules; })
       {

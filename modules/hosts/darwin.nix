@@ -3,7 +3,7 @@ let
   inherit (config.flake.modules) darwin homeManager;
 in
 {
-  flake.darwinConfigurations.aarch64 = inputs.nix-darwin.lib.darwinSystem {
+  config.flake.darwinConfigurations.aarch64 = inputs.nix-darwin.lib.darwinSystem {
     modules = [
       darwin.overlays
       darwin.nix-settings

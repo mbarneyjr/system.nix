@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.homeManager.direnv =
+  config.flake.modules.homeManager.direnv =
     { pkgs, ... }:
     {
       programs.direnv = {

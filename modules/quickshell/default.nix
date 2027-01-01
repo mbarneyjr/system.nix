@@ -1,10 +1,10 @@
 { inputs, ... }:
 {
-  flake.devShellPackages = builtins.mapAttrs (_system: pkgs: [
+  config.flake.devShellPackages = builtins.mapAttrs (_system: pkgs: [
     pkgs.kdePackages.qtdeclarative
   ]) inputs.nixpkgs.legacyPackages;
 
-  flake.devShellEnv = builtins.mapAttrs (
+  config.flake.devShellEnv = builtins.mapAttrs (
     system: pkgs:
     let
       quickshell =
@@ -18,7 +18,7 @@
     }
   ) inputs.nixpkgs.legacyPackages;
 
-  flake.modules.homeManager.quickshell =
+  config.flake.modules.homeManager.quickshell =
     { pkgs, ... }:
     {
       programs.quickshell = {

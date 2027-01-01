@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  perSystem =
+  config.perSystem =
     { pkgs, lib, ... }:
     {
       packages.gifbar = pkgs.rustPlatform.buildRustPackage (finalAttrs: {
@@ -71,7 +71,7 @@
       });
     };
 
-  flake.modules.homeManager.gifbar =
+  config.flake.modules.homeManager.gifbar =
     { pkgs, lib, ... }:
     {
       home.packages = [ inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.gifbar ];

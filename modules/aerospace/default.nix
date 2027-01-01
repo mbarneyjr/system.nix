@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.darwin.aerospace =
+  config.flake.modules.darwin.aerospace =
     { config, lib, pkgs, ... }:
     let
       centerWindowJs = ./aerospace-center-window.js;

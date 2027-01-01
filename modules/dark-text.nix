@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.modules.homeManager.dark-text =
+  config.flake.modules.homeManager.dark-text =
     { pkgs, lib, ... }:
     let
       src = inputs.dark-text;

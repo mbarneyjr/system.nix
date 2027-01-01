@@ -21,7 +21,7 @@ let
   };
 in
 {
-  flake.modules.darwin.nix-settings =
+  config.flake.modules.darwin.nix-settings =
     { lib, ... }:
     {
       system.stateVersion = 6;
@@ -65,7 +65,7 @@ in
       nix.settings = nixSettings;
     };
 
-  flake.modules.nixos.nix-settings = {
+  config.flake.modules.nixos.nix-settings = {
     nix.nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];
     nix.gc = {
       automatic = true;

@@ -13,6 +13,6 @@ let
     };
 in
 {
-  flake.modules.darwin.fonts = fontsModule;
-  flake.modules.nixos.fonts = fontsModule;
+  config.flake.modules.darwin.fonts = fontsModule;
+  config.flake.modules.nixos.fonts = fontsModule;
 }

@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.nvidia =
+  config.flake.modules.nixos.nvidia =
     { lib, pkgs, ... }:
     {
       services.xserver.videoDrivers = [ "nvidia" ];

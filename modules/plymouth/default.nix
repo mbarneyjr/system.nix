@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.plymouth =
+  config.flake.modules.nixos.plymouth =
     { pkgs, ... }:
     {
       boot.plymouth.enable = true;

@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.modules.homeManager.pythonTools =
+  config.flake.modules.homeManager.pythonTools =
     { pkgs, ... }:
     let
       mkTool =

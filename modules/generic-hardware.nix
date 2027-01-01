@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.generic-hardware =
+  config.flake.modules.nixos.generic-hardware =
     { pkgs, ... }:
     {
       boot.loader.systemd-boot.enable = true;

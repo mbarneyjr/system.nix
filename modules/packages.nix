@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.modules.homeManager.packages =
+  config.flake.modules.homeManager.packages =
     { pkgs, ... }:
     {
       home.packages = [

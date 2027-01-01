@@ -44,7 +44,7 @@ let
   };
 in
 {
-  perSystem =
+  config.perSystem =
     { pkgs, ... }:
     {
       devShells.show-me = pkgs.mkShell {
@@ -62,7 +62,7 @@ in
       };
     };
 
-  flake.modules.homeManager.agents =
+  config.flake.modules.homeManager.agents =
     {
       pkgs,
       lib,

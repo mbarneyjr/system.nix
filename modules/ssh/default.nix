@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.homeManager.ssh = {
+  config.flake.modules.homeManager.ssh = {
     programs.ssh = {
       enable = true;
       enableDefaultConfig = false;

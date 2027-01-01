@@ -10,7 +10,7 @@ let
   ];
 in
 {
-  flake.modules = {
+  config.flake.modules = {
     darwin.overlays = {
       nixpkgs.overlays = overlayList;
       nixpkgs.config.allowUnfree = true;
