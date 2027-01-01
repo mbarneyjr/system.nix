@@ -75,7 +75,6 @@ alias timg="timg -pk"
 alias icat="timg"
 alias idot="dot -Tpng | timg -"
 alias flush-mac-dns="sudo dscacheutil -flushcache && sudo killall -HUP mDNSResponder"
-alias docker="finch"
 
 # Isolated Homebrew for testing taps/formulae without touching the
 # nix-managed prefix at /opt/homebrew. Clones a throwaway brew on first use.
