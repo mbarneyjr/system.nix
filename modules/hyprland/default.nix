@@ -56,6 +56,7 @@ in
 
       home.packages = [
         pkgs.brightnessctl
+        pkgs.hyprmoncfg
         pkgs.playerctl
       ];
 
@@ -70,6 +71,20 @@ in
         package = null;
         portalPackage = null;
         extraLuaFiles.config = ./config.lua;
+      };
+
+      systemd.user.services.hyprmoncfgd = {
+        Unit = {
+          Description = "Hyprland monitor profile daemon";
+          PartOf = [ "graphical-session.target" ];
+          After = [ "graphical-session.target" ];
+        };
+        Service = {
+          ExecStart = "${pkgs.hyprmoncfg}/bin/hyprmoncfgd";
+          Restart = "on-failure";
+          RestartSec = 2;
+        };
+        Install.WantedBy = [ "graphical-session.target" ];
       };
 
       services.hyprpaper = {

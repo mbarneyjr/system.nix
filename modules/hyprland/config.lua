@@ -127,3 +127,5 @@ end, { repeating = true })
 hl.bind("SUPER + minus", function()
 	zoom(-0.5)
 end, { repeating = true })
+
+pcall(dofile, (os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")) .. "/hypr/hyprmoncfg-monitors.lua")
