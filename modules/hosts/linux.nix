@@ -103,6 +103,7 @@ in
           homeManager.system-repository
         ];
         services.tailscale-systray.enable = true;
+        services.tailscale-systray.theme = "dark:nobg";
       };
     };
 
